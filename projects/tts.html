@@ -90,7 +90,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
         <a class="pick-card" href="#concurrency">
             <span class="pick-num">16 → 60</span>
             <span class="pick-name">최대 동시 처리 · 첫 오디오 p95 ≤1초</span>
-            <span class="pick-note">열린 루프(도착률 고정) 측정을 붙여 포화 실패율 6.1% → 0.2%</span>
+            <span class="pick-note">동시 60 장시간 소크 HTTP 30.9시간 181만 건 불량 0</span>
             <span class="pick-go">근거 보기 →</span>
         </a>
         <a class="pick-card" href="#leak-result">
@@ -160,6 +160,8 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </ul>
     <ul class="detail-list">
         <li>TTFB 경로의 순차 Redis 왕복을 16회에서 13회로 줄이고, 문장 캐시는 일괄 조회로 바꿔 N왕복을 1왕복으로</li>
+        <li><span class="sentence">서버 속도 변경(시간 신축)을 이벤트 루프 안에서 처리해 동시 스트림이 함께 멈추던 것을 전용 스레드 풀(4)로 옮김 —</span><span class="sentence">로컬 동시 60 · 0.5배속 조건에서 루프 지연 p99 최대 2,712ms → 모든 조건 max 27ms 이하 (2026.11)</span></li>
+        <li><span class="sentence">엔진 재생성 때마다 첫 CUDA 그래프에서 PTX JIT 컴파일이 약 40초 걸리던 것을 컴파일 캐시 볼륨에 두어 0초로 —</span><span class="sentence">로컬 엔진 기동 165 → 119초 (1회 측정, 2026.11)</span></li>
     </ul>
 </div>
 <div class="blk" id="engine-read">
@@ -276,6 +278,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
         <li><span class="sentence">원인은 엔진 코드의 경고에서 지목: 보코더 좌문맥(4프레임)이 디코더 sliding window(72)의 <strong>1/18</strong>.</span><span class="sentence">좌문맥 25로 늘리면 자동 음질 점수 <strong>+0.24(p&lt;0.001)</strong>지만 단건 rtf ×2.4, 서버 최대 동시 처리는 28 미만으로 떨어짐</span></li>
         <li><span class="sentence">처리량을 깎던 구조도 확인: 참조 음성 문맥이 좌문맥을 따라 늘어나 계산 창이 함께 커지고 있었음.</span><span class="sentence">참조 문맥을 4로 고정하고 <strong>좌문맥 12 · 청크 8</strong>을 채택, 최대 동시 처리는 그대로(p95 1초 이내 56 이상)에 p99 +15%, 자동 음질 점수 <strong>+0.17</strong>, 블라인드 장문 <strong>11:1</strong>, 피치 급변 지표 −15%</span></li>
         <li><span class="sentence">자동 음질 점수(UTMOS)는 도입 전에 사람 표시와 대조.</span><span class="sentence">음성끼리 절대 비교는 편향이 커서 버리고, 같은 음성·문장의 조건 비교에서만 사람 판정과 순서가 일치(3/3)해 그 용도로만 사용</span></li>
+        <li><span class="sentence">발음 자동 판정도 같은 기준으로 검토: 발음 시험 세트 70건(7종 × 10)으로 TN 단계 60/60 · 받아쓰기 판정을 보정했으나,</span><span class="sentence">음소 단위 자동 판정은 사람 판정과 일치율이 최고 77.8%에 그쳐 미채택 (2026.11)</span></li>
         <li><span class="sentence">temperature 0.5~0.9를 전 화자 36명 × 1,080건으로 비교: 피치 급변·음질 점수·지연 차이 없음, 낮은 온도에서 잘림만 증가해 0.9 유지.</span><span class="sentence">피치 급변 지표와 사람 청취 순위의 상관은 <strong>0.11</strong>이라 화자 판정은 청취 기준으로 하고, 청취 1~2점 한국어 화자 8명을 기본 비활성으로 결정</span></li>
     </ul>
 </div>
