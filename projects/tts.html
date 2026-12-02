@@ -17,9 +17,11 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <a href="#latency-breakdown" class="sub">지연 구조 분해</a>
     <a href="#perf-misc" class="sub">그 밖의 최적화</a>
     <a href="#engine-read" class="sub">엔진 내부 판독</a>
+    <a href="#native-review" class="sub">네이티브 전환 검토</a>
     <a href="#t-capacity" class="t">최대 동시 처리와 용량</a>
     <a href="#concurrency" class="sub">최대 동시 처리 확정</a>
     <a href="#campaign" class="sub">확정 캠페인에서 잡은 문제</a>
+    <a href="#slow-voice" class="sub">인스턴스마다 바뀌던 느린 음성</a>
     <a href="#capacity-agents" class="sub">용량을 상담원 수로 환산</a>
     <a href="#t-memory" class="t">안정성 — 메모리 누수</a>
     <a href="#leak-result" class="sub">메모리 누수 조사 결과</a>
@@ -116,7 +118,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <h2 class="group-title">주제별 기록<span class="group-count">6</span></h2>
     <div class="project">
 <details class="theme" id="t-perf">
-    <summary><span class="sum-text">지연과 처리량</span><span class="sum-hint">첫 소리 지연 · 처리량 천장 돌파 · 지연 구조 분해 · 그 밖의 최적화 · 엔진 내부 판독</span><span class="sum-close">지연과 처리량 — 접기</span></summary>
+    <summary><span class="sum-text">지연과 처리량</span><span class="sum-hint">첫 소리 지연 · 처리량 천장 돌파 · 지연 구조 분해 · 그 밖의 최적화 · 엔진 내부 판독 · 네이티브 전환 검토</span><span class="sum-close">지연과 처리량 — 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="first-play">
     <p class="point"><strong>④ 지표를 바꾸자 드러난 첫 소리 지연</strong>: 측정 지표가 체감과 어긋나던 것부터 교정.</p>
@@ -171,10 +173,18 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
         <li><span class="sentence">목록의 후보는 서버 A/B 로 하나씩 검증. prefix 그래프 교정은 저부하(동시 28·32)에서 p95 −3~8% · 처리량 +7%였으나, 고부하(56↑)에서 <strong>청크 간격 p95 +34~44%</strong> 악화로 기각.</span><span class="sentence">p50·p99 는 전 구간에서 같거나 낮아 판정이 기준 백분위에 달려 있다는 점, 첫 컴파일 307~375초가 API 타임아웃(122초)을 넘는다는 점까지 함께 남김.</span><span class="sentence">고부하 악화 원인 후보였던 'KV 캐시 축소'는 부팅 로그의 KV 캐시 용량이 양쪽 모두 148,016토큰으로 같아 기각</span></li>
     </ul>
 </div>
+<div class="blk" id="native-review">
+<h4 class="detail-head">네이티브(Rust·C++) 전환 검토 — 하지 않기로 결정 <span class="when">2026.11</span></h4>
+    <ul class="detail-list">
+        <li><span class="sentence">API·엔진의 파이썬 코드를 Rust·C++로 옮기면 이득이 있는지 실측으로 판단.</span><span class="sentence">API 요청당 CPU 처리는 <strong>0.005~44ms</strong>이고 대부분 이미 C·numba·Rust(pydantic-core) 위에서 동작 — 엔진 첫 오디오(동시 1에서 약 120ms)에 비해 작고, 워커 8개 프로세스라 한 프로세스의 GIL 경합이 전체를 막지 않음</span></li>
+        <li><span class="sentence">엔진은 서버 실측에서 GPU SM 사용률 <strong>90.6~95.2%로 포화</strong>, 처리량 천장 약 72 audio-s/s.</span><span class="sentence">네이티브 런타임 교체로 줄일 수 있는 것은 호스트 공백(5~10%)뿐이라, 성능 레버가 필요하면 GPU 일을 줄이는 쪽을 우선하기로 정함</span></li>
+        <li><span class="sentence">속도 변경(WSOLA) 시제품 비교: 시간의 71%가 이미 C·SIMD인 numpy correlate라 옮겨도 상한 약 1.3배.</span><span class="sentence">FFT 상관은 단일 처리 1.6~1.8배 빨랐지만 4스레드 동시 처리에서 작업당 <strong>42.1ms로 현행 20.7ms보다 느려</strong> 교체하지 않음(출력은 6조합 바이트 동일)</span></li>
+    </ul>
+</div>
     </div>
 </details>
 <details class="theme" id="t-capacity">
-    <summary><span class="sum-text">최대 동시 처리와 용량</span><span class="sum-hint">최대 동시 처리 확정 · 확정 캠페인에서 잡은 문제 · 용량을 상담원 수로 환산</span><span class="sum-close">최대 동시 처리와 용량 — 접기</span></summary>
+    <summary><span class="sum-text">최대 동시 처리와 용량</span><span class="sum-hint">최대 동시 처리 확정 · 확정 캠페인에서 잡은 문제 · 느린 음성 · 용량을 상담원 수로 환산</span><span class="sum-close">최대 동시 처리와 용량 — 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="concurrency">
     <p class="point"><strong>③ 최대 동시 처리 확정</strong>: 운영 조건 그대로, 음질을 지키는 선에서 수용 가능한 동시 요청 수를 확정.</p>
@@ -183,6 +193,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
         <li><span class="sentence">10월 하순 재확정: stage0 code_predictor <strong>KV 캐시</strong>와 참조 오디오 단독 인코딩을 적용한 뒤 2회 재측정.</span><span class="sentence">운영 조건에서 <strong>최적(≤600ms) 동시 44 · 마지노선(≤1초) 동시 60</strong>, 동시 64는 초과(1,021~1,121ms). 전 구간 불량·거절 0, 수용 게이트는 설정값 60</span></li>
         <li><span class="sentence"><strong>닫힌 루프만으로는 실제 통화를 모사하지 못한다</strong>고 보고 <strong>열린 루프</strong>(도착률 고정) 측정을 새로 붙임 — 요청이 밀려도 다음 요청이 그대로 들어오는 구조라 포화 거동이 드러남.</span><span class="sentence">같은 도착률에서 KV 캐시 적용으로 첫 오디오 p50·p95 <strong>−16~20%</strong>, 포화 도착률(상담원 250명 규모 부하 모델) 실패율 <strong>6.1% → 0.2%</strong></span></li>
         <li><span class="sentence">60분 소크 <strong>39,483건</strong> 불량 0 · 엔진 메모리 증가 +3MiB</span></li>
+        <li><span class="sentence">동시 60 무인 장시간 소크(HTTP, 약 1,850분)에서 <strong>1,818,107건 중 불량 0</strong>, 메모리 증가 0.81 MiB/h.</span><span class="sentence">WebSocket 경로의 장시간 소크는 아직 미측정</span></li>
     </ul>
     <p class="pd-stage">경과 — 9월 52 → 10월 56 → 60</p>
     <ul class="detail-list">
@@ -202,6 +213,14 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
         <li><span class="sentence">블라인드 청감의 "음절마다 기계음" 보고를 추적, 코덱 문맥을 줄인 채택이 <strong>의식적으로 정한 적 없는 화자 참조 길이까지 2초 → 0.16초로</strong> 줄인 부작용으로 확인.</span><span class="sentence">청크 경계 스펙트럼 변화량으로 계량하고, 블라인드 24쌍에서 화자 참조를 되돌린 안이 7:0(p=0.02)으로 원인을 확정.</span><span class="sentence">그 안은 RTF +14~27% 비용으로 기각하고, 6:1 이던 문맥 4를 채택</span></li>
         <li><span class="sentence">컴파일 함정 2건: 그래프는 배치가 <strong>정확히 일치</strong>해야 적중하는데 초안 목록이 배치 3·5를 누락, torch 기본 재컴파일 한도 8을 넘은 형상은 <strong>조용히 일반 그래프로 떨어지면서 적중으로 집계</strong>.</span><span class="sentence">형상을 바로잡은 컴파일 도입으로 보코더 그래프 적중률 58 → 99%</span></li>
         <li><span class="sentence">동시 60·64는 요청 97%가 API 백프레셔 503이라 엔진 한계가 아닌 <strong>측정 무효</strong>로 처리.</span><span class="sentence">자원 축(스테이지별 VRAM · CPU/메모리 피크 · GPU 온도와 SM 클럭)도 함께 기록해 열 스로틀링을 측정 오염과 구분</span></li>
+    </ul>
+</div>
+<div class="blk" id="slow-voice">
+<h4 class="detail-head">인스턴스마다 바뀌던 느린 음성 <span class="when">2026.10</span></h4>
+    <ul class="detail-list">
+        <li><span class="sentence">엔진을 재생성할 때마다 음성 하나의 요청 30~40%가 첫 오디오 +250ms 늦어지고, 어느 음성인지는 매번 바뀌는 현상.</span><span class="sentence">동시 28 p95가 이 음성 유무로 <strong>420 ↔ 660ms</strong> 흔들려 최대 동시 처리 A/B 판정을 가리고 있었음</span></li>
+        <li><span class="sentence">원인은 참조 음성 인코딩의 비결정성: 엔진은 참조 음성을 처음 쓸 때 bf16으로 인코딩해 캐시하는데, 같은 요청 묶음에 처음 쓰는 참조가 둘 이상이면 함께 인코딩함.</span><span class="sentence">bf16은 묶음 모양에 따라 같은 파일에서도 결과 코드가 달라짐(같은 파일 2개 묶음만으로 <strong>프레임 40% 상이</strong>).</span><span class="sentence">화자 문맥으로 붙는 끝 4프레임이 바뀌면 첫 방출이 통째 무음이 되어 무음 가드가 버리고, 한 방출 늦게 소리가 나감</span></li>
+        <li><span class="sentence">로컬 5개 인스턴스 재현 · 오프라인 인코더 하네스 · 서버 A/B로 확정: 현행은 인스턴스 2개 중 1개에서 느린 음성(p95 659ms), 단독 인코딩 강제는 <strong>0/2(p95 423·424ms)</strong>, fp32도 0/2.</span><span class="sentence">결정적인 단독 인코딩을 채택 — 위 10월 하순 재확정의 전제</span></li>
     </ul>
 </div>
 <div class="blk" id="capacity-agents">
@@ -370,6 +389,8 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </ul>
     <ul class="detail-list">
         <li>10개 언어 지원 (vLLM 엔진 기준. CPU 엔진을 쓰던 동안은 Supertonic 31개를 합쳐 중복 제외 32개, 2026.10 CPU 엔진 제거로 정리)</li>
+        <li><span class="sentence">다국어 음성 확장: 라이선스를 확인한 공개 데이터셋 음성 후보를 2차 심사(10문장 × 10회 — 무음 붕괴 · STT 일치 · 화자 유사도)로 걸러 기본 활성 음성 <strong>22 → 62개</strong>(10개 언어).</span><span class="sentence">음성마다 라이선스 상태를 기록하고, 사용이 제한된 음성은 켤 수 없게 막음</span></li>
+        <li>참조 음성 124개를 엔진 판정 기준(끝무음 · 끊김 · 피크 포화)으로 점검해 당시 활성 25개 중 재녹음·교체 검토 대상 8개 선별 (2026.10)</li>
         <li>ITN 정규화 정확도 50.1% → 70.9% (검증셋 기준)</li>
     </ul>
 </div>
@@ -378,6 +399,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <ul class="detail-list">
         <li>무중단 롤링 재배포 체계 + 온보딩 가이드·운영 런북·장애복구 절차·성능 명세 문서화로 다른 담당자가 이어받을 수 있도록 정리</li>
         <li>배포 직후 활성 음성별 prefill 워밍과 정형 인사말 프리캐시를 자동 실행, 첫 사용자가 콜드 경로를 밟지 않게</li>
+        <li><span class="sentence">API 키를 관리자 계정 소유로 묶고(계정 정지·삭제 시 그 계정의 키도 정지) 키별 허용 경로 그룹을 지정해 범위 밖 호출은 403.</span><span class="sentence">감사 로그에 호출한 키의 소유 계정을 함께 기록. 관리 화면 번들은 로케일·관리 화면 지연 로드로 1,504 → 575kB (2026.11)</span></li>
         <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ① 참조).</span><span class="sentence">품질 사고가 캐시에 굳는 것을 차단</span></li>
     </ul>
 </div>
