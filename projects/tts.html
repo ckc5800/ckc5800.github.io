@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Qwen3-TTS 플랫폼 구축
-description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처리량 4.2배, 최대 동시 처리 16→60, 메모리 누수 원인 6건 수정"
+description: "Qwen3-TTS 플랫폼 구축: 첫 소리 426→114ms, 엔진 처리량 4.2배, 최대 동시 처리 16→60, 메모리 누수 원인 6건 수정"
 ---
 <button class="side-nav-toggle" type="button" aria-expanded="false" aria-controls="page-nav">☰ 이 페이지 목차</button>
 <nav class="side-nav pd-nav" id="page-nav" aria-label="이 페이지 목차">
@@ -23,7 +23,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <a href="#campaign" class="sub">확정 캠페인에서 잡은 문제</a>
     <a href="#slow-voice" class="sub">인스턴스마다 바뀌던 느린 음성</a>
     <a href="#capacity-agents" class="sub">용량을 상담원 수로 환산</a>
-    <a href="#t-memory" class="t">안정성 — 메모리 누수</a>
+    <a href="#t-memory" class="t">안정성: 메모리 누수</a>
     <a href="#leak-result" class="sub">메모리 누수 조사 결과</a>
     <a href="#leak-six" class="sub">원인 6건 추적</a>
     <a href="#upstream" class="sub">상류 기여 (vLLM-Omni)</a>
@@ -56,7 +56,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <h2 class="pd-title">Qwen3-TTS 플랫폼 구축 <span class="badge">MiCo AI</span></h2>
     <p class="project-meta">2026.03 ~ 현재 · PM · 풀스택 단독 개발 (백엔드 · 프론트 · 인프라) · 사내 솔루션 운영 중</p>
     <dl class="ps">
-        <dt>문제</dt><dd>상담센터에 제안할 자사 TTS 솔루션이 없었음 — 실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</dd>
+        <dt>문제</dt><dd>상담센터에 제안할 자사 TTS 솔루션이 없었음. 실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</dd>
         <dt>해결</dt><dd><span class="sentence">Qwen3-TTS 기반 신규 구축, vLLM(GPU) 추론 서빙을 단독 설계.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁혀 첫 응답을 당기고, FP8 양자화·vLLM 0.24 마이그레이션으로 처리량 4.2배. 고객사 PoC·시연을 거쳐 현재 사내 솔루션에 적용돼 운영 중</span></dd>
     </dl>
     
@@ -118,7 +118,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <h2 class="group-title">주제별 기록<span class="group-count">6</span></h2>
     <div class="project">
 <details class="theme" id="t-perf">
-    <summary><span class="sum-text">지연과 처리량</span><span class="sum-hint">첫 소리 지연 · 처리량 천장 돌파 · 지연 구조 분해 · 그 밖의 최적화 · 엔진 내부 판독 · 네이티브 전환 검토</span><span class="sum-close">지연과 처리량 — 접기</span></summary>
+    <summary><span class="sum-text">지연과 처리량</span><span class="sum-hint">첫 소리 지연 · 처리량 천장 돌파 · 지연 구조 분해 · 그 밖의 최적화 · 엔진 내부 판독 · 네이티브 전환 검토</span><span class="sum-close">지연과 처리량 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="first-play">
     <p class="point"><strong>④ 지표를 바꾸자 드러난 첫 소리 지연</strong>: 측정 지표가 체감과 어긋나던 것부터 교정.</p>
@@ -160,12 +160,12 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </ul>
     <ul class="detail-list">
         <li>TTFB 경로의 순차 Redis 왕복을 16회에서 13회로 줄이고, 문장 캐시는 일괄 조회로 바꿔 N왕복을 1왕복으로</li>
-        <li><span class="sentence">서버 속도 변경(시간 신축)을 이벤트 루프 안에서 처리해 동시 스트림이 함께 멈추던 것을 전용 스레드 풀(4)로 옮김 —</span><span class="sentence">로컬 동시 60 · 0.5배속 조건에서 루프 지연 p99 최대 2,712ms → 모든 조건 max 27ms 이하 (2026.11)</span></li>
-        <li><span class="sentence">엔진 재생성 때마다 첫 CUDA 그래프에서 PTX JIT 컴파일이 약 40초 걸리던 것을 컴파일 캐시 볼륨에 두어 0초로 —</span><span class="sentence">로컬 엔진 기동 165 → 119초 (1회 측정, 2026.11)</span></li>
+        <li><span class="sentence">서버 속도 변경(시간 신축)을 이벤트 루프 안에서 처리해 동시 스트림이 함께 멈추던 것을 전용 스레드 풀(4)로 옮김. </span><span class="sentence">로컬 동시 60 · 0.5배속 조건에서 루프 지연 p99 최대 2,712ms → 모든 조건 max 27ms 이하 (2026.11)</span></li>
+        <li><span class="sentence">엔진 재생성 때마다 첫 CUDA 그래프에서 PTX JIT 컴파일이 약 40초 걸리던 것을 컴파일 캐시 볼륨에 두어 0초로. </span><span class="sentence">로컬 엔진 기동 165 → 119초 (1회 측정, 2026.11)</span></li>
     </ul>
 </div>
 <div class="blk" id="engine-read">
-<h4 class="detail-head">엔진 내부 판독 — 성능 여지 목록 <span class="when">2026.09</span></h4>
+<h4 class="detail-head">엔진 내부 판독: 성능 여지 목록 <span class="when">2026.09</span></h4>
     <ul class="detail-list">
         <li><span class="sentence">설정 스윕이 한계에 닿아 엔진 두 단(Talker·Code2Wav) 소스를 파일 단위로 판독, 성능 여지를 목록화.</span><span class="sentence">Talker 28층·code_predictor 5층·보코더 114.3M 파라미터가 <strong>fp32로 강제</strong>되는 것까지 코드·부팅 로그·설정 파일을 대조해 확정</span></li>
         <li><span class="sentence">보코더의 CUDA 그래프가 <strong>배치 2 이상에서 전부 eager 로 폴백</strong>하는 것을 적중률로 확인(단건 99.5% → 동시 12에서 56%).</span><span class="sentence">배치 상한을 1로 고정하자 적중률 99.5%가 돌아오는 것을 실측해 원인을 확정</span></li>
@@ -176,9 +176,9 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </ul>
 </div>
 <div class="blk" id="native-review">
-<h4 class="detail-head">네이티브(Rust·C++) 전환 검토 — 하지 않기로 결정 <span class="when">2026.11</span></h4>
+<h4 class="detail-head">네이티브(Rust·C++) 전환 검토: 하지 않기로 결정 <span class="when">2026.11</span></h4>
     <ul class="detail-list">
-        <li><span class="sentence">API·엔진의 파이썬 코드를 Rust·C++로 옮기면 이득이 있는지 실측으로 판단.</span><span class="sentence">API 요청당 CPU 처리는 <strong>0.005~44ms</strong>이고 대부분 이미 C·numba·Rust(pydantic-core) 위에서 동작 — 엔진 첫 오디오(동시 1에서 약 120ms)에 비해 작고, 워커 8개 프로세스라 한 프로세스의 GIL 경합이 전체를 막지 않음</span></li>
+        <li><span class="sentence">API·엔진의 파이썬 코드를 Rust·C++로 옮기면 이득이 있는지 실측으로 판단.</span><span class="sentence">API 요청당 CPU 처리는 <strong>0.005~44ms</strong>이고 대부분 이미 C·numba·Rust(pydantic-core) 위에서 동작. 엔진 첫 오디오(동시 1에서 약 120ms)에 비해 작고, 워커 8개 프로세스라 한 프로세스의 GIL 경합이 전체를 막지 않음</span></li>
         <li><span class="sentence">엔진은 서버 실측에서 GPU SM 사용률 <strong>90.6~95.2%로 포화</strong>, 처리량 천장 약 72 audio-s/s.</span><span class="sentence">네이티브 런타임 교체로 줄일 수 있는 것은 호스트 공백(5~10%)뿐이라, 성능 레버가 필요하면 GPU 일을 줄이는 쪽을 우선하기로 정함</span></li>
         <li><span class="sentence">속도 변경(WSOLA) 시제품 비교: 시간의 71%가 이미 C·SIMD인 numpy correlate라 옮겨도 상한 약 1.3배.</span><span class="sentence">FFT 상관은 단일 처리 1.6~1.8배 빨랐지만 4스레드 동시 처리에서 작업당 <strong>42.1ms로 현행 20.7ms보다 느려</strong> 교체하지 않음(출력은 6조합 바이트 동일)</span></li>
     </ul>
@@ -186,18 +186,18 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </div>
 </details>
 <details class="theme" id="t-capacity">
-    <summary><span class="sum-text">최대 동시 처리와 용량</span><span class="sum-hint">최대 동시 처리 확정 · 확정 캠페인에서 잡은 문제 · 느린 음성 · 용량을 상담원 수로 환산</span><span class="sum-close">최대 동시 처리와 용량 — 접기</span></summary>
+    <summary><span class="sum-text">최대 동시 처리와 용량</span><span class="sum-hint">최대 동시 처리 확정 · 확정 캠페인에서 잡은 문제 · 느린 음성 · 용량을 상담원 수로 환산</span><span class="sum-close">최대 동시 처리와 용량 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="concurrency">
     <p class="point"><strong>③ 최대 동시 처리 확정</strong>: 운영 조건 그대로, 음질을 지키는 선에서 수용 가능한 동시 요청 수를 확정.</p>
     <p class="pd-stage">현재 확정값 <span class="when">2026.10 하순</span></p>
     <ul class="detail-list">
         <li><span class="sentence">10월 하순 재확정: stage0 code_predictor <strong>KV 캐시</strong>와 참조 오디오 단독 인코딩을 적용한 뒤 2회 재측정.</span><span class="sentence">운영 조건에서 <strong>최적(≤600ms) 동시 44 · 마지노선(≤1초) 동시 60</strong>, 동시 64는 초과(1,021~1,121ms). 전 구간 불량·거절 0, 수용 게이트는 설정값 60</span></li>
-        <li><span class="sentence"><strong>닫힌 루프만으로는 실제 통화를 모사하지 못한다</strong>고 보고 <strong>열린 루프</strong>(도착률 고정) 측정을 새로 붙임 — 요청이 밀려도 다음 요청이 그대로 들어오는 구조라 포화 거동이 드러남.</span><span class="sentence">같은 도착률에서 KV 캐시 적용으로 첫 오디오 p50·p95 <strong>−16~20%</strong>, 포화 도착률(상담원 250명 규모 부하 모델) 실패율 <strong>6.1% → 0.2%</strong>.</span><span class="sentence">이후 재검증에서 열린 루프 부하기가 같은 문장을 반복하던 결함을 찾아 고쳤고, 절대값은 낙관됐을 수 있어 방향만 유지하고 재측정 대상으로 기록</span></li>
+        <li><span class="sentence"><strong>닫힌 루프만으로는 실제 통화를 모사하지 못한다</strong>고 보고 <strong>열린 루프</strong>(도착률 고정) 측정을 새로 붙임. 요청이 밀려도 다음 요청이 그대로 들어오는 구조라 포화 거동이 드러남.</span><span class="sentence">같은 도착률에서 KV 캐시 적용으로 첫 오디오 p50·p95 <strong>−16~20%</strong>, 포화 도착률(상담원 250명 규모 부하 모델) 실패율 <strong>6.1% → 0.2%</strong>.</span><span class="sentence">이후 재검증에서 열린 루프 부하기가 같은 문장을 반복하던 결함을 찾아 고쳤고, 절대값은 낙관됐을 수 있어 방향만 유지하고 재측정 대상으로 기록</span></li>
         <li><span class="sentence">60분 소크 <strong>39,483건</strong> 불량 0 · 엔진 메모리 증가 +3MiB</span></li>
         <li><span class="sentence">동시 60 무인 장시간 소크: HTTP 30.9시간 <strong>1,818,107건 불량 0</strong>(p95 891ms, 메모리 증가 0.81 MiB/h) · 웹 화면이 쓰는 WebSocket 경로 600분 <strong>588,481건 불량 0</strong>(p95 895ms)</span></li>
     </ul>
-    <p class="pd-stage">경과 — 9월 52 → 10월 56 → 60</p>
+    <p class="pd-stage">경과: 9월 52 → 10월 56 → 60</p>
     <ul class="detail-list">
         <li><span class="sentence">10월 4일간 전체 스윕으로 재확정: 후보 설정 13종을 단계마다 현행과 교대 3회 측정해 <strong>전부 기각</strong>, 전 워커 웜업 · 초반 90초 제외로 측정 기준도 강화.</span><span class="sentence">운영 기준은 <strong>최적(≤600ms) 동시 40 · 마지노선(≤1초) 동시 한도 56까지 전부 통과</strong>, HTTP·WebSocket 동일.</span><span class="sentence">9월 값 대비 향상분은 코드 변경과 측정 방식 변경이 섞여 있어 기여를 나누지 않고 그대로 기록</span></li>
         <li><span class="sentence">한국어 음성 16종 혼합 · 응답 완료 즉시 다음 요청(closed-loop) · 캐시 우회 조건에서 측정, 판정 기준은 첫 오디오 도착 p95.</span><span class="sentence"><strong>최적(≤600ms) 동시 28 · 마지노선(≤1초) 동시 52</strong>로, 같은 방식으로 잰 캠페인 전(8 · 16)의 약 3배. WebSocket 경로 마지노선은 48</span></li>
@@ -222,7 +222,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     <ul class="detail-list">
         <li><span class="sentence">엔진을 재생성할 때마다 음성 하나의 요청 30~40%가 첫 오디오 +250ms 늦어지고, 어느 음성인지는 매번 바뀌는 현상.</span><span class="sentence">동시 28 p95가 이 음성 유무로 <strong>420 ↔ 660ms</strong> 흔들려 최대 동시 처리 A/B 판정을 가리고 있었음</span></li>
         <li><span class="sentence">원인은 참조 음성 인코딩의 비결정성: 엔진은 참조 음성을 처음 쓸 때 bf16으로 인코딩해 캐시하는데, 같은 요청 묶음에 처음 쓰는 참조가 둘 이상이면 함께 인코딩함.</span><span class="sentence">bf16은 묶음 모양에 따라 같은 파일에서도 결과 코드가 달라짐(같은 파일 2개 묶음만으로 <strong>프레임 40% 상이</strong>).</span><span class="sentence">화자 문맥으로 붙는 끝 4프레임이 바뀌면 첫 방출이 통째 무음이 되어 무음 가드가 버리고, 한 방출 늦게 소리가 나감</span></li>
-        <li><span class="sentence">로컬 5개 인스턴스 재현 · 오프라인 인코더 하네스 · 서버 A/B로 확정: 현행은 인스턴스 2개 중 1개에서 느린 음성(p95 659ms), 단독 인코딩 강제는 <strong>0/2(p95 423·424ms)</strong>, fp32도 0/2.</span><span class="sentence">결정적인 단독 인코딩을 채택 — 위 10월 하순 재확정의 전제</span></li>
+        <li><span class="sentence">로컬 5개 인스턴스 재현 · 오프라인 인코더 하네스 · 서버 A/B로 확정: 현행은 인스턴스 2개 중 1개에서 느린 음성(p95 659ms), 단독 인코딩 강제는 <strong>0/2(p95 423·424ms)</strong>, fp32도 0/2.</span><span class="sentence">결정적인 단독 인코딩을 채택. 위 10월 하순 재확정의 전제</span></li>
     </ul>
 </div>
 <div class="blk" id="capacity-agents">
@@ -236,7 +236,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </div>
 </details>
 <details class="theme" id="t-memory">
-    <summary><span class="sum-text">안정성 — 메모리 누수</span><span class="sum-hint">메모리 누수 조사 결과 · 원인 6건 추적 · 상류 기여 (vLLM-Omni)</span><span class="sum-close">안정성 — 메모리 누수 — 접기</span></summary>
+    <summary><span class="sum-text">안정성: 메모리 누수</span><span class="sum-hint">메모리 누수 조사 결과 · 원인 6건 추적 · 상류 기여 (vLLM-Omni)</span><span class="sum-close">안정성: 메모리 누수 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="leak-result">
 <h4 class="detail-head">메모리 누수 조사 결과</h4>
@@ -269,7 +269,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </div>
 </details>
 <details class="theme" id="t-quality">
-    <summary><span class="sum-text">음질과 한국어 읽기</span><span class="sum-hint">기계음 원인 규명 · 무음 붕괴 · 품질 자동 감지 · 자가 치유 · 한국어 읽기 규칙</span><span class="sum-close">음질과 한국어 읽기 — 접기</span></summary>
+    <summary><span class="sum-text">음질과 한국어 읽기</span><span class="sum-hint">기계음 원인 규명 · 무음 붕괴 · 품질 자동 감지 · 자가 치유 · 한국어 읽기 규칙</span><span class="sum-close">음질과 한국어 읽기 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="robotic">
 <h4 class="detail-head">기계음 원인 규명과 설정 채택 <span class="when">2026.10</span></h4>
@@ -304,8 +304,8 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
 <div class="blk" id="tn">
     <p class="point"><strong>⑤ 한국어 읽기 규칙을 반복 점검으로 굳힘</strong>: 숫자·기호가 섞인 문장을 사람처럼 읽히게 하는 정규화(TN) 층을, 영역 점검을 거듭하며 교정.</p>
     <ul class="detail-list">
-        <li><span class="sentence">같은 영역을 날짜를 달리해 다시 점검하는 방식으로 규칙 결함을 들춤 — 교정 사례는 <strong>D-7·D+3을 날짜 수로 읽되 D-day 문맥에서만</strong>, <strong>좌석·열·게이트의 'A'를 암페어가 아닌 글자로</strong>, <strong>범위의 뒤쪽 단위(만·억)를 앞 숫자와 공유</strong>, 'M/D(요일)~M/D(요일)'를 날짜 범위로 읽기 등</span></li>
-        <li><span class="sentence">사전 키를 <strong>입력과 같은 방식으로 정규화</strong>(NFC·보이지 않는 문자 제거)한 뒤 대조하도록 수정 — 눈에 같아 보이는 키가 매칭되지 않던 원인.</span><span class="sentence">BCP-47 지역·문자 태그(ko-KR·zh-Hans·pt-BR)도 해당 언어로 해석</span></li>
+        <li><span class="sentence">같은 영역을 날짜를 달리해 다시 점검하는 방식으로 규칙 결함을 들춤. 교정 사례는 <strong>D-7·D+3을 날짜 수로 읽되 D-day 문맥에서만</strong>, <strong>좌석·열·게이트의 'A'를 암페어가 아닌 글자로</strong>, <strong>범위의 뒤쪽 단위(만·억)를 앞 숫자와 공유</strong>, 'M/D(요일)~M/D(요일)'를 날짜 범위로 읽기 등</span></li>
+        <li><span class="sentence">사전 키를 <strong>입력과 같은 방식으로 정규화</strong>(NFC·보이지 않는 문자 제거)한 뒤 대조하도록 수정. 눈에 같아 보이는 키가 매칭되지 않던 원인.</span><span class="sentence">BCP-47 지역·문자 태그(ko-KR·zh-Hans·pt-BR)도 해당 언어로 해석</span></li>
         <li><span class="sentence">워커마다 사전을 다시 읽던 것을 <strong>직렬화·합치기</strong>로 정리하고, 갱신 신호만 구독하도록 변경.</span><span class="sentence">한 회차가 실패해도 대기 신호를 잃지 않게 해 누락 방지</span></li>
         <li><span class="sentence">규칙 변경이 기존 발음을 깨뜨리지 않는지 <strong>불변식 기준선</strong>으로 회귀 확인. 사용자에게 보이는 규칙 설명에서 내부 메모·코드 식별자는 제거</span></li>
     </ul>
@@ -313,7 +313,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </div>
 </details>
 <details class="theme" id="t-method">
-    <summary><span class="sum-text">측정과 검증 체계</span><span class="sum-hint">측정 하네스 · 파라미터 전수 스크리닝 · 매일 도는 심층 점검 · 틀린 판단을 규칙으로</span><span class="sum-close">측정과 검증 체계 — 접기</span></summary>
+    <summary><span class="sum-text">측정과 검증 체계</span><span class="sum-hint">측정 하네스 · 파라미터 전수 스크리닝 · 매일 도는 심층 점검 · 틀린 판단을 규칙으로</span><span class="sum-close">측정과 검증 체계 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="harness">
     <p><strong>측정 하네스:</strong> 성능 스윕을 도구화하던 중 "0.6B 라벨로 1.7B를 측정"한 오라벨 사고를 겪고, 측정 자체를 믿을 수 있게 만드는 안전장치를 하네스에 내장.</p>
@@ -363,7 +363,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </div>
 </details>
 <details class="theme" id="t-system">
-    <summary><span class="sum-text">시스템과 구현</span><span class="sum-hint">과제 배경 · 시스템 구조 · 아키텍처 · 기능 · 운영 · 핵심 엔지니어링 9건 · 2인 체제 설계와 인수인계 · 데모 영상</span><span class="sum-close">시스템과 구현 — 접기</span></summary>
+    <summary><span class="sum-text">시스템과 구현</span><span class="sum-hint">과제 배경 · 시스템 구조 · 아키텍처 · 기능 · 운영 · 핵심 엔지니어링 9건 · 2인 체제 설계와 인수인계 · 데모 영상</span><span class="sum-close">시스템과 구현 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="background">
     <h4 class="detail-head">과제 배경</h4>
@@ -373,11 +373,11 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
 <h4 class="detail-head">시스템 구조</h4>
     <div class="diagram-grid">
         <figure class="diagram-fig">
-            <img class="diagram" src="/assets/images/tts-physical-architecture.svg" alt="Qwen3-TTS 물리 구조도 — 클라이언트/SDK에서 tts-api를 거쳐 vLLM(GPU) 엔진으로 가는 컨테이너 구성(2026.10 제거한 Supertonic CPU 엔진 포함 시점의 그림)">
+            <img class="diagram" src="/assets/images/tts-physical-architecture.svg" alt="Qwen3-TTS 물리 구조도: 클라이언트/SDK에서 tts-api를 거쳐 vLLM(GPU) 엔진으로 가는 컨테이너 구성(2026.10 제거한 Supertonic CPU 엔진 포함 시점의 그림)">
             <figcaption class="caption"><span class="sentence">물리 구조: 컨테이너 단위 배치.</span><span class="sentence">실선이 기동 중인 경로, 점선은 미기동(nginx, PostgreSQL, vllm-b).</span><span class="sentence">그림의 Supertonic(CPU) 경로는 2026.10 제거</span></figcaption>
         </figure>
         <figure class="diagram-fig">
-            <img class="diagram" src="/assets/images/tts-logical-architecture.svg" alt="Qwen3-TTS 논리 구조도 — 입력·인증·텍스트 처리·음성 합성·품질 캐시를 거쳐 스트리밍/배치로 출력되는 6개 계층">
+            <img class="diagram" src="/assets/images/tts-logical-architecture.svg" alt="Qwen3-TTS 논리 구조도: 입력·인증·텍스트 처리·음성 합성·품질 캐시를 거쳐 스트리밍/배치로 출력되는 6개 계층">
             <figcaption class="caption"><span class="sentence">논리 구조: 요청이 거치는 6개 계층.</span><span class="sentence">캐시 히트면 텍스트 처리와 합성을 생략.</span></figcaption>
         </figure>
     </div>
@@ -392,7 +392,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
     </ul>
     <ul class="detail-list">
         <li>10개 언어 지원 (vLLM 엔진 기준. CPU 엔진을 쓰던 동안은 Supertonic 31개를 합쳐 중복 제외 32개, 2026.10 CPU 엔진 제거로 정리)</li>
-        <li><span class="sentence">다국어 음성 확장: 라이선스를 확인한 공개 데이터셋 음성 후보를 2차 심사(10문장 × 10회 — 무음 붕괴 · STT 일치 · 화자 유사도)로 걸러 기본 활성 음성 <strong>22 → 62개</strong>(10개 언어).</span><span class="sentence">음성마다 라이선스 상태를 기록하고, 사용이 제한된 음성은 켤 수 없게 막음</span></li>
+        <li><span class="sentence">다국어 음성 확장: 라이선스를 확인한 공개 데이터셋 음성 후보를 2차 심사(10문장 × 10회: 무음 붕괴 · STT 일치 · 화자 유사도)로 걸러 기본 활성 음성 <strong>22 → 62개</strong>(10개 언어).</span><span class="sentence">음성마다 라이선스 상태를 기록하고, 사용이 제한된 음성은 켤 수 없게 막음</span></li>
         <li>참조 음성 124개를 엔진 판정 기준(끝무음 · 끊김 · 피크 포화)으로 점검해 당시 활성 25개 중 재녹음·교체 검토 대상 8개 선별 (2026.10)</li>
         <li>ITN 정규화 정확도 50.1% → 70.9% (검증셋 기준)</li>
     </ul>
@@ -413,7 +413,7 @@ description: "Qwen3-TTS 플랫폼 구축 — 첫 소리 426→114ms, 엔진 처�
         <li><span class="sentence"><strong>스토리지 누수</strong>: 보이스를 삭제해도 디스크 사용량이 계속 증가.</span><span class="sentence">원본을 지워도 파생된 MD5 해시 캐시 파일이 남는 구조여서, 파생 파일까지 추적해 함께 지우는 Deep GC를 구현해 차단</span></li>
         <li><span class="sentence"><strong>웹소켓 세션 탈취 방어</strong>: 비밀번호를 바꿔도 이미 발급된 토큰으로 웹소켓 연결이 열리는 허점 발견.</span><span class="sentence">토큰 발급 시점과 password_changed_at을 대조해 변경 이전 토큰을 전부 무효화</span></li>
         <li><span class="sentence"><strong>ITN 정규화</strong>: URL·이메일을 한국어로 부자연스럽게 읽는 문제.</span><span class="sentence">자연스러운 발음으로 변환하는 스마트 ITN 엔진을 직접 개발해 정규화 정확도 50.1% → 70.9%</span></li>
-        <li><span class="sentence"><strong>CPU 스파이크 (ReDoS 가드 오버헤드)</strong>: 정규식 치환의 ReDoS 방어용 ThreadPoolExecutor(max_workers=1) 가드가 치환마다 새로 인스턴스화되어 다수 합성 시 CPU 스파이크와 지연을 유발.</span><span class="sentence">오버엔지니어링된 가드를 철거하고 네이티브 C 구현체(re.sub) 동기 호출로 교체해 핫 패스 병목 제거.</span><span class="sentence"><strong>다만 방어를 없앤 채로 두지 않고 11월에 재설계</strong> — 런타임 가드 대신 <strong>사용자 정규식을 저장 시점에 시간 측정</strong>해 다항 백트래킹을 거부하고, 길이 0 일치 패턴(<code>\b</code>·lookaround)은 치환이 공백·구두점일 때만 허용. 통과한 검사 결과만 캐시해 워커당 1회로 비용 고정</span></li>
+        <li><span class="sentence"><strong>CPU 스파이크 (ReDoS 가드 오버헤드)</strong>: 정규식 치환의 ReDoS 방어용 ThreadPoolExecutor(max_workers=1) 가드가 치환마다 새로 인스턴스화되어 다수 합성 시 CPU 스파이크와 지연을 유발.</span><span class="sentence">오버엔지니어링된 가드를 철거하고 네이티브 C 구현체(re.sub) 동기 호출로 교체해 핫 패스 병목 제거.</span><span class="sentence"><strong>다만 방어를 없앤 채로 두지 않고 11월에 재설계</strong>: 런타임 가드 대신 <strong>사용자 정규식을 저장 시점에 시간 측정</strong>해 다항 백트래킹을 거부하고, 길이 0 일치 패턴(<code>\b</code>·lookaround)은 치환이 공백·구두점일 때만 허용. 통과한 검사 결과만 캐시해 워커당 1회로 비용 고정</span></li>
         <li><span class="sentence"><strong>전면 백색소음 장애</strong>: vLLM 0.24 전환 직후 모든 합성이 백색소음으로 재생되는 문제를 추적해, 엔진의 SSE(JSON) 응답이 그대로 PCM으로 재생된 것이 원인임을 확인.</span><span class="sentence">응답 포맷을 오디오로 강제해 해결</span></li>
         <li><span class="sentence"><strong>스트리밍 WAV 헤더 정리</strong>: 엔진이 문장마다 RIFF 헤더를 붙여 보내 클라이언트 디코딩이 어긋나는 문제.</span><span class="sentence">문장별 헤더를 걷어내고 세션 전체에 스트리밍 WAV 헤더를 한 번만 내보내는 구조로 정리해 해결</span></li>
         <li><span class="sentence"><strong>크래시로 오진할 뻔한 스트림 집단 절단</strong>: 고부하 burst 중 스트림이 무더기로 끊기고 수 분간 무응답.</span><span class="sentence">엔진 크래시로 보였으나 컨테이너 재시작 횟수가 0인 것을 확인하고 가설 폐기.</span><span class="sentence">실체는 과부하 구간에서 엔진의 "sr concat" 경고(업스트림이 인정한 무해한 로그)가 무더기로 뜨는 사이 API의 vLLM 서킷이 열리고, 폴백이 빈 응답을 반환한 연쇄.</span><span class="sentence">동시 한도를 실링(40)보다 한 티어 낮춰(36) 과부하 진입 자체를 완화</span></li>
