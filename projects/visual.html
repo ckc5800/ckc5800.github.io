@@ -1,7 +1,7 @@
 ---
 layout: default
 title: '한국어 멀티모달 상품 검색 (visual-search)'
-description: '한국어 문장형 질의는 색·성별 같은 세부 조건에서 임베딩 검색만으로 정확도가 떨어짐 — 실패를 gold 크기 구간별로 분해해 원인을 먼저 규명한 뒤, 질의에서 속성을 뽑아 메타 필터로 결합'
+description: '한국어 문장형 질의는 색·성별 같은 세부 조건에서 임베딩 검색만으로 정확도가 떨어짐: 실패를 gold 크기 구간별로 분해해 원인을 먼저 규명한 뒤, 질의에서 속성을 뽑아 메타 필터로 결합'
 ---
 <div class="pd pd-simple">
 <p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 개인 프로젝트</p>
@@ -41,10 +41,10 @@ description: '한국어 문장형 질의는 색·성별 같은 세부 조건에�
 
     <h4 class="detail-head" id="visual-sec2">구현</h4>
     <ul class="detail-list">
-        <li>이미지+텍스트 복합 질의 — "이 상품이랑 비슷한데 검정색으로": 스타일은 임베딩 가중 합성, 속성은 메타 필터가 담당</li>
-        <li>대화형 정교화 — 후속 발화를 조건 병합, 부정어(말고·빼고) 처리, 대화 경로 UI. 서버는 무상태</li>
-        <li><span class="sentence">FastAPI + 바닐라 JS 데모 — 44K 인덱스에서 검색 응답 <strong>중앙 36ms</strong>(서버 내부 임베딩 24.5 + 랭킹 6.6ms).</span><span class="sentence">질의 임베딩 LRU 캐시가 붙으면 반복 질의는 <strong>13ms</strong>로 단축 (로컬 CPU 재측정, 신규 질의 n=8 중앙).</span><span class="sentence">응답에 단계별 타이밍을 실어 어디서 시간이 가는지 보이게 함</span></li>
-        <li>44K 규모라 정확 탐색(numpy 내적) 채택 — ANN 도입 시점을 규모 기준으로 명시</li>
+        <li>이미지+텍스트 복합 질의: "이 상품이랑 비슷한데 검정색으로": 스타일은 임베딩 가중 합성, 속성은 메타 필터가 담당</li>
+        <li>대화형 정교화: 후속 발화를 조건 병합, 부정어(말고·빼고) 처리, 대화 경로 UI. 서버는 무상태</li>
+        <li><span class="sentence">FastAPI + 바닐라 JS 데모: 44K 인덱스에서 검색 응답 <strong>중앙 36ms</strong>(서버 내부 임베딩 24.5 + 랭킹 6.6ms).</span><span class="sentence">질의 임베딩 LRU 캐시가 붙으면 반복 질의는 <strong>13ms</strong>로 단축 (로컬 CPU 재측정, 신규 질의 n=8 중앙).</span><span class="sentence">응답에 단계별 타이밍을 실어 어디서 시간이 가는지 보이게 함</span></li>
+        <li>44K 규모라 정확 탐색(numpy 내적) 채택. ANN 도입 시점을 규모 기준으로 명시</li>
     </ul>
 
     <p class="repo-link"><a href="https://github.com/ckc5800/visual-search" target="_blank">GitHub 저장소 (데모 GIF·평가 리포트·번역문 전수 기록)</a></p><h4 class="detail-head" id="visual-sec3">성과</h4>

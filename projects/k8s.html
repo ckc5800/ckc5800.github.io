@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Kubernetes-based AI Infrastructure'
-description: 'AI 서비스 20여 개를 수동 배포해 한 번에 수 시간이 걸리고, 장애가 나도 클러스터 어디서 무엇이 터졌는지 볼 수단이 없었음 — 3인 인프라 팀으로 사내 첫 K8s 플랫폼 구축. 그중 관측성 전 계층(지표·경보·로그)과 스토리지(NFS PV/PVC)를 맡아, 20여 개 모델이 도는…'
+description: 'AI 서비스 20여 개를 수동 배포해 한 번에 수 시간이 걸리고, 장애가 나도 클러스터 어디서 무엇이 터졌는지 볼 수단이 없었음. 3인 인프라 팀으로 사내 첫 K8s 플랫폼 구축. 그중 관측성 전 계층(지표·경보·로그)과 스토리지(NFS PV/PVC)를 맡아, 20여 개 모델이 도는…'
 ---
 <div class="pd pd-simple">
 <p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 추론 서빙 · 성능 엔지니어링</p>
@@ -9,7 +9,7 @@ description: 'AI 서비스 20여 개를 수동 배포해 한 번에 수 시간�
 <section class="group" id="top">
 <div class="project">
     <h2 class="pd-title">Kubernetes-based AI Infrastructure <span class="badge">인피닉</span></h2>
-    <p class="project-meta">2024.08 ~ 2025.04 · 3인 인프라 팀 — 관측성 · 스토리지 담당</p>
+    <p class="project-meta">2024.08 ~ 2025.04 · 3인 인프라 팀 · 관측성 · 스토리지 담당</p>
     <dl class="ps">
         <dt>문제</dt><dd>AI 서비스 20여 개를 수동 배포해 한 번에 수 시간이 걸리고, 장애가 나도 클러스터 어디서 무엇이 터졌는지 볼 수단이 없었음</dd>
         <dt>해결</dt><dd><span class="sentence">3인 인프라 팀으로 사내 첫 K8s 플랫폼 구축.</span><span class="sentence">그중 <strong>관측성 전 계층(지표·경보·로그)과 스토리지(NFS PV/PVC)</strong>를 맡아, 20여 개 모델이 도는 클러스터를 들여다보고 모델·데이터 볼륨을 관리</span></dd>
@@ -44,19 +44,19 @@ description: 'AI 서비스 20여 개를 수동 배포해 한 번에 수 시간�
     <h4 class="detail-head" id="k8s-sec2">팀 구성과 담당</h4>
     <p><span class="sentence">인프라 엔지니어 3인이 온프레미스에 사내 첫 Kubernetes 플랫폼을 구축.</span><span class="sentence">아래가 팀이 만든 전체 구성이고, 그중 <strong>관측성 계층과 스토리지가 본인 담당</strong>.</span></p>
     <ul class="detail-list">
-        <li>클러스터·네트워크 — MetalLB LoadBalancer, Ingress-nginx 라우팅 <span class="who">팀</span></li>
-        <li><strong>스토리지 — NFS 기반 PV/PVC로 모델·데이터 영속 볼륨 관리</strong> <span class="who mine">본인</span></li>
-        <li>배포 파이프라인 — GitLab → Jenkins·Argo Workflow → Harbor → ArgoCD GitOps <span class="who">팀</span></li>
-        <li><strong>지표·경보 — Prometheus 수집, Grafana 대시보드, AlertManager 경보 규칙</strong> <span class="who mine">본인</span></li>
-        <li><strong>로그 — Elasticsearch(ELK)와 Loki를 클러스터에 직접 설치해 수집·조회 환경 구성</strong> <span class="who mine">본인</span></li>
+        <li>클러스터·네트워크: MetalLB LoadBalancer, Ingress-nginx 라우팅 <span class="who">팀</span></li>
+        <li><strong>스토리지: NFS 기반 PV/PVC로 모델·데이터 영속 볼륨 관리</strong> <span class="who mine">본인</span></li>
+        <li>배포 파이프라인: GitLab → Jenkins·Argo Workflow → Harbor → ArgoCD GitOps <span class="who">팀</span></li>
+        <li><strong>지표·경보: Prometheus 수집, Grafana 대시보드, AlertManager 경보 규칙</strong> <span class="who mine">본인</span></li>
+        <li><strong>로그: Elasticsearch(ELK)와 Loki를 클러스터에 직접 설치해 수집·조회 환경 구성</strong> <span class="who mine">본인</span></li>
     </ul>
 
     <h4 class="detail-head" id="k8s-sec3">구현</h4>
     <ul class="detail-list">
         <li>Prometheus로 클러스터·노드·워크로드 지표를 수집하고, Grafana 대시보드로 20여 개 모델의 상태를 한 화면에서 보게 구성</li>
         <li>AlertManager 경보 규칙을 세워 장애를 사람이 발견하기 전에 알리도록 전환</li>
-        <li>로그는 관리형 서비스 없이 클러스터에 Elasticsearch, Loki를 직접 설치·운영 — 온프레미스라 외부 로깅 SaaS를 쓸 수 없는 조건</li>
-        <li><span class="sentence">스토리지 — 용도별로 나뉘어 있던 서버들(모델 가중치 보관, DB 등)을 클러스터로 통합하는 과정이라 저장소가 한 곳이 아니었음.</span><span class="sentence">각 저장소를 NFS로 노출하고 용도별 PV를 만들어 워크로드가 PVC로 바인딩하도록 구성해, 파드가 재시작돼도 모델 가중치를 다시 받지 않게 됨</span></li>
+        <li>로그는 관리형 서비스 없이 클러스터에 Elasticsearch, Loki를 직접 설치·운영. 온프레미스라 외부 로깅 SaaS를 쓸 수 없는 조건</li>
+        <li><span class="sentence">스토리지: 용도별로 나뉘어 있던 서버들(모델 가중치 보관, DB 등)을 클러스터로 통합하는 과정이라 저장소가 한 곳이 아니었음.</span><span class="sentence">각 저장소를 NFS로 노출하고 용도별 PV를 만들어 워크로드가 PVC로 바인딩하도록 구성해, 파드가 재시작돼도 모델 가중치를 다시 받지 않게 됨</span></li>
         <li>구축 이후 클러스터 장애 대응과 리소스 관리에 팀의 일원으로 참여</li>
     </ul>
 
