@@ -52,7 +52,7 @@ description: 'RAG 정답률이 낮을 때 검색·청킹·생성 중 어디가 �
         <li><span class="sentence">평가셋을 10 → 51 → 140문항으로 늘려가며 재측정. 현재 <strong>140문항 88.6·89.3%</strong>(qwen3.5:9b, 같은 조건 2회).</span><span class="sentence">같은 조건에서 직전 기본 모델 qwen2.5:7b는 80.0%였고, 오른 24문항 중 23이 그동안 막혀 있던 집계·비교·열거 문항.</span><span class="sentence">실패를 검색·청킹·생성 층으로 나눠 병목이 생성 단계임을 수치로 확인하고 컨텍스트 수를 튜닝</span></li>
         <li><span class="sentence">코퍼스를 <strong>54 → 842청크(15.6배)</strong>로 늘린 뒤 튜닝값을 전수 재검증: 작은 코퍼스에서 정한 청크 크기·top-N·HyDE 판정이 그대로 유지됨을 확인.</span><span class="sentence">"코퍼스가 작아서 기각했다"던 유보를 실제로 시험한 결과.</span><span class="sentence">검색 지표는 10문항 앵커의 recall@1 90%가 확장 평가에서 착시로 드러나, 결론을 확장본 기준으로 갱신하고 하이브리드 검색 결함 7건을 수정</span></li>
         <li><span class="sentence">채점기가 동의 표기를 오답으로 세고 있던 것을 발견.</span><span class="sentence"><strong>6%p를 정정</strong>: 지표를 쓰기 전에 지표부터 검증한 경우.</span><span class="sentence">기본 모델도 3B → 7B로 전환해 <strong>+8%p(77 → 85%)</strong>를 지연 비용 없이 얻고, 재작성률이 67~76%에서 16%로 떨어지는 것까지 재측정</span></li>
-        <li><span class="sentence">모델 세대 비교(qwen2.5:7b · qwen3:8b · qwen3.5:9b)에서 처음 집계는 qwen3.5가 현행과 정확히 동률이었으나, 갈라 보니 악화가 날짜 문항에만 몰려 있었고 그중 9건이 정답.</span><span class="sentence">"2023 년 11 월"처럼 단위 앞을 띄워 쓰는 표기와 천 단위 쉼표를 채점기가 오답으로 세 <strong>8%p를 숨기고</strong> 있었음. 규칙으로 정정하자 다른 모델 런은 변화 0이라 모델이 아닌 표기 문제임을 확인</span></li>
+        <li><span class="sentence">모델 세대 비교(qwen2.5:7b · qwen3:8b · qwen3.5:9b)에서 처음 집계는 qwen3.5가 현행과 정확히 동률이었으나, 갈라 보니 악화가 날짜 문항에만 몰려 있었고 그중 9건이 정답.</span><span class="sentence">"2023 년 11 월"처럼 단위 앞을 띄워 쓰는 표기와 천 단위 쉼표를 채점기가 오답으로 세 <strong>8%p 낮게 매기고</strong> 있었음. 규칙으로 정정하자 다른 모델 런은 변화 0이라 모델이 아닌 표기 문제임을 확인</span></li>
         <li><span class="sentence">코퍼스에 답이 없는 거부 문항 10개를 넣어 <strong>환각 측정 지표 신설</strong>.</span><span class="sentence">컨텍스트를 넓힐수록 환각이 느는 트레이드오프를 실측</span></li>
     </ul>
 
@@ -70,7 +70,7 @@ description: 'RAG 정답률이 낮을 때 검색·청킹·생성 중 어디가 �
         <li><span class="sentence">Parent-Child 청킹: 초기엔 유일하게 풀던 집계 질문을 base의 top-N 확장이 함께 해결했고 child recall@1도 열위(78% vs 89%)라 미채택.</span><span class="sentence">판단 근거를 코드 주석에 기록</span></li>
         <li>시맨틱 청킹(임베딩 유사도 breakpoint, 직접 구현): 동일 조건 비교에서 base가 전 지표 우위로 미채택</li>
         <li>격리 단일 호출의 판단이 전체 파이프라인 반복 측정에서 뒤집힌 사례 확보. n=1 실험의 함정을 직접 측정해 문서화</li>
-        <li>이 사이트의 프로젝트 검색이 살아있는 데모: BM25 레이어를 순수 브라우저 JS로 이식 (다중 단어 AND, 한글 바이그램으로 조사·어미 대응, 관련도순 정렬). 목차의 검색창에서 바로 체험 가능</li>
+        <li>이 사이트의 프로젝트 검색이 실제로 동작하는 데모: BM25 레이어를 순수 브라우저 JS로 이식 (다중 단어 AND, 한글 바이그램으로 조사·어미 대응, 관련도순 정렬). 목차의 검색창에서 바로 체험 가능</li>
     </ul>
 
     <p class="repo-link"><a href="https://github.com/ckc5800/rag-agent" target="_blank">GitHub 저장소 (코드 및 개선 히스토리)</a></p>
