@@ -344,8 +344,8 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 소리 426→114ms, 엔진 처리�
         <li><span class="sentence">규칙 2개 고정: <strong>결함 주장은 실행으로 확증</strong>(코드 읽기만으로 보고 금지), <strong>내가 세운 가설도 틀리면 그대로 기록</strong>.</span><span class="sentence">스스로 기각한 가설·리드 <strong>75건</strong>까지 기록</span></li>
         <li><span class="sentence">미수정 항목은 다음 회차 리포트에 "이월 N건 전부 미수정 지속"으로 따라붙게 해, 조용히 사라지지 않도록 원장을 유지</span></li>
         <li><span class="sentence">실행으로 확증한 예: <strong>백업은 돌고 있는데 복구는 되지 않는 상태</strong>를 실제 컨테이너로 재현(복원 명령이 성공 코드를 반환하면서 운영 DB를 바꾸지 않음), 캐시가 잘못 변환된 오디오를 <strong>만료 없이 영구 적재</strong>하던 경로, 긴 입력의 말미 9%가 조용히 잘리던 길이 상한 충돌</span></li>
-        <li><span class="sentence"><strong>발견과 수정은 별개</strong>: 리포트 87건의 구현 결함 502건을 현재 코드와 재대조한 결과 <strong>고쳐진 것은 55건(11%)</strong>, 미해결 HIGH 23건.</span><span class="sentence">원인: 발견을 야간에 고치던 루틴(2026.07~08, 32커밋)이 8월 말 스케줄러에서 빠진 뒤 결함이 누적되기만 함.</span><span class="sentence">이후 미해결 HIGH·MED 261건을 적대적 검증 3회로 다시 걸러 <strong>수정 확정 142건 중 141건 마감</strong></span></li>
-        <li><span class="sentence">대조는 도메인별 읽기 전용 에이전트 6개가 리포트의 인용 코드를 현재 HEAD 에서 다시 열고, 수정 커밋을 이력 검색으로 찾는 방식, 부분 수정은 미해결로 분류.</span><span class="sentence">이후 수정은 구 코드 재현 → 수정 → 실엔진 비회귀 순으로 진행(적대적 감사 결함 21커밋). 점검 기간 동안 유닛 스위트는 <strong>206 → 511개</strong></span></li>
+        <li><span class="sentence"><strong>발견과 수정은 별개</strong>: 리포트 87건의 구현 결함 502건을 현재 코드와 재대조한 결과 <strong>고쳐진 것은 55건(11%)</strong>, 미해결 HIGH 23건.</span><span class="sentence">원인: 발견을 야간에 고치던 루틴(2026.07~08, 32커밋)이 8월 말 스케줄러에서 빠진 뒤 결함이 누적되기만 함.</span><span class="sentence">이후 미해결 HIGH·MED 261건을 반박 관점의 교차 재검증 3회로 다시 걸러 <strong>수정 확정 142건 중 141건 마감</strong></span></li>
+        <li><span class="sentence">대조는 도메인별 읽기 전용 에이전트 6개가 리포트의 인용 코드를 현재 HEAD 에서 다시 열고, 수정 커밋을 이력 검색으로 찾는 방식, 부분 수정은 미해결로 분류.</span><span class="sentence">이후 수정은 구 코드 재현 → 수정 → 실엔진 비회귀 순으로 진행(재검증에서 나온 결함 수정 21커밋). 점검 기간 동안 유닛 스위트는 <strong>206 → 511개</strong></span></li>
     </ul>
 </div>
 <div class="blk" id="rules">
