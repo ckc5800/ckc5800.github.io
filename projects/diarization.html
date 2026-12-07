@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Speaker Diarization with Pyannote'
-description: '자사 메신저 제품의 영상통화 회의록 기능에 화자 구분이 필요했으나, STT는 텍스트만 돌려줘 누가 말했는지 알 수 없었음. Pyannote 사전 학습 모델을 평가하고 데이터를 모아 파인튜닝을 시도했으나 DER 개선이 없어 미채택. 판단 근거와 회고를 아래 기록'
+description: '자사 메신저 제품의 영상통화 회의록 기능에 화자 구분이 필요했으나, STT는 텍스트만 돌려줘 누가 말했는지 알 수 없었음. Pyannote 사전 학습 모델을 평가하고 공개 화자 분리 데이터로 파인튜닝을 시도했으나 DER 개선이 없어 미채택. 판단 근거와 회고를 아래 기록'
 ---
 <div class="pd pd-simple">
 <p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 모델 개발 · 연구</p>
@@ -12,7 +12,7 @@ description: '자사 메신저 제품의 영상통화 회의록 기능에 화자
     <p class="project-meta">2025.04 ~ 2025.07 · 화자 분리 모델 평가 · 파인튜닝 (미채택)</p>
     <dl class="ps">
         <dt>문제</dt><dd>자사 메신저 제품의 영상통화 회의록 기능에 화자 구분이 필요했으나, STT는 텍스트만 돌려줘 누가 말했는지 알 수 없었음</dd>
-        <dt>해결</dt><dd><span class="sentence">Pyannote 사전 학습 모델을 평가하고 데이터를 모아 파인튜닝을 시도했으나 DER 개선이 없어 미채택. 판단 근거와 회고를 아래 기록</span></dd>
+        <dt>해결</dt><dd><span class="sentence">Pyannote 사전 학습 모델을 평가하고 공개 화자 분리 데이터로 파인튜닝을 시도했으나 DER 개선이 없어 미채택. 판단 근거와 회고를 아래 기록</span></dd>
     </dl>
     <div class="tech-tags">
         <span class="tech-tag">Pyannote</span>
@@ -34,7 +34,7 @@ description: '자사 메신저 제품의 영상통화 회의록 기능에 화자
 
     <h4 class="detail-head" id="diarization-sec2">구현</h4>
     <p><span class="sentence"><strong>모델 평가:</strong> Pyannote 사전 학습 모델의 DER을 측정하고, 채택 가능한 수준인지 판정하는 것이 1차 목표였음.</span></p>
-    <p><span class="sentence"><strong>파인튜닝 시도:</strong> 화자 분리 데이터를 모아 파라미터 튜닝과 학습을 수행하고 DER로 평가.</span></p>
+    <p><span class="sentence"><strong>파인튜닝 시도:</strong> 공개 화자 분리 데이터로 파라미터 튜닝과 학습을 수행하고 DER로 평가.</span></p>
 
     <h4 class="detail-head" id="diarization-sec3">성과</h4>
     <ul class="detail-list">
