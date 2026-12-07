@@ -384,7 +384,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 소리 426→114ms, 엔진 처리�
 </div>
 <div class="blk" id="stack">
     <p><span class="sentence"><strong>시스템 아키텍처:</strong> FastAPI WebSocket/REST 게이트웨이 + vLLM-Omni(Qwen3-TTS) 추론 엔진 + Redis 분산락 & 캐싱 + React 대시보드.</span><span class="sentence">문장 단위 논리 청킹 및 WebSocket 스트리밍으로 TTFB 단축.</span></p>
-    <p><strong>기능 확장:</strong> 참조 음성 3~10초만으로 화자 목소리를 복제하는 ICL 기반 음성복제 기능 구현.</p>
+    <p><strong>기능 확장:</strong> 참조 음성 5~11초(권장)만으로 화자 목소리를 복제하는 ICL 기반 음성복제 기능 구현.</p>
     <ul class="detail-list">
         <li><span class="sentence">OpenAI TTS API 호환 인터페이스 + 기존 WebSocket 프로토콜 호환 레이어로 외부 서비스가 코드 수정 없이 연동.</span><span class="sentence">세 번째로 Soniox TTS WebSocket 형식을 추가, 클라이언트가 텍스트를 조각으로 흘려보내면 문장 경계마다 합성 큐에 넣고 스트림별 순서는 지키되 스트림끼리는 병렬 처리. PCM·μ-law·A-law·WAV, 8~48kHz, Python·TypeScript SDK 동봉</span></li>
         <li>Redis 기반 Atomic quota·분산락·Circuit Breaker 등 장애 대응 로직</li>
