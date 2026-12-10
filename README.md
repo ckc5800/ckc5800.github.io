@@ -2,7 +2,7 @@
 
 포트폴리오 사이트: **https://ckc5800.github.io**
 
-6년차 AI Inference/Serving Engineer의 프로젝트, 논문, 기술 스택을 한눈에 볼 수 있는 포트폴리오.
+AI Inference/Serving Engineer의 프로젝트, 논문, 기술 스택을 한눈에 볼 수 있는 포트폴리오(2020년부터 AI 개발).
 
 ## 구성
 
