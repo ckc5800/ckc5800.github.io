@@ -28,9 +28,9 @@ description: AI Inference/Serving Engineer 이윤선의 포트폴리오. TTS·ST
     <div class="projects-grid">
         <a class="project-card" href="/projects/tts.html">
             <h3>실시간 TTS 서빙</h3>
-            <p><span class="sentence">단독 구축해 사내 솔루션으로 운영 중인 TTS 플랫폼.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁힌 뒤, 문장 단위 스트리밍으로 첫 응답을 줄이고 FP8 양자화·vLLM 0.24 마이그레이션으로 처리량을 올림.</span><span class="sentence">지표를 헤더 도착(TTFB)에서 실제 재생 시작으로 바꾸자 드러난 버퍼 두 곳을 걷어내 첫 소리를 114ms로.</span></p>
+            <p><span class="sentence">단독 구축해 사내 솔루션으로 운영 중인 TTS 플랫폼.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁힌 뒤, 문장 단위 스트리밍으로 첫 응답을 줄이고 FP8 양자화·vLLM 0.24 마이그레이션으로 처리량을 올림.</span><span class="sentence">지표를 헤더 도착(TTFB)에서 실제 재생 시작으로 바꾸자 드러난 버퍼 두 곳을 걷어내 첫 음성 응답을 114ms로.</span></p>
             <div class="metrics">
-                <div class="metric"><span class="metric-value">426 → 114ms</span><span class="metric-label">첫 소리 지연</span></div>
+                <div class="metric"><span class="metric-value">426 → 114ms</span><span class="metric-label">첫 음성 응답 지연</span></div>
                 <div class="metric"><span class="metric-value">0.73 → 3.09 rps</span><span class="metric-label">플랫폼 엔진 처리량</span></div>
                 <div class="metric"><span class="metric-value">16 → 60</span><span class="metric-label">동시 처리 · p95 1초 이내</span></div>
             </div>
@@ -43,7 +43,7 @@ description: AI Inference/Serving Engineer 이윤선의 포트폴리오. TTS·ST
 
         <a class="project-card" href="/projects/k8s.html">
             <h3>MLOps 인프라</h3>
-            <p><span class="sentence">3인 팀의 사내 첫 Kubernetes 구축에서 관측성 전 계층을 맡음.</span><span class="sentence">Prometheus, Grafana, AlertManager로 지표와 경보를, 온프레미스라 Elasticsearch, Loki를 직접 설치해 로그를 세움.</span></p>
+            <p><span class="sentence">3인 팀의 사내 첫 Kubernetes 구축에서 관측성 전 계층을 맡음.</span><span class="sentence">Prometheus, Grafana, AlertManager로 지표와 경보를, 온프레미스라 Elasticsearch, Loki를 직접 설치해 로그 수집 환경을 구성함.</span></p>
             <div class="metrics">
                 <div class="metric"><span class="metric-value">5종</span><span class="metric-label">직접 구축한 관측 스택</span></div>
                 <div class="metric"><span class="metric-value">20여 개</span><span class="metric-label">관측 대상 ML 모델</span></div>

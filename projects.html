@@ -25,15 +25,15 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
     </div>
     <div class="side-nav-group">
         <div class="side-nav-label">모델 개발 · 연구</div>
-        <a href="#diarization">Speaker Diarization</a>
+        <a href="#diarization">화자 분리 검토</a>
         <a href="#nlp">NLP 요약</a>
-        <a href="#seg3d">3D Segmentation</a>
+        <a href="#seg3d">3D 시맨틱 세그멘테이션</a>
         <a href="#latent">생성모델 연구</a>
         <a href="#tank">전차 탐지</a>
     </div>
     <div class="side-nav-group">
         <div class="side-nav-label">데이터 · 도구</div>
-        <a href="#ocr">OCR Annotation Tool</a>
+        <a href="#ocr">OCR 데이터 생성 툴</a>
         <a href="#quhedge">금융 데이터 파이프라인</a>
     </div>
     <div class="side-nav-group">
@@ -44,7 +44,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
         <a href="#pdm">예지보전 Agent</a>
         <a href="#visual">멀티모달 상품 검색</a>
         <a href="#forecast">수요 예측</a>
-        <a href="#mcp">MCP Server</a>
+        <a href="#mcp">포트폴리오 MCP 서버</a>
     </div>
     <div class="side-nav-group">
         <div class="side-nav-label">대회 · 대외 팀 프로젝트</div>
@@ -69,7 +69,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
         </a>
         <a class="pick-card" href="/projects/seg3d.html">
             <span class="pick-num">특허 2건 · 논문 2편</span>
-            <span class="pick-name">3D Semantic Segmentation Research</span>
+            <span class="pick-name">3D 시맨틱 세그멘테이션 연구</span>
             <span class="pick-note">카메라·LiDAR 센서 퓨전 Trans-Unet: 2D MIoU 31.94%, 단일 모달의 약 2배</span>
         </a>
     </div>
@@ -90,9 +90,9 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
     <div>
         <div class="toc-label">모델 개발 · 연구</div>
         <div class="toc-links">
-            <a class="toc-link" href="#diarization">Speaker Diarization</a>
+            <a class="toc-link" href="#diarization">화자 분리 검토</a>
             <a class="toc-link" href="#nlp">NLP 요약</a>
-            <a class="toc-link" href="#seg3d">3D Segmentation</a>
+            <a class="toc-link" href="#seg3d">3D 시맨틱 세그멘테이션</a>
             <a class="toc-link" href="#latent">생성모델 연구</a>
             <a class="toc-link" href="#tank">전차 탐지</a>
         </div>
@@ -100,7 +100,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
     <div>
         <div class="toc-label">데이터 · 도구</div>
         <div class="toc-links">
-            <a class="toc-link" href="#ocr">OCR Annotation Tool</a>
+            <a class="toc-link" href="#ocr">OCR 데이터 생성 툴</a>
             <a class="toc-link" href="#quhedge">금융 데이터 파이프라인</a>
         </div>
     </div>
@@ -113,7 +113,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
             <a class="toc-link" href="#pdm">예지보전 Agent</a>
             <a class="toc-link" href="#visual">멀티모달 상품 검색</a>
             <a class="toc-link" href="#forecast">수요 예측</a>
-            <a class="toc-link" href="#mcp">MCP Server</a>
+            <a class="toc-link" href="#mcp">포트폴리오 MCP 서버</a>
         </div>
     </div>
     <div>
@@ -135,10 +135,10 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
     <p class="project-meta">2026.03 ~ 현재 · PM · 풀스택 단독 개발 (백엔드 · 프론트 · 인프라) · 사내 솔루션 운영 중</p>
     <dl class="ps">
         <dt>문제</dt><dd>상담센터에 제안할 자사 TTS 솔루션이 없었음. 실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</dd>
-        <dt>해결</dt><dd><span class="sentence">Qwen3-TTS 기반 신규 구축, vLLM(GPU) 추론 서빙을 단독 설계.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁혀 첫 응답을 당기고, FP8 양자화·vLLM 0.24 마이그레이션으로 처리량 4.2배. 고객사 PoC·시연을 거쳐 현재 사내 솔루션에 적용돼 운영 중</span></dd>
+        <dt>해결</dt><dd><span class="sentence">Qwen3-TTS 기반 신규 구축, vLLM(GPU) 추론 서빙을 단독 설계.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁혀 첫 응답을 줄이고, FP8 양자화·vLLM 0.24 마이그레이션으로 처리량 4.2배. 고객사 PoC·시연을 거쳐 현재 사내 솔루션에 적용돼 운영 중</span></dd>
     </dl>
     <div class="metrics">
-        <div class="metric"><span class="metric-value">426 → 114ms</span><span class="metric-label">첫 소리 지연</span></div>
+        <div class="metric"><span class="metric-value">426 → 114ms</span><span class="metric-label">첫 음성 응답 지연</span></div>
         <div class="metric"><span class="metric-value">0.73 → 3.09 rps</span><span class="metric-label">엔진 처리량</span></div>
         <div class="metric"><span class="metric-value">16 → 60</span><span class="metric-label">동시 처리 · p95 1초 이내</span></div>
     </div>
@@ -216,7 +216,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="k8s" data-print="full">Kubernetes-based AI Infrastructure <span class="badge">인피닉</span></h3>
+    <h3 id="k8s" data-print="full">Kubernetes 기반 AI 인프라 <span class="badge">인피닉</span></h3>
     <p class="project-meta">2024.08 ~ 2025.04 · 3인 인프라 팀 · 관측성 · 스토리지 담당</p>
     <dl class="ps">
         <dt>문제</dt><dd>AI 서비스 20여 개를 수동 배포해 한 번에 수 시간이 걸리고, 장애가 나도 클러스터 어디서 무엇이 터졌는지 볼 수단이 없었음</dd>
@@ -247,11 +247,11 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <h2 class="group-title" id="g-model">모델 개발 · 연구<span class="group-count">5</span></h2>
 
 <div class="project">
-    <h3 id="diarization">Speaker Diarization with Pyannote <span class="badge">MiCo AI</span></h3>
+    <h3 id="diarization">화자 분리 검토 (Pyannote) <span class="badge">MiCo AI</span></h3>
     <p class="project-meta">2025.04 ~ 2025.07 · 화자 분리 모델 평가 · 파인튜닝 (미채택)</p>
     <dl class="ps">
         <dt>문제</dt><dd>자사 메신저 제품의 영상통화 회의록 기능에 화자 구분이 필요했으나, STT는 텍스트만 돌려줘 누가 말했는지 알 수 없었음</dd>
-        <dt>해결</dt><dd><span class="sentence">Pyannote 사전 학습 모델을 평가하고 공개 화자 분리 데이터로 파인튜닝을 시도했으나 DER 개선이 없어 미채택. 판단 근거와 회고를 아래 기록</span></dd>
+        <dt>해결</dt><dd><span class="sentence">Pyannote 사전 학습 모델을 평가하고 공개 화자 분리 데이터로 파인튜닝을 시도했으나 DER 개선이 없어 미채택. 판단 근거와 회고는 상세 페이지에 기록</span></dd>
     </dl>
     <div class="tech-tags">
         <span class="tech-tag">Pyannote</span>
@@ -266,7 +266,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="nlp">NLP Text Summarization System <span class="badge">인피닉</span></h3>
+    <h3 id="nlp">NLP 문서·대화 요약 시스템 <span class="badge">인피닉</span></h3>
     <p class="project-meta">2024.01 ~ 2024.07 · 사내 지식 관리 · 요약 시스템 개발</p>
     <dl class="ps">
         <dt>문제</dt><dd>휴가·부재 후 복귀한 직원이 단체방에 쌓인 업무 대화를 따라잡는 데 시간이 오래 걸림</dd>
@@ -289,7 +289,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="seg3d">3D Semantic Segmentation Research <span class="badge">인피닉</span></h3>
+    <h3 id="seg3d">3D 시맨틱 세그멘테이션 연구 <span class="badge">인피닉</span></h3>
     <p class="project-meta">2022.08 ~ 2022.12 · 센서 퓨전 기반 자율주행 연구 · 논문 작성·발표 · 코드 작성 (기여도 25%)</p>
     <dl class="ps">
         <dt>문제</dt><dd>2D 세그멘테이션만으로는 자율주행에 필요한 거리·높이 정보를 얻을 수 없음</dd>
@@ -314,7 +314,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="latent">Synthetic Data Generation with Latent Diffusion <span class="badge">인피닉</span></h3>
+    <h3 id="latent">Latent Diffusion 합성 데이터 <span class="badge">인피닉</span></h3>
     <p class="project-meta">2023.09 ~ 2023.12 · 생성 모델 기반 국방 데이터 확보 연구</p>
     <dl class="ps">
         <dt>문제</dt><dd>국방 도메인은 보안 제약으로 학습 데이터 수집이 어렵고, GAN은 모드 붕괴로 대안이 못 됨</dd>
@@ -336,7 +336,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="tank">Tank Object Detection Model <span class="badge">인피닉</span></h3>
+    <h3 id="tank">전차 탐지 모델 <span class="badge">인피닉</span></h3>
     <p class="project-meta">2023.01 ~ 2023.08 · 전차 탐지 모델 개발</p>
     <dl class="ps">
         <dt>과제</dt><dd>국방 도메인 이미지에서 전차를 자동으로 찾아내는 탐지 모델 개발</dd>
@@ -355,7 +355,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <h2 class="group-title" id="g-data">데이터 · 도구<span class="group-count">2</span></h2>
 
 <div class="project">
-    <h3 id="ocr">OCR Dataset Annotation Tool <span class="badge">이든티앤에스</span></h3>
+    <h3 id="ocr">OCR 학습 데이터 자동 생성 툴 <span class="badge">이든티앤에스</span></h3>
     <p class="project-meta">2022.04 ~ 2022.08 · 단독 개발 (Full-Stack) · GUI 도구 설계 · 구현</p>
     <dl class="ps">
         <dt>문제</dt><dd>표 영역 OCR 학습 데이터를 수동 주석으로 만들다 보니 그 작업 자체가 병목</dd>
@@ -374,7 +374,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="quhedge">Data Collection & Preprocessing <span class="badge">큐헷지</span></h3>
+    <h3 id="quhedge">금융 데이터 수집·전처리 파이프라인 <span class="badge">큐헷지</span></h3>
     <p class="project-meta">2020.09 ~ 2021.09 · 계약직 · 데이터 수집 · 전처리 파이프라인 구축</p>
     <dl class="ps">
         <dt>문제</dt><dd>여러 소스에서 모은 금융 데이터를 수동으로 정제·통합하느라 분석까지 시간이 오래 걸림</dd>
@@ -542,7 +542,7 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
 <hr class="rule-sub">
 
 <div class="project">
-    <h3 id="mcp">Portfolio MCP Server <span class="badge">개인 프로젝트</span></h3>
+    <h3 id="mcp">포트폴리오 MCP 서버 (portfolio-mcp) <span class="badge">개인 프로젝트</span></h3>
     <p class="project-meta">2026.07 · MCP 서버 설계 · 구현</p>
     <dl class="ps">
         <dt>문제</dt><dd>포트폴리오가 문서로만 있어 AI 도구가 경력·프로젝트를 직접 조회할 수 없음</dd>
@@ -612,17 +612,17 @@ description: 실무 12건과 개인 연구 9건의 프로젝트 기록. 문제·
     <thead><tr><th>프로젝트</th><th>소속</th><th>기간</th><th>내용</th></tr></thead>
     <tbody>
         <tr><td>TTS 운영 · 품질 관리</td><td>MiCo AI</td><td>2025.10 ~ 2026.02</td><td>기존 TTS 서비스의 QA·데이터 정제·ZipVoice 한국어 모델 학습·운영 테스트 담당</td></tr>
-        <tr><td>Speaker Diarization</td><td>MiCo AI</td><td>2025.04 ~ 07</td><td>Pyannote 평가·파인튜닝: DER 개선 없어 미채택, 판정 근거 기록</td></tr>
-        <tr><td>NLP 문서·대화 요약</td><td>인피닉</td><td>2024.01 ~ 07</td><td>BART·T5 요약 모델을 사내 메신저 전사 배포 (약 300명)</td></tr>
-        <tr><td>3D Semantic Segmentation</td><td>인피닉</td><td>2022.08 ~ 12</td><td>LiDAR·카메라 융합 Trans-Unet: 제1저자 논문 2편·특허 등록 2건</td></tr>
+        <tr><td>화자 분리 검토 (Pyannote)</td><td>MiCo AI</td><td>2025.04 ~ 07</td><td>Pyannote 평가·파인튜닝: DER 개선 없어 미채택, 판정 근거 기록</td></tr>
+        <tr><td>NLP 문서·대화 요약 시스템</td><td>인피닉</td><td>2024.01 ~ 07</td><td>BART·T5 요약 모델을 사내 메신저 전사 배포 (약 300명)</td></tr>
+        <tr><td>3D 시맨틱 세그멘테이션 연구</td><td>인피닉</td><td>2022.08 ~ 12</td><td>LiDAR·카메라 융합 Trans-Unet: 제1저자 논문 2편·특허 등록 2건</td></tr>
         <tr><td>Latent Diffusion 합성 데이터</td><td>인피닉</td><td>2023.09 ~ 12</td><td>Latent Diffusion으로 전차 이미지 생성 실험. 우수논문상 (2023.11)</td></tr>
         <tr><td>전차 탐지 모델</td><td>인피닉</td><td>2023.01 ~ 08</td><td>국방 도메인 전차 탐지 모델 개발</td></tr>
-        <tr><td>OCR 데이터 생성 도구</td><td>이든티앤에스</td><td>2022.04 ~ 08</td><td>PyQt 주석 도구 단독 개발로 자동화: 프로젝트 성과금 수령</td></tr>
-        <tr><td>금융 데이터 파이프라인</td><td>큐헷지</td><td>2020.09 ~ 2021.09</td><td>금융 데이터 수집·전처리 파이프라인 구축</td></tr>
+        <tr><td>OCR 학습 데이터 자동 생성 툴</td><td>이든티앤에스</td><td>2022.04 ~ 08</td><td>PyQt 주석 도구 단독 개발로 자동화: 프로젝트 성과금 수령</td></tr>
+        <tr><td>금융 데이터 수집·전처리 파이프라인</td><td>큐헷지</td><td>2020.09 ~ 2021.09</td><td>금융 데이터 수집·전처리 파이프라인 구축</td></tr>
         <tr><td>예지보전 Agent</td><td>개인</td><td>2026.07</td><td>결정적 신호처리로 탐지, LLM은 해석만: NASA C-MAPSS에서 "무조건 경보" 같은 단순 기준과 비교 검증</td></tr>
         <tr><td>한국어 멀티모달 상품 검색</td><td>개인</td><td>2026.08</td><td>CLIP 인덱스 44,072개, 실패를 구간별로 분해해 원인 규명</td></tr>
         <tr><td>수요 예측 × 파운데이션 모델</td><td>개인</td><td>2026.08</td><td>M5 롤링 백테스트: 집계 레벨에 따라 판정이 갈림을 실측</td></tr>
-        <tr><td>Portfolio MCP Server</td><td>개인</td><td>2026.07</td><td>MCP 서버·클라이언트 양쪽 구현, 서버는 결정적으로 유지</td></tr>
+        <tr><td>포트폴리오 MCP 서버 (portfolio-mcp)</td><td>개인</td><td>2026.07</td><td>MCP 서버·클라이언트 양쪽 구현, 서버는 결정적으로 유지</td></tr>
         <tr><td>AI Face De-ID</td><td>대외 4인 팀</td><td>2021</td><td>생성 얼굴로 대체하는 비식별화: 형태 보존, 신원만 제거</td></tr>
         <tr><td>심전도 부정맥 진단</td><td>대회</td><td>2021</td><td>과기정통부·NIA 데이터톤: 기저선 제거 후 1D-CNN 분류</td></tr>
     </tbody>
