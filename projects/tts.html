@@ -23,6 +23,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <a href="#campaign" class="sub">확정 캠페인에서 잡은 문제</a>
     <a href="#slow-voice" class="sub">인스턴스마다 바뀌던 느린 음성</a>
     <a href="#capacity-agents" class="sub">용량을 상담원 수로 환산</a>
+    <a href="#ha" class="sub">GPU 서버 이중화</a>
     <a href="#t-memory" class="t">안정성: 메모리 누수</a>
     <a href="#leak-result" class="sub">메모리 누수 조사 결과</a>
     <a href="#leak-six" class="sub">원인 6건 추적</a>
@@ -32,6 +33,8 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <a href="#silence" class="sub">무음 붕괴</a>
     <a href="#self-heal" class="sub">품질 자동 감지 · 자가 치유</a>
     <a href="#tn" class="sub">한국어 읽기 규칙</a>
+    <a href="#voice-mgmt" class="sub">음성 품질 관리</a>
+    <a href="#watermark" class="sub">워터마크 검토</a>
     <a href="#t-method" class="t">측정과 검증 체계</a>
     <a href="#harness" class="sub">측정 하네스</a>
     <a href="#screening" class="sub">파라미터 전수 스크리닝</a>
@@ -186,7 +189,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     </div>
 </details>
 <details class="theme" id="t-capacity">
-    <summary><span class="sum-text">최대 동시 처리와 용량</span><span class="sum-hint">최대 동시 처리 확정 · 확정 캠페인에서 잡은 문제 · 느린 음성 · 용량을 상담원 수로 환산</span><span class="sum-close">최대 동시 처리와 용량 접기</span></summary>
+    <summary><span class="sum-text">최대 동시 처리와 용량</span><span class="sum-hint">최대 동시 처리 확정 · 확정 캠페인에서 잡은 문제 · 느린 음성 · 용량을 상담원 수로 환산 · GPU 서버 이중화</span><span class="sum-close">최대 동시 처리와 용량 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="concurrency">
     <p class="point"><strong>③ 최대 동시 처리 확정</strong>: 운영 조건 그대로, 음질을 지키는 선에서 수용 가능한 동시 요청 수를 확정.</p>
@@ -233,6 +236,15 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">같은 문서에 <strong>한계 5가지</strong>를 같은 비중으로 명시: 단일 GPU 기준, 배포 직후 콜드 캐시 p99 4초, 클라이언트 재시도 포함 시 관측 부하 1.1~1.3배, 게이트웨이 단일 IP 호출 시 레이트 리밋, 스테이징 전제</span></li>
     </ul>
 </div>
+<div class="blk" id="ha">
+<h4 class="detail-head">GPU 서버 이중화 <span class="when">2026.12 · 로컬 검증, 운영 배포 전</span></h4>
+    <ul class="detail-list">
+        <li><span class="sentence">GPU 서버 1대 장애가 서비스 중단으로 이어지는 구조를 바꿈: API 서버 하나가 GPU 서버 2대의 엔진을 함께 쓰고, 두 번째 서버에는 엔진·GPU 지표 수집·중계만 두는 엔진 전용 구성.</span><span class="sentence">동시 한도는 <strong>엔진 수 × 60</strong>, 엔진 일부가 빠지면 정상 엔진 비율만큼 한도와 백프레셔 기준을 함께 낮춤</span></li>
+        <li><span class="sentence">첫 오디오가 나가기 전에 엔진이 실패하면 다른 정상 엔진으로 재시도.</span><span class="sentence">첫 연결 거부에서 바로 차단을 열고 워커끼리 공유하며, 헬스 체크가 성공한 뒤에만 다시 투입</span></li>
+        <li><span class="sentence">가짜 엔진을 둔 로컬 장애 시험 <strong>9항목 모두 통과</strong>, 시험 중 결함 8건을 찾아 수정 후 재측정.</span><span class="sentence">두 번째 서버를 정지·강제 종료·중계 단절해도 실패는 그 순간 진행 중이던 스트림뿐(정지 시 HTTP 3/1,824 · WS 0/1,824)이고 준비 상태 응답은 전 구간 정상.</span><span class="sentence">장애 중 첫 오디오 p95 <strong>329~333ms</strong>로 평시 수준, 차단은 1~2초 안에 열리고 회복 후 <strong>11~12초</strong> 안에 다시 투입</span></li>
+        <li><span class="sentence">장애 3회를 주입한 1시간 소크에서도 오류는 진행 중 요청에 그치고 15초 안에 재투입.</span><span class="sentence">성능 절대값은 로컬 참고값이라 운영 배포 뒤 실서버 점검 항목으로 따로 남김</span></li>
+    </ul>
+</div>
     </div>
 </details>
 <details class="theme" id="t-memory">
@@ -262,6 +274,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <h4 class="detail-head">상류 기여 (vLLM-Omni)</h4>
     <ul class="detail-list">
         <li><span class="sentence">①을 이슈로 리포트하고, 잔여 ~13 KB/abort의 원인(save 큐에 이미 적재된 청크가 상태를 되살리는 레이스)과 닫는 방법까지 남김.</span><span class="sentence">같은 원인을 다루는 기존 PR을 발견해 운영 검증 데이터를 붙였고, PR 작성자와 리뷰어가 근거로 인용.</span><span class="sentence">이슈는 메인테이너의 후속 수정 PR #8082로 해결돼 2026.09 머지·종료(v0.30.0부터 포함)</span></li>
+        <li><span class="sentence">vLLM-Omni 0.34 업그레이드 조사(2026.12): 0.28부터 생긴 동시 부하 HOL 지연 회귀(#4561)가 상류에서 아직 해결되지 않았음을 확인(수정 PR #4608은 병합 없이 닫힘).</span><span class="sentence">업그레이드 판단의 전제 조건으로 기록</span></li>
         <li><span class="sentence">⑥은 상류에 이미 보고된 결함(vLLM #50150)임을 확인해 별도 이슈는 내지 않고, vLLM 버전업 때 수정 반영 여부를 확인해 우회 패치를 걷어내기로 함</span></li>
     </ul>
     <p class="repo-link"><a href="https://github.com/vllm-project/vllm-omni/issues/6352" target="_blank">이슈 #6352 (리포트)</a> &nbsp;·&nbsp; <a href="https://github.com/vllm-project/vllm-omni/pull/4349" target="_blank">PR #4349 (검증 데이터 제공)</a> &nbsp;·&nbsp; <a href="https://github.com/vllm-project/vllm-omni/pull/8082" target="_blank">PR #8082 (수정 머지)</a></p>
@@ -269,7 +282,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     </div>
 </details>
 <details class="theme" id="t-quality">
-    <summary><span class="sum-text">음질과 한국어 읽기</span><span class="sum-hint">기계음 원인 규명 · 무음 붕괴 · 품질 자동 감지 · 자가 치유 · 한국어 읽기 규칙</span><span class="sum-close">음질과 한국어 읽기 접기</span></summary>
+    <summary><span class="sum-text">음질과 한국어 읽기</span><span class="sum-hint">기계음 원인 규명 · 무음 붕괴 · 품질 자동 감지 · 자가 치유 · 한국어 읽기 규칙 · 음성 품질 관리 · 워터마크 검토</span><span class="sum-close">음질과 한국어 읽기 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="robotic">
 <h4 class="detail-head">기계음 원인 규명과 설정 채택 <span class="when">2026.10</span></h4>
@@ -308,6 +321,24 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">사전 키를 <strong>입력과 같은 방식으로 정규화</strong>(NFC·보이지 않는 문자 제거)한 뒤 대조하도록 수정. 눈에 같아 보이는 키가 매칭되지 않던 원인.</span><span class="sentence">BCP-47 지역·문자 태그(ko-KR·zh-Hans·pt-BR)도 해당 언어로 해석</span></li>
         <li><span class="sentence">워커마다 사전을 다시 읽던 것을 <strong>직렬화·합치기</strong>로 정리하고, 갱신 신호만 구독하도록 변경.</span><span class="sentence">한 회차가 실패해도 대기 신호를 잃지 않게 해 누락 방지</span></li>
         <li><span class="sentence">규칙 변경이 기존 발음을 깨뜨리지 않는지 <strong>불변식 기준선</strong>으로 회귀 확인. 사용자에게 보이는 규칙 설명에서 내부 메모·코드 식별자는 제거</span></li>
+    </ul>
+</div>
+<div class="blk" id="voice-mgmt">
+<h4 class="detail-head">음성 품질 관리와 운영 중 품질 감시 <span class="when">2026.12 · 로컬 측정</span></h4>
+    <ul class="detail-list">
+        <li><span class="sentence">참조 음성을 등록·교체할 때 대역폭·SNR·클리핑·무음·쉼·발화 속도를 바로 검사해 재녹음 권장 경고를 띄움(등록은 허용, 10초 음성당 약 19ms).</span><span class="sentence">이 검사를 만들며 SNR 계산 결함 2건을 찾아 수정: 전부 0인 디지털 무음 프레임 때문에 <strong>99.5dB로 부풀려지던 값(실제 14.8dB)</strong>, 쉼이 적은 녹음을 잡음으로 오판하던 문제. 잡음 판정 44 → 16</span></li>
+        <li><span class="sentence">활성 62개 음성을 화자 임베딩(ECAPA)으로 비교해 유사도 0.70 이상 11쌍·4그룹을 찾고, 그룹마다 하나만 남겨 <strong>7개 비활성</strong>(활성 55개)</span></li>
+        <li><span class="sentence">참조 음성 잡음·잔향 제거 6가지를 55개 음성에 시험.</span><span class="sentence">음질 점수 유의 상승 · 화자 유사도 유의 하락 없음 · 회차 간 편차 확대 없음 · 인식 오류 악화 없음의 4기준을 두 반쪽 표본에서 모두 통과한 변형이 없어 <strong>채택 0</strong>, 현행 유지.</span><span class="sentence">음질 점수는 오르지만 화자 유사도가 떨어지는 보강(Resemble Enhance)도 같은 기준으로 기각</span></li>
+        <li><span class="sentence">같은 화자 녹음을 이어 붙인 긴 참조 음성은 8개 중 4개가 4기준을 통과해 채택.</span><span class="sentence">언어별 기본 음성은 55개 음성을 같은 조건(10문장 × 2회, 1,100요청 전부 성공)으로 다시 재서 10개 언어 모두 고정</span></li>
+        <li><span class="sentence">긴 발화 실험(5음성 × 5길이 × 4조건, 1,500파일): "길수록 음색이 나빠진다"는 가설은 재현되지 않음</span></li>
+        <li><span class="sentence">운영 중 품질 감시: 합성 문장 표본을 자동 채점해 시간별로 쌓고 기준보다 떨어지면 알림, 2단계로 화자 유사도가 2시간 연속 떨어질 때 알림.</span><span class="sentence">오탐 비용을 고려해 기본값은 꺼 두고 설정으로 켜는 방식</span></li>
+    </ul>
+</div>
+<div class="blk" id="watermark">
+<h4 class="detail-head">합성 음성 워터마크 검토 <span class="when">2026.12</span></h4>
+    <ul class="detail-list">
+        <li><span class="sentence">합성 음성 출처 표시용 워터마크(AudioSeal)를 적용 전에 검토.</span><span class="sentence">검출률은 원본·MP3 64k·16kHz <strong>1.000</strong>, 3초 자르기 0.895, AAC 0.795, 잡음 SNR 20dB 0.435</span></li>
+        <li><span class="sentence">상담 전화 경로인 <strong>8kHz μ-law에서는 0.000</strong>. 전화로 나간 음성에서는 워터마크를 확인할 수 없다는 한계를 수치로 기록</span></li>
     </ul>
 </div>
     </div>
@@ -403,6 +434,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li>무중단 롤링 재배포 체계 + 온보딩 가이드·운영 런북·장애복구 절차·성능 명세 문서화로 다른 담당자가 이어받을 수 있도록 정리</li>
         <li>배포 직후 활성 음성별 prefill 워밍과 정형 인사말 프리캐시를 자동 실행, 첫 사용자가 콜드 경로를 밟지 않게</li>
         <li><span class="sentence">API 키를 관리자 계정 소유로 묶고(계정 정지·삭제 시 그 계정의 키도 정지) 키별 허용 경로 그룹을 지정해 범위 밖 호출은 403.</span><span class="sentence">감사 로그에 호출한 키의 소유 계정을 함께 기록. 관리 화면 번들은 로케일·관리 화면 지연 로드로 1,504 → 575kB (2026.11)</span></li>
+        <li><span class="sentence">합성 원문을 감사 로그·저장 음성·피드백·추적 기록 어디에도 남기지 않는 설정을 기본으로 켬(길이와 HMAC 식별자만 기록), 기존 설치도 갱신 때 1회 적용.</span><span class="sentence">엔진은 디버그 로그에서도 원문을 기록하지 않음</span></li>
         <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ① 참조).</span><span class="sentence">품질 사고가 캐시에 굳는 것을 차단</span></li>
     </ul>
 </div>
