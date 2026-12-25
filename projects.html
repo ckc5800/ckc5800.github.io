@@ -184,7 +184,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
         <dt>해결</dt><dd>엔진의 gRPC 서버 스트리밍을 써서 문장 단위 합성 → 즉시 전송하는 엔드포인트 신설</dd>
     </dl>
     <div class="metrics">
-        <div class="metric"><span class="metric-value">1,943 → 985ms</span><span class="metric-label">TTFB · 약 2배 단축</span></div>
+        <div class="metric"><span class="metric-value">1,943 → 985ms</span><span class="metric-label">TTFB · 49% 단축</span></div>
     </div>
     <div class="tech-tags">
         <span class="tech-tag">Python</span>
@@ -226,7 +226,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
     </dl>
     <div class="metrics">
         <div class="metric"><span class="metric-value">5종</span><span class="metric-label">직접 구축한 관측 스택</span></div>
-        <div class="metric"><span class="metric-value">20개 이상</span><span class="metric-label">관측 대상 ML 모델</span></div>
+        <div class="metric"><span class="metric-value">20여 개</span><span class="metric-label">관측 대상 ML 모델</span></div>
         <div class="metric"><span class="metric-value">수시간 → 자동화</span><span class="metric-label">배포 소요 (팀 성과)</span></div>
     </div>
     <div class="tech-tags">
@@ -323,7 +323,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
         <dt>해결</dt><dd>웹에서 모은 전차 이미지 7,586장으로 Latent Diffusion을 학습해 새 전차 이미지를 생성하고 실제 데이터와 비교</dd>
     </dl>
     <div class="metrics">
-        <div class="metric"><span class="metric-value">우수 논문상</span><span class="metric-label">한국국방기술학회 2023</span></div>
+        <div class="metric"><span class="metric-value">우수논문상</span><span class="metric-label">한국국방기술학회 2023</span></div>
         <div class="metric"><span class="metric-value">2편</span><span class="metric-label">관련 논문</span></div>
     </div>
     <div class="tech-tags">
@@ -423,8 +423,8 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
     <h3 id="relgate">LLM 서빙 설정 교체 게이트 (llm-release-gate) <span class="badge">개인 프로젝트</span></h3>
     <p class="project-meta">2026.12 · 배포 게이트 설계 · 구현 · 검증</p>
     <dl class="ps">
-        <dt>문제</dt><dd>LLM 배포 사고의 상당수는 가중치가 아니라 서빙 설정(채팅 템플릿, 컨텍스트, 출력 한도, 샘플링, 양자화)에서 나는데, "요청하면 답이 온다" 수준의 스모크 테스트는 이를 통과시킴</dd>
-        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준·후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고 처음 보는 후보로 다시 잼</span></dd>
+        <dt>문제</dt><dd><span class="sentence">LLM 배포 사고 중에는 모델은 그대로인데 서빙 설정(채팅 템플릿, 컨텍스트, 출력 한도, 샘플링, 양자화)이 원인인 경우가 많음.</span><span class="sentence">응답이 오는지만 보는 스모크 테스트로는 걸러지지 않음</span></dd>
+        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준·후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고, 처음 보는 후보로 다시 측정</span></dd>
     </dl>
     <div class="metrics">
         <div class="metric"><span class="metric-value">10 / 10</span><span class="metric-label">막아야 할 변경 차단 (최종 2단 게이트 · 사전 등록 홀드아웃 2회)</span></div>
@@ -578,7 +578,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
     </dl>
     <div class="metrics">
         <div class="metric"><span class="metric-value">10종</span><span class="metric-label">read-only 조회 도구</span></div>
-        <div class="metric"><span class="metric-value">18%</span><span class="metric-label">BM25 토큰 감소</span></div>
+        <div class="metric"><span class="metric-value">18%</span><span class="metric-label">검색 색인 토큰 감소 (원문 정제)</span></div>
     </div>
     <div class="tech-tags">
         <span class="tech-tag">MCP</span>

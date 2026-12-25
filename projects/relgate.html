@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'LLM 서빙 설정 교체 게이트 (llm-release-gate)'
-description: 'LLM 배포 사고의 상당수는 가중치가 아니라 서빙 설정에서 나는데, 스모크 테스트는 이를 통과시킴: 공개 사고의 원인 설정을 재현해 설정 변경을 문항 단위로 검사하고 막는 게이트. 판정 기준과 주장은 측정 전에 커밋'
+description: 'LLM 배포 사고 중에는 모델은 그대로인데 서빙 설정이 원인인 경우가 많고, 응답이 오는지만 보는 스모크 테스트로는 걸러지지 않음: 공개 사고의 원인 설정을 재현해 설정 변경을 문항 단위로 검사하고 막는 게이트. 판정 기준과 주장은 측정 전에 커밋'
 ---
 <div class="pd pd-simple">
 <p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 개인 프로젝트</p>
@@ -11,8 +11,8 @@ description: 'LLM 배포 사고의 상당수는 가중치가 아니라 서빙 �
     <h2 class="pd-title">LLM 서빙 설정 교체 게이트 (llm-release-gate) <span class="badge">개인 프로젝트</span></h2>
     <p class="project-meta">2026.12 · 배포 게이트 설계 · 구현 · 검증</p>
     <dl class="ps">
-        <dt>문제</dt><dd>LLM 배포 사고의 상당수는 가중치가 아니라 서빙 설정(채팅 템플릿, 컨텍스트, 출력 한도, 샘플링, 양자화)에서 나는데, "요청하면 답이 온다" 수준의 스모크 테스트는 이를 통과시킴</dd>
-        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준·후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고 처음 보는 후보로 다시 잼</span></dd>
+        <dt>문제</dt><dd><span class="sentence">LLM 배포 사고 중에는 모델은 그대로인데 서빙 설정(채팅 템플릿, 컨텍스트, 출력 한도, 샘플링, 양자화)이 원인인 경우가 많음.</span><span class="sentence">응답이 오는지만 보는 스모크 테스트로는 걸러지지 않음</span></dd>
+        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준·후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고, 처음 보는 후보로 다시 측정</span></dd>
     </dl>
     <div class="metrics">
         <div class="metric"><span class="metric-value">10 / 10</span><span class="metric-label">막아야 할 변경 차단 (최종 2단 게이트 · 사전 등록 홀드아웃 2회)</span></div>
@@ -42,10 +42,10 @@ description: 'LLM 배포 사고의 상당수는 가중치가 아니라 서빙 �
     <h4 class="detail-head" id="relgate-sec2">측정 설계</h4>
     <ul class="detail-list">
         <li>기준 설정: qwen2.5:3b, Ollama, RTX 2070 8GB, 온도 0. 시드로 재생성되는 합성 한국어 문항 5계열(산수, 추출, 긴 문서 속 코드 찾기, 형식 지시, 다섯 문장 설명)</li>
-        <li><span class="sentence">정답 라벨은 200문항 오라클 세트와 측정 전에 커밋한 라벨 규칙이 정함.</span><span class="sentence">정답률 3%p 또는 한 계열 15%p 하락(McNemar 단측 p &lt; 0.05), 제어 토큰 유출 2%, 잘림 +5%p, 출력 토큰 3배 중 하나면 BLOCK</span></li>
-        <li><span class="sentence">후보를 "사고"와 "무해"로 나눈 것은 가설일 뿐이고 라벨은 오라클이 정함.</span><span class="sentence">실제로 무해하다고 본 8비트 양자화(q8_0)가 BLOCK으로, 사고로 본 반복 벌점 1.25는 통과로 나옴</span></li>
-        <li>게이트는 작은 카나리 세트로 오라클 라벨을 맞혀야 함. 기존 점검 방식(스모크 테스트 + 점검 5문항)을 대조군으로 함께 잼</li>
-        <li>매 단계 후보·판정 기준·검증할 주장을 측정 전에 커밋하고, 처음 보는 후보로 다시 잼(홀드아웃 3회)</li>
+        <li><span class="sentence">정답 라벨은 200문항짜리 큰 평가 세트(오라클)와 측정 전에 커밋한 라벨 규칙이 정함.</span><span class="sentence">정답률 3%p 또는 한 계열 15%p 하락(McNemar 단측 p &lt; 0.05), 제어 토큰 유출 2%, 잘림 +5%p, 출력 토큰 3배 중 하나라도 해당하면 막아야 할 변경</span></li>
+        <li><span class="sentence">후보를 "사고"와 "무해"로 나눈 것은 가설일 뿐이고 라벨은 오라클이 정함.</span><span class="sentence">실제로 무해하다고 본 8비트 양자화(q8_0)가 막아야 할 변경으로, 사고로 본 반복 벌점 1.25는 통과로 나옴</span></li>
+        <li>게이트는 20~80문항짜리 작은 세트(카나리)만으로 오라클 판정을 맞혀야 함. 기존 점검 방식(스모크 테스트 + 점검 5문항)을 대조군으로 함께 측정</li>
+        <li>매 단계 후보·판정 기준·검증할 주장을 측정 전에 커밋하고, 게이트를 고를 때 보지 않은 새 후보 세트(홀드아웃)로 다시 측정. 홀드아웃은 3회</li>
     </ul>
 
     <h4 class="detail-head" id="relgate-sec3">구현</h4>

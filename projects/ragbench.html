@@ -57,7 +57,7 @@ description: '한국어 PDF의 파서·청킹·정제 선택이 관행으로 정
     <h4 class="detail-head" id="ragbench-sec4">기각 10건: 이 벤치마크의 핵심 기록</h4>
     <ul class="detail-list">
         <li><span class="sentence"><strong>docling 전면 교체</strong>: hit@10 80.7 → 72.7%(−8pp), 추출 22초 → 약 3시간(약 500배).</span><span class="sentence">표·이미지 슬라이스도 전패.</span><span class="sentence">손실 26문항 중 17개가 두 문서에 몰렸고 한 문서는 404자, 다른 하나는 0자로 추출이 붕괴.</span><span class="sentence">무거운 파서는 평균 성능보다 드물게 크게 실패하는 위험이 더 치명적이라는 결론</span></li>
-        <li><span class="sentence"><strong>RapidOCR 폴백</strong>: flip 0/0 완전 무효.</span><span class="sentence">원인은 구조가 아니라 언어였음: 기본 설정이 한국어 스캔을 중국어 모델로 읽어 한자 쓰레기를 출력하고 있었음.</span><span class="sentence">"OCR이 텍스트를 냈다"와 "그 언어를 읽었다"는 다른 말</span></li>
+        <li><span class="sentence"><strong>RapidOCR 폴백</strong>: flip 0/0 완전 무효.</span><span class="sentence">원인은 언어 설정: 기본 설정이 한국어 스캔을 중국어 모델로 읽어 한자 쓰레기를 출력하고 있었음.</span><span class="sentence">OCR은 출력이 나왔는지와 함께 어떤 언어 모델로 읽었는지까지 확인해야 함</span></li>
         <li>표면 정제 5종(NFKC · 개행 처리 2종 · 헤더/푸터 제거 · 숫자 정규화) 전부 무효~역효과. 개행→공백은 Kiwi가 이미 공백으로 취급해 완전 no-op</li>
         <li>문장 경계 청킹 무효: 절단 손실을 256자 오버랩이 이미 흡수하고 있었음</li>
         <li>표 텍스트 덧붙이기는 전체 동률인데 표 질문이 80.0 → 78.0%로 하락 (중복 추가 + 청크 증가로 BM25 희석), pdfplumber는 같은 품질에 23배 느림, 블록 청킹은 평균 387자로 과분할</li>
