@@ -1,0 +1,86 @@
+---
+layout: default
+title: 'LLM 서빙 설정 교체 게이트 (llm-release-gate)'
+description: 'LLM 배포 사고의 상당수는 가중치가 아니라 서빙 설정에서 나는데, 스모크 테스트는 이를 통과시킴: 공개 사고의 원인 설정을 재현해 설정 변경을 문항 단위로 검사하고 막는 게이트. 판정 기준과 주장은 측정 전에 커밋'
+---
+<div class="pd pd-simple">
+<p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 개인 프로젝트</p>
+
+<section class="group" id="top">
+<div class="project">
+    <h2 class="pd-title">LLM 서빙 설정 교체 게이트 (llm-release-gate) <span class="badge">개인 프로젝트</span></h2>
+    <p class="project-meta">2026.12 · 배포 게이트 설계 · 구현 · 검증</p>
+    <dl class="ps">
+        <dt>문제</dt><dd>LLM 배포 사고의 상당수는 가중치가 아니라 서빙 설정(채팅 템플릿, 컨텍스트, 출력 한도, 샘플링, 양자화)에서 나는데, "요청하면 답이 온다" 수준의 스모크 테스트는 이를 통과시킴</dd>
+        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준·후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고 처음 보는 후보로 다시 잼</span></dd>
+    </dl>
+    <div class="metrics">
+        <div class="metric"><span class="metric-value">10 / 10</span><span class="metric-label">막아야 할 변경 차단 (사전 등록 홀드아웃 2회)</span></div>
+        <div class="metric"><span class="metric-value">1 / 21</span><span class="metric-label">무해한 변경을 잘못 막음</span></div>
+        <div class="metric"><span class="metric-value">3 / 10</span><span class="metric-label">같은 세트에서 기존 점검 방식이 막은 수</span></div>
+    </div>
+    <div class="tech-tags">
+        <span class="tech-tag">Ollama</span>
+        <span class="tech-tag">Release Gate</span>
+        <span class="tech-tag">Canary Evaluation</span>
+        <span class="tech-tag">McNemar Test</span>
+        <span class="tech-tag">Pre-registration</span>
+        <span class="tech-tag">pre-commit / GitHub Actions</span>
+        <span class="tech-tag">Python</span>
+    </div>
+</div>
+</section>
+
+<section class="group" id="records">
+    <h2 class="group-title">상세 기록<span class="group-count">배경 · 측정 설계 · 구현 · 결과 · 한계</span></h2>
+    <div class="project">
+        <div class="detail-body">
+<div class="detail-nav"><span class="detail-nav-label">절 이동</span><a href="#relgate-sec1">배경</a><a href="#relgate-sec2">측정 설계</a><a href="#relgate-sec3">구현</a><a href="#relgate-sec4">결과</a><a href="#relgate-sec5">한계</a></div>
+<h4 class="detail-head" id="relgate-sec1">배경</h4>
+    <p><span class="sentence">공개 이슈·토론·문서에서 가중치는 그대로인데 서빙 설정 때문에 품질이 떨어진 사례 8종을 모음.</span><span class="sentence">턴 종료 토큰 누락, Ollama 기본 컨텍스트에 의한 조용한 입력 잘림, 템플릿 변환 오류, 출력 한도 기본값 16, 엔진 기본 샘플링, 사고 모드 기본 켜짐, 양자화의 다국어 품질 저하.</span><span class="sentence">이런 사고는 HTTP 200에 답도 비어 있지 않아 스모크 테스트를 통과함.</span></p>
+
+    <h4 class="detail-head" id="relgate-sec2">측정 설계</h4>
+    <ul class="detail-list">
+        <li>기준 설정: qwen2.5:3b, Ollama, RTX 2070 8GB, 온도 0. 시드로 재생성되는 합성 한국어 문항 5계열(산수, 추출, 긴 문서 속 코드 찾기, 형식 지시, 다섯 문장 설명)</li>
+        <li><span class="sentence">정답 라벨은 200문항 오라클 세트와 측정 전에 커밋한 라벨 규칙이 정함.</span><span class="sentence">정답률 3%p 또는 한 계열 15%p 하락(McNemar 단측 p &lt; 0.05), 제어 토큰 유출 2%, 잘림 +5%p, 출력 토큰 3배 중 하나면 BLOCK</span></li>
+        <li><span class="sentence">후보를 "사고"와 "무해"로 나눈 것은 가설일 뿐이고 라벨은 오라클이 정함.</span><span class="sentence">실제로 무해하다고 본 8비트 양자화(q8_0)가 BLOCK으로, 사고로 본 반복 벌점 1.25는 통과로 나옴</span></li>
+        <li>게이트는 작은 카나리 세트로 오라클 라벨을 맞혀야 함. 기존 점검 방식(스모크 테스트 + 점검 5문항)을 대조군으로 함께 잼</li>
+        <li>매 단계 후보·판정 기준·검증할 주장을 측정 전에 커밋하고, 처음 보는 후보로 다시 잼(홀드아웃 3회)</li>
+    </ul>
+
+    <h4 class="detail-head" id="relgate-sec3">구현</h4>
+    <ul class="detail-list">
+        <li><span class="sentence">게이트 CLI: 1단 20문항에서 막히면 바로 끝내고, 통과하면 80문항으로 다시 판정.</span><span class="sentence">종료 코드 0(통과)·1(막음)·2(설정 오류). 설정 파일의 모르는 키는 오타로 보고 거부</span></li>
+        <li>git 모드: HEAD의 설정 파일을 기준, 스테이징된 파일을 후보로 비교. 이름만 바꾼 변경은 문항 생성 없이 통과</li>
+        <li><span class="sentence">가중치 잠금: 같은 태그로 다시 받아 가중치가 바뀌어도 설정 파일은 그대로라, 모델 digest를 잠금 파일에 적어 두고 다르면 막음.</span><span class="sentence">임시 태그에 다른 양자화 모델을 덮어써 실제로 막히는 것을 확인</span></li>
+        <li>pre-commit 훅(복제 저장소에서 실행 확인)과 GitHub Actions 워크플로(GPU self-hosted 러너가 필요해 미실행, 포크 PR에서는 돌지 않게 제한)</li>
+    </ul>
+
+    <h4 class="detail-head" id="relgate-sec4">결과</h4>
+    <ul class="detail-list">
+        <li>1차 홀드아웃(20문항 게이트): 막아야 할 9개 중 7개, 잘못 막음 0/9. 기존 점검 방식은 4/9</li>
+        <li><span class="sentence">2차 홀드아웃(2단 게이트): 4/4, 잘못 막음 0/14. 기존 점검 방식은 1/4.</span><span class="sentence">기존 방식은 제어 토큰이 91% 섞인 템플릿 사고도 통과시킴. 점검 문항이 정답이 들어 있기만 하면 맞힌 것으로 세기 때문</span></li>
+        <li><span class="sentence">3차 홀드아웃(약한 사고 위주): 20문항으로는 못 잡는 약한 사고 4개를 80문항 2단계가 모두 막음.</span><span class="sentence">대신 온도 1.0 샘플링 후보 하나를 잘못 막아, 측정 전에 등록한 "잘못 막음 0개" 주장은 미충족으로 기록. 결과를 보고 기준을 고치지는 않음</span></li>
+        <li>컨텍스트 후보 5개는 입력 길이만으로 결과를 미리 계산해 등록했고, 오라클과 게이트 판정이 예측과 모두 일치</li>
+        <li>판정 시간: 1단에서 막히는 변경은 대부분 1분 안팎, 통과하는 변경은 약 4분</li>
+    </ul>
+
+    <h4 class="detail-head" id="relgate-sec5">한계</h4>
+    <ul class="detail-list">
+        <li>3B 모델 하나, GPU 하나, 합성 문항으로 잰 결과. 실제 트래픽이 아님</li>
+        <li>오라클은 같은 판정 규칙을 큰 세트에 적용한 것이라, 보인 것은 "작은 세트가 큰 세트의 판정을 얼마나 따라가는가"까지</li>
+        <li>사례 수가 적고, 2단 구성 자체는 1차 홀드아웃과 양자화 측정 결과를 보고 정함</li>
+        <li>qwen2.5:7b로 바꿨을 때 형식 지시 계열만 20%p 떨어진 변화는 80문항으로도 못 잡음</li>
+    </ul>
+
+    <p class="repo-link"><a href="https://github.com/ckc5800/llm-release-gate" target="_blank">GitHub 저장소 (사고 목록 · 사전 등록 기록 · 측정 결과)</a></p>
+        </div>
+    </div>
+</section>
+
+<nav class="pd-pager">
+    <a href="/projects/llmbench.html">← 이전 · llm-bench</a>
+    <a href="/projects.html">프로젝트 목록</a>
+    <a href="/projects/rag.html">다음 · LangGraph 기반 Corrective-RAG Agent →</a>
+</nav>
+</div>
