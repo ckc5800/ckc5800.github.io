@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 프로젝트
-description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제·해결·실측 수치와 미채택 실험까지.
+description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제·해결·실측 수치와 미채택 실험까지.
 ---
 
 <h2>프로젝트</h2>
@@ -45,6 +45,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
         <a href="#pdm">예지보전 Agent</a>
         <a href="#visual">멀티모달 상품 검색</a>
         <a href="#forecast">수요 예측</a>
+        <a href="#replenish">발주 결정 시뮬레이터</a>
         <a href="#mcp">포트폴리오 MCP 서버</a>
     </div>
     <div class="side-nav-group">
@@ -74,7 +75,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
             <span class="pick-note">카메라·LiDAR 센서 퓨전 Trans-Unet: 2D MIoU 31.94%, 단일 모달의 약 2배</span>
         </a>
     </div>
-    <p class="pick-more">아래는 전체 22건: 실무 12건 · 기술 검증 · 개인 연구 10건</p>
+    <p class="pick-more">아래는 전체 23건: 실무 12건 · 기술 검증 · 개인 연구 11건</p>
 </div>
 
 <div class="toc toc-projects">
@@ -115,6 +116,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
             <a class="toc-link" href="#pdm">예지보전 Agent</a>
             <a class="toc-link" href="#visual">멀티모달 상품 검색</a>
             <a class="toc-link" href="#forecast">수요 예측</a>
+            <a class="toc-link" href="#replenish">발주 결정 시뮬레이터</a>
             <a class="toc-link" href="#mcp">포트폴리오 MCP 서버</a>
         </div>
     </div>
@@ -394,7 +396,7 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
 <h2 class="section-title">기술 검증 · 개인 연구</h2>
 
 <section class="group group-brief">
-<h2 class="group-title" id="g-personal">개인 프로젝트<span class="group-count">8</span></h2>
+<h2 class="group-title" id="g-personal">개인 프로젝트<span class="group-count">9</span></h2>
 
 <div class="project">
     <h3 id="llmbench" data-print="full">llm-bench <span class="badge">개인 프로젝트</span></h3>
@@ -565,6 +567,30 @@ description: 실무 12건과 개인 연구 10건의 프로젝트 기록. 문제�
         <span class="tech-tag">Evaluation</span>
     </div>
     <a class="detail-link" href="/projects/forecast.html">상세 보기 → <span class="detail-link-note">배경 · 구현 · 성과</span><span class="detail-link-hit"> · 상세 본문에 검색어 있음</span></a>
+</div>
+
+<hr class="rule-sub">
+
+<div class="project">
+    <h3 id="replenish">수요 예측 → 발주 결정 시뮬레이터 (replenish-agent) <span class="badge">개인 프로젝트</span></h3>
+    <p class="project-meta">2026.08 · demand-forecast 후속, 발주 시뮬레이터·에이전트·검증 게이트 단독 구축</p>
+    <dl class="ps">
+        <dt>문제</dt><dd>예측 지표가 좋아지면 발주 결정(재고 비용·품절)도 좋아지는지에 대한 실측 근거 부재. LLM이 발주량 계산까지 맡아도 되는지도 미확인</dd>
+        <dt>해결</dt><dd>같은 M5 500 시리즈로 발주 시뮬레이터를 만들어 예측 방식만 다른 정책을 총비용으로 비교하고, 예외 SKU 리포트를 쓰는 LLM 에이전트에서 계산 주체를 A/B로 비교. 리포트 숫자를 도구 출력과 대조하는 게이트는 틀린 숫자를 주입해 검출률을 측정</dd>
+    </dl>
+    <div class="metrics">
+        <div class="metric"><span class="metric-value">5.0 / 20</span><span class="metric-label">계산을 LLM에 맡겼을 때 발주량 정답 일치</span></div>
+        <div class="metric"><span class="metric-value">80.1 → 95.2%</span><span class="metric-label">숫자 검증 게이트 검출률 (주입 483건)</span></div>
+        <div class="metric"><span class="metric-value">−22.3%</span><span class="metric-label">바닥 레벨 이동평균 정책 총비용 (대조군 대비)</span></div>
+    </div>
+    <div class="tech-tags">
+        <span class="tech-tag">Inventory Simulation</span>
+        <span class="tech-tag">Chronos</span>
+        <span class="tech-tag">LLM Agent</span>
+        <span class="tech-tag">Ollama</span>
+        <span class="tech-tag">Mutation Testing</span>
+    </div>
+    <a class="detail-link" href="/projects/replenish.html">상세 보기 → <span class="detail-link-note">배경 · 측정 설계 · 결과 · 에이전트 · 한계</span><span class="detail-link-hit"> · 상세 본문에 검색어 있음</span></a>
 </div>
 
 <hr class="rule-sub">
