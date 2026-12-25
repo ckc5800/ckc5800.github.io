@@ -261,10 +261,10 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <div class="blk" id="upstream">
 <h4 class="detail-head">상류 기여 (vLLM-Omni)</h4>
     <ul class="detail-list">
-        <li><span class="sentence">①을 이슈로 리포트하고, 잔여 ~13 KB/abort의 원인(save 큐에 이미 적재된 청크가 상태를 되살리는 레이스)과 닫는 방법까지 남김.</span><span class="sentence">같은 원인을 다루는 기존 PR을 발견해 프로덕션 검증 데이터를 붙였고, PR 작성자와 리뷰어가 근거로 인용 (머지 대기)</span></li>
+        <li><span class="sentence">①을 이슈로 리포트하고, 잔여 ~13 KB/abort의 원인(save 큐에 이미 적재된 청크가 상태를 되살리는 레이스)과 닫는 방법까지 남김.</span><span class="sentence">같은 원인을 다루는 기존 PR을 발견해 프로덕션 검증 데이터를 붙였고, PR 작성자와 리뷰어가 근거로 인용.</span><span class="sentence">이슈는 메인테이너의 후속 수정 PR #8082로 해결돼 2026.09 머지·종료(v0.30.0부터 포함)</span></li>
         <li><span class="sentence">⑥은 상류에 이미 보고된 결함(vLLM #50150)임을 확인해 별도 이슈는 내지 않고, vLLM 버전업 때 수정 반영 여부를 확인해 우회 패치를 걷어내기로 함</span></li>
     </ul>
-    <p class="repo-link"><a href="https://github.com/vllm-project/vllm-omni/issues/6352" target="_blank">이슈 #6352 (리포트)</a> &nbsp;·&nbsp; <a href="https://github.com/vllm-project/vllm-omni/pull/4349" target="_blank">PR #4349 (검증 데이터 제공)</a></p>
+    <p class="repo-link"><a href="https://github.com/vllm-project/vllm-omni/issues/6352" target="_blank">이슈 #6352 (리포트)</a> &nbsp;·&nbsp; <a href="https://github.com/vllm-project/vllm-omni/pull/4349" target="_blank">PR #4349 (검증 데이터 제공)</a> &nbsp;·&nbsp; <a href="https://github.com/vllm-project/vllm-omni/pull/8082" target="_blank">PR #8082 (수정 머지)</a></p>
 </div>
     </div>
 </details>
