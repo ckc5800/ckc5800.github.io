@@ -311,6 +311,13 @@ p {
     margin-bottom: 60px;
 }
 
+/* 홈 핵심 성과 5장: 위 3장 · 아래 2장으로 빈칸 없이 채운다 */
+@media (min-width: 900px) {
+    .home-grid { grid-template-columns: repeat(6, 1fr); }
+    .home-grid > :nth-child(-n+3) { grid-column: span 2; }
+    .home-grid > :nth-child(n+4) { grid-column: span 3; }
+}
+
 .project-card {
     background: var(--bg);
     border: none;

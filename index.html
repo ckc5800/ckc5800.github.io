@@ -25,7 +25,7 @@ description: AI Inference/Serving Engineer 이윤선의 포트폴리오. TTS·ST
 <section class="block">
     <h2>핵심 성과</h2>
 
-    <div class="projects-grid">
+    <div class="projects-grid home-grid">
         <a class="project-card" href="/projects/tts.html">
             <h3>실시간 TTS 서빙</h3>
             <p><span class="sentence">단독 구축해 사내 솔루션으로 운영 중인 TTS 플랫폼.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁힌 뒤, 문장 단위 스트리밍으로 첫 응답을 줄이고 FP8 양자화·vLLM 0.24 마이그레이션으로 처리량을 올림.</span><span class="sentence">지표를 헤더 도착(TTFB)에서 실제 재생 시작으로 바꾸자 드러난 버퍼 두 곳을 걷어내 첫 음성 응답을 114ms로.</span></p>
@@ -41,6 +41,21 @@ description: AI Inference/Serving Engineer 이윤선의 포트폴리오. TTS·ST
             </div>
         </a>
 
+        <a class="project-card" href="/projects/tts.html#upstream">
+            <h3>오픈소스 기여 · vLLM-Omni</h3>
+            <p><span class="sentence">운영 TTS의 호스트 메모리 누수를 끊긴 요청의 송신측 상태 미회수로 규명해 상류에 리포트.</span><span class="sentence">증가율이 13배 다른 4개 구성에서 끊긴 요청 1건당 누수량이 일정한 것을 근거로 원인을 확정.</span><span class="sentence">메인테이너 수정이 머지돼 v0.30.0부터 반영.</span></p>
+            <div class="metrics">
+                <div class="metric"><span class="metric-value">#6352 → #8082</span><span class="metric-label">리포트한 이슈 · 상류 수정 머지</span></div>
+                <div class="metric"><span class="metric-value">36~56 KB</span><span class="metric-label">끊긴 요청 1건당 누수 (4개 구성)</span></div>
+                <div class="metric"><span class="metric-value">257 → 60 MiB/h</span><span class="metric-label">최소 패치 A/B</span></div>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">vLLM-Omni</span>
+                <span class="tech-tag">Memory Profiling</span>
+                <span class="tech-tag">Open Source</span>
+            </div>
+        </a>
+
         <a class="project-card" href="/projects/k8s.html">
             <h3>MLOps 인프라</h3>
             <p><span class="sentence">3인 팀의 사내 첫 Kubernetes 구축에서 관측성 전 계층을 맡음.</span><span class="sentence">Prometheus, Grafana, AlertManager로 지표와 경보를, 온프레미스라 Elasticsearch, Loki를 직접 설치해 로그 수집 환경을 구성함.</span></p>
@@ -52,6 +67,21 @@ description: AI Inference/Serving Engineer 이윤선의 포트폴리오. TTS·ST
                 <span class="tech-tag">Kubernetes</span>
                 <span class="tech-tag">Docker</span>
                 <span class="tech-tag">CI/CD</span>
+            </div>
+        </a>
+
+        <a class="project-card" href="/projects.html#g-personal">
+            <h3>개인 프로젝트</h3>
+            <p><span class="sentence">LLM 서빙·RAG·검색·시계열을 주제로 한 개인 프로젝트 8건.</span><span class="sentence">판정 기준을 측정 전에 정하고, 채택하지 않은 실험도 수치와 함께 기록.</span></p>
+            <div class="metrics">
+                <div class="metric"><span class="metric-value">10 / 10</span><span class="metric-label">배포 게이트 · 막아야 할 변경 차단</span></div>
+                <div class="metric"><span class="metric-value">73.0 → 85.3%</span><span class="metric-label">한국어 PDF RAG 검색 hit@10</span></div>
+                <div class="metric"><span class="metric-value">12.4 → 0.93초</span><span class="metric-label">LLM 추론 TTFT p50</span></div>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">Ollama</span>
+                <span class="tech-tag">LangGraph</span>
+                <span class="tech-tag">RAG</span>
             </div>
         </a>
 
