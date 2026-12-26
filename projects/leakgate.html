@@ -17,7 +17,7 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
     <div class="metrics">
         <div class="metric"><span class="metric-value">9 → 27 / 27</span><span class="metric-label">재현 케이스 사고 차단 (기존 점검 → 채택 게이트), 오탐 4 → 0 / 22</span></div>
         <div class="metric"><span class="metric-value">5 → 24 / 37</span><span class="metric-label">사전 등록 홀드아웃 차단 (보완 전 → 후), 오탐 0 / 10</span></div>
-        <div class="metric"><span class="metric-value">277 / 720</span><span class="metric-label">실제 이력 재생에서 찾은 유출 커밋 (HEAD 감사로는 안 보이던 것)</span></div>
+        <div class="metric"><span class="metric-value">277 / 720</span><span class="metric-label">실제 이력 재생에서 찾은 유출 커밋 (HEAD 감사로는 안 보이던 것), 오탐만 있던 커밋 46 → 10</span></div>
     </div>
     <div class="tech-tags">
         <span class="tech-tag">Python (표준 라이브러리만)</span>
@@ -56,7 +56,7 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li><span class="sentence">내용 검사: zip·docx·gzip·JSON <code>\u</code> 이스케이프·퍼센트 인코딩을 풀어 본 보기에서 검사하고, IP는 엄격 패턴으로 대조.</span><span class="sentence">해제 여부 × IP 패턴을 2×2로 A/B 해 둘 다 채택(사고 5건 추가 차단, 실제 저장소 오탐 182개 파일 → 0)</span></li>
         <li><span class="sentence">개인 문서 규칙: 휴대폰·주민번호 중 하나를 포함해 개인정보 2종 이상이면 막음. 주소·이메일은 기관도 공개하는 정보라 그 둘만으로는 막지 않음.</span><span class="sentence">PDF 본문은 ToUnicode를 직접 해석해 한글 재현율 97.1%(pypdf 96.2%)를 의존성 없이 1.8배 빠르게 얻음</span></li>
         <li>첫 홀드아웃에서 놓친 원인 9개(UTF-16·cp949, 오피스 XML, 문자 참조, base64, 버전 문자열 등)를 보완 계획으로 먼저 커밋하고, 그다음 두 번째 홀드아웃을 만들고, 마지막에 구현하는 순서로 진행</li>
-        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 255개, CI 통과)</li>
+        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 268개, CI 통과)</li>
     </ul>
 
     <h4 class="detail-head" id="leakgate-sec4">결과</h4>
@@ -66,13 +66,14 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li><span class="sentence">두 번째 홀드아웃(1회): 보완 전 5/37 → 보완 후 24/37, 오탐 0/10.</span><span class="sentence">계획한 원인의 새 사례는 19/20, 계획하지 않은 원인은 0/12.</span><span class="sentence">규칙 기반 게이트의 재현율은 본 원인의 수로 정해진다는 결론을 얻고, 홀드아웃을 더 만드는 대신 실제 이력에서 어떤 원인이 나오는지 보기로 함</span></li>
         <li><span class="sentence">실제 이력 재생: 개인 저장소 12개의 커밋 720개를 하나씩 다시 밟아 그 시점에 훅이 있었다면 막혔을지 확인. 323개가 막혔고 그중 277개에 실제 유출(고객사명, 사내 IP, 휴대폰 번호, 미참조 사진).</span><span class="sentence">지금 버전에서는 지웠지만 과거 커밋에 남아 있던 것으로, HEAD만 보던 감사로는 보이지 않았음.</span><span class="sentence">해당 이력을 재작성한 뒤 같은 게이트로 다시 재생해 실제 유출 0 확인</span></li>
         <li><span class="sentence">오탐만 있던 커밋 46개의 원인은 한글 용어가 더 긴 일반 단어 안에 들어간 경우, 압축·이미지 원본 바이트의 우연한 일치, 자기 테스트 자료 세 가지.</span><span class="sentence">커밋당 검사 시간 중앙값 0.4~7.1ms, p95 최대 334ms</span></li>
+        <li><span class="sentence">오탐 보완: 한글 용어는 앞 글자가 한글이면 버리고(뒤는 조사가 붙으므로 보지 않음), ASCII 용어는 일치한 자리 앞이나 뒤가 텍스트일 때만 받음.</span><span class="sentence">두 원인마다 두 방식을 비교하는 계획과 채택 기준을 먼저 커밋하고 같은 커밋 720개로 다시 잼.</span><span class="sentence">실제 유출 커밋 277개는 그대로 막고 오탐만 있던 커밋 46 → 10(남은 9개는 자기 테스트 자료), 검사 시간 +2%</span></li>
     </ul>
 
     <h4 class="detail-head" id="leakgate-sec5">한계</h4>
     <ul class="detail-list">
         <li>맹검이 아님: 계획·세트·구현을 같은 사람이 함. 순서와 커밋으로 영향을 줄였을 뿐 없애지는 못함</li>
         <li>사고 1~3은 예전에 이력 재작성으로 지워 실제 이력으로는 재생할 수 없음</li>
-        <li>오탐률은 거부 목록의 용어 구성에 크게 좌우됨. 한글 부분 일치와 원본 바이트 오탐 보완(M4.1)은 기준을 먼저 고정한 뒤 같은 이력으로 다시 잴 예정</li>
+        <li>오탐률은 거부 목록의 용어 구성에 크게 좌우됨. 한글 앞 경계 때문에 띄어 쓰지 않은 합성어 안의 고객사명은 놓침(이번 이력에는 없었음)</li>
         <li>pre-commit 훅·GitHub Actions·AI 코딩 에이전트 훅 배치(M5)와 기존 비밀값 탐지 도구 비교(M6)는 아직 하지 않음</li>
     </ul>
 
