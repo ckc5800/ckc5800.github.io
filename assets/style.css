@@ -2052,6 +2052,12 @@ mark.search-hit.is-current {
     white-space: nowrap;
 }
 
+@media print {
+    .fig-open {
+        display: none;
+    }
+}
+
 .diagram-fig .caption {
     margin-top: 8px;
 }
