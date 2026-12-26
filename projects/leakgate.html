@@ -26,6 +26,8 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <span class="tech-tag">Pre-registration</span>
         <span class="tech-tag">Mutation Testing</span>
         <span class="tech-tag">GitHub Actions</span>
+        <span class="tech-tag">gitleaks</span>
+        <span class="tech-tag">Canary Tokens</span>
     </div>
 </div>
 </section>
@@ -56,10 +58,17 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li><span class="sentence">내용 검사: zip·docx·gzip·JSON <code>\u</code> 이스케이프·퍼센트 인코딩을 풀어 본 보기에서 검사하고, IP는 엄격 패턴으로 대조.</span><span class="sentence">해제 여부 × IP 패턴을 2×2로 A/B 해 둘 다 채택(사고 5건 추가 차단, 실제 저장소 오탐 182개 파일 → 0)</span></li>
         <li><span class="sentence">개인 문서 규칙: 휴대폰·주민번호 중 하나를 포함해 개인정보 2종 이상이면 막음. 주소·이메일은 기관도 공개하는 정보라 그 둘만으로는 막지 않음.</span><span class="sentence">PDF 본문은 ToUnicode를 직접 해석해 한글 재현율 97.1%(pypdf 96.2%)를 의존성 없이 1.8배 빠르게 얻음</span></li>
         <li>첫 홀드아웃에서 놓친 원인 9개(UTF-16·cp949, 오피스 XML, 문자 참조, base64, 버전 문자열 등)를 보완 계획으로 먼저 커밋하고, 그다음 두 번째 홀드아웃을 만들고, 마지막에 구현하는 순서로 진행</li>
-        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 282개, CI 통과)</li>
+        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 284개, CI 통과)</li>
         <li><span class="sentence">배치: pre-commit 훅(스테이징된 내용 검사), GitHub Actions(push·PR 커밋을 하나씩 검사, 공개 로그라 값을 가림), AI 코딩 에이전트 훅(Claude Code가 <code>git commit</code>을 실행하기 전에 가로챔) 세 곳에 같은 게이트를 붙임.</span><span class="sentence">최근 커밋 170개에서 세 경로와 이력 재생의 판정이 모두 같았고, 훅 지연 p95 0.61초</span></li>
         <li><span class="sentence">자기 테스트 자료를 풀어 주는 허용 목록을 처음엔 폴더째 썼다가, 그러면 사고 2(테스트 폴더에 들어간 실제 이력서)를 그대로 통과시킨다는 것을 재현 케이스로 확인하고 파이썬 소스로 좁힘.</span><span class="sentence">허용 목록은 범위 시작 커밋의 것을 읽게 해 같은 커밋에서 목록을 넓혀 스스로 통과하지 못하게 함</span></li>
     </ul>
+
+    <div class="diagram-grid single">
+        <figure class="diagram-fig">
+            <img class="diagram" src="/assets/images/leakgate/leakgate-architecture.svg" alt="leak-gate 구조: pre-commit 훅·GitHub Actions·AI 코딩 에이전트 훅 세 곳이 같은 입력(바뀐 파일과 그 시점 저장소 트리)을 만들고, 압축·인코딩을 풀어 보기를 만든 뒤 구조·내용·개인 문서 규칙으로 판정해 통과·막음·오류(막음) 중 하나를 내며, 통과하면 선택적으로 gitleaks 기본 규칙이 비밀값 형식을 이어서 검사">
+            <figcaption class="caption"><span class="sentence">세 배치 지점이 같은 입력 함수와 같은 판정 함수를 써서 결과가 어긋나지 않게 함(최근 커밋 170개에서 판정 일치).</span><span class="sentence">미참조 이미지는 다른 파일의 참조를 봐야 판정할 수 있어 바뀐 파일만이 아니라 그 시점 저장소 트리 전체를 넘김.</span><span class="sentence">읽기 실패 같은 오류는 통과가 아니라 막음으로 처리하고, API 키 같은 비밀값 형식은 gitleaks 기본 규칙에 맡김</span> <a class="fig-open" href="/assets/images/leakgate/leakgate-architecture.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+        </figure>
+    </div>
 
     <h4 class="detail-head" id="leakgate-sec4">결과</h4>
     <ul class="detail-list">
@@ -70,6 +79,9 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li><span class="sentence">오탐만 있던 커밋 46개의 원인은 한글 용어가 더 긴 일반 단어 안에 들어간 경우, 압축·이미지 원본 바이트의 우연한 일치, 자기 테스트 자료 세 가지.</span><span class="sentence">커밋당 검사 시간 중앙값 0.4~7.1ms, p95 최대 334ms</span></li>
         <li><span class="sentence">오탐 보완: 한글 용어는 앞 글자가 한글이면 버리고(뒤는 조사가 붙으므로 보지 않음), ASCII 용어는 일치한 자리 앞이나 뒤가 텍스트일 때만 받음.</span><span class="sentence">두 원인마다 두 방식을 비교하는 계획과 채택 기준을 먼저 커밋하고 같은 커밋 720개로 다시 잼.</span><span class="sentence">실제 유출 커밋 277개는 그대로 막고 오탐만 있던 커밋 46 → 10(남은 9개는 자기 테스트 자료), 검사 시간 +2%</span></li>
         <li><span class="sentence">기존 비밀값 탐지 도구 gitleaks와 같은 입력으로 비교: 재현 케이스 27개 중 기본 설정 0개, 같은 거부 목록과 사설 IP 규칙을 더한 설정 11개(오탐 3/22).</span><span class="sentence">실제 이력의 유출 파일 139개 중 기본 2개, 조정 124개를 찾았고 PDF·docx 안 고객사명과 미참조 사진·개인 문서는 놓침.</span><span class="sentence">gitleaks만 찾은 실제 유출은 0(문서 예시 키와 더 긴 단어 안의 용어뿐)이어서, 비밀값 형식은 gitleaks, 이 사고 유형은 leak-gate로 함께 쓰는 것이 맞다는 결론</span></li>
+        <li><span class="sentence">gitleaks 설정을 leak-gate의 경계 처리로 다듬자 케이스 오탐 8건이 0이 됨.</span><span class="sentence">대신 측정 전에 정한 근사(버전 표시가 있는 줄은 통째로 제외)가 한 줄이 수천 자인 청크 JSON에서 사설 IP 규칙을 사실상 꺼 버려 이력의 IP 발견이 1,228 → 43으로 줄어든 것을 실제 이력 재생으로 발견.</span><span class="sentence">케이스 결과만 봤다면 개선으로 채택했을 변경이었고, 'IP 앞 24자 안' 규칙으로 옮긴 사후 수정판에서 124/139로 회복</span></li>
+        <li><span class="sentence">함께 쓰기: leak-gate가 통과시킨 것만 gitleaks 기본 규칙으로 한 번 더 보면 홀드아웃 v2가 24 → 25/37(leak-gate가 짧은 base64 문턱으로 놓친 쿠버네티스 Secret), 훅 지연 p95 1.41초.</span><span class="sentence">다만 최근 커밋에서 gitleaks가 더 막은 5개가 모두 문서의 예시 키여서, 미리 정한 기준대로 개인 저장소 기본 훅에는 넣지 않고 옵션으로만 둠</span></li>
+        <li><span class="sentence">카나리아 전파 실험: 위치별로 다른 가짜 표식 30개를 심은 문서를 실제 RAG 인제스트 코드(정제 → 청킹 → 임베딩 → FAISS·Qdrant)에 통과시킴.</span><span class="sentence">정제가 일부러 지우는 링크 대상·이미지·태그 속성만 빼면 표식은 청크 JSON·pickle·Qdrant·평가 결과 JSON·zip·gzip 6종에 모두 남았고(벡터 파일에는 없음), 남은 126개 중 leak-gate 117개·gitleaks 98개를 찾음.</span><span class="sentence">파일 이름 속 표식(경로는 검사하지 않음), 밑줄 뒤에 붙은 한글 용어, pickle 안에 따로 저장된 ASCII 값이라는 빈틈 3개를 찾았고, 실제 이력에는 밑줄 뒤 한글 형태가 0건이라 놓친 실제 유출은 없음을 확인</span></li>
     </ul>
 
     <h4 class="detail-head" id="leakgate-sec5">한계</h4>
@@ -78,7 +90,8 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li>사고 1~3은 예전에 이력 재작성으로 지워 실제 이력으로는 재생할 수 없음</li>
         <li>오탐률은 거부 목록의 용어 구성에 크게 좌우됨. 한글 앞 경계 때문에 띄어 쓰지 않은 합성어 안의 고객사명은 놓침(이번 이력에는 없었음)</li>
         <li>에이전트 훅은 셸 명령을 단순 해석하므로 스크립트 안의 커밋은 못 보고, <code>--no-verify</code>로 훅을 건너뛰면 CI에서만 잡힘.</li>
-        <li>gitleaks 조정 설정은 직접 만든 것이라 더 다듬을 여지가 있음. 다만 경로 오염·미참조 이미지·PDF 본문은 구조상 볼 수 없음</li>
+        <li>카나리아 실험에서 찾은 빈틈 3개(파일 이름, 밑줄 뒤 한글 용어, pickle 안 단독 ASCII 값)는 아직 고치지 않음. 고치면 같은 실험과 실제 이력 오탐으로 다시 잴 계획</li>
+        <li>gitleaks 비교 설정은 직접 만든 것이라 상한으로만 읽어야 함. 경로 오염·미참조 이미지·PDF 본문·SQLite는 gitleaks 구조상 볼 수 없음</li>
     </ul>
 
     <p class="repo-link"><a href="https://github.com/ckc5800/leak-gate" target="_blank">GitHub 저장소 (사고 기록 · 사전 등록 기록 · 측정 결과)</a></p>
