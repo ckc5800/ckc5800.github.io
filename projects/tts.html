@@ -34,6 +34,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <a href="#self-heal" class="sub">품질 자동 감지 · 자가 치유</a>
     <a href="#tn" class="sub">한국어 읽기 규칙</a>
     <a href="#voice-mgmt" class="sub">음성 품질 관리</a>
+    <a href="#engine-eval" class="sub">엔진 후보 평가</a>
     <a href="#watermark" class="sub">워터마크 검토</a>
     <a href="#t-method" class="t">측정과 검증 체계</a>
     <a href="#harness" class="sub">측정 하네스</a>
@@ -347,9 +348,18 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">참조 음성을 등록·교체할 때 대역폭·SNR·클리핑·무음·쉼·발화 속도를 바로 검사해 재녹음 권장 경고를 띄움(등록은 허용, 10초 음성당 약 19ms).</span><span class="sentence">이 검사를 만들며 SNR 계산 결함 2건을 찾아 수정: 전부 0인 디지털 무음 프레임 때문에 <strong>99.5dB로 부풀려지던 값(실제 14.8dB)</strong>, 쉼이 적은 녹음을 잡음으로 오판하던 문제. 잡음 판정 44 → 16</span></li>
         <li><span class="sentence">활성 62개 음성을 화자 임베딩(ECAPA)으로 비교해 유사도 0.70 이상 11쌍·4그룹을 찾고, 그룹마다 하나만 남겨 <strong>7개 비활성</strong>(활성 55개)</span></li>
         <li><span class="sentence">참조 음성 잡음·잔향 제거 6가지를 55개 음성에 시험.</span><span class="sentence">음질 점수 유의 상승 · 화자 유사도 유의 하락 없음 · 회차 간 편차 확대 없음 · 인식 오류 악화 없음의 4기준을 두 반쪽 표본에서 모두 통과한 변형이 없어 <strong>채택 0</strong>, 현행 유지.</span><span class="sentence">음질 점수는 오르지만 화자 유사도가 떨어지는 보강(Resemble Enhance)도 같은 기준으로 기각</span></li>
-        <li><span class="sentence">같은 화자 녹음을 이어 붙인 긴 참조 음성은 8개 중 4개가 4기준을 통과해 채택.</span><span class="sentence">언어별 기본 음성은 55개 음성을 같은 조건(10문장 × 2회, 1,100요청 전부 성공)으로 다시 재서 10개 언어 모두 고정</span></li>
+        <li><span class="sentence">같은 화자 녹음을 이어 붙인 긴 참조 음성은 8개 중 4개가 4기준을 통과해 채택.</span><span class="sentence">언어별 기본 음성은 55개 음성을 같은 조건(10문장 × 2회, 1,100요청 전부 성공)으로 다시 재서 10개 언어 모두 고정.</span><span class="sentence">현행 음성과 같은 문장·회차끼리 짝지은 bootstrap에서 음질 지표가 유의하게 나을 때만 교체해 7개 언어 교체, 3개 언어 유지</span></li>
+        <li><span class="sentence">참조 음성 대본 실험(한국어 10음성 × 9조건, 1,800요청): 품질을 깨뜨린 것은 대본과 녹음의 어긋남뿐.</span><span class="sentence">대본 끝 20% 단어가 빠지면 불량 <strong>+68%p</strong>·CER +0.81, 녹음에 없는 단어 20%를 더하면 불량 +53%p(더한 단어를 출력 앞머리에서 먼저 읽음).</span><span class="sentence">문장부호·띄어쓰기·끝 무음 150~800ms는 유의한 변화 없음.</span><span class="sentence">이 결과로 등록·교체 때 녹음을 받아쓰기(ASR)해 대본과 대조하는 경고를 추가</span></li>
         <li><span class="sentence">긴 발화 실험(5음성 × 5길이 × 4조건, 1,500파일): "길수록 음색이 나빠진다"는 가설은 재현되지 않음</span></li>
         <li><span class="sentence">운영 중 품질 감시: 합성 문장 표본을 자동 채점해 시간별로 쌓고 기준보다 떨어지면 알림, 2단계로 화자 유사도가 2시간 연속 떨어질 때 알림.</span><span class="sentence">오탐 비용을 고려해 기본값은 꺼 두고 설정으로 켜는 방식</span></li>
+    </ul>
+</div>
+<div class="blk" id="engine-eval">
+<h4 class="detail-head">엔진 업그레이드·교체 후보 평가 <span class="when">2026.12 · 로컬 측정</span></h4>
+    <ul class="detail-list">
+        <li><span class="sentence">vLLM-Omni 0.34 위에서 다른 TTS 엔진(VoxCPM2)과 현행 모델을 55개 음성 전수(10문장 × 4회)로 비교.</span><span class="sentence">현행 모델은 0.34와 0.24의 품질이 같음(음질 점수 +0.007, 화자 유사도 0.000).</span><span class="sentence">0.34 이미지는 그대로는 기동되지 않아 수정 2건이 필요함을 기록</span></li>
+        <li><span class="sentence">VoxCPM2는 API를 거치면 음질 점수 3.02 → 2.53으로 <strong>55개 중 51개 음성이 나빠짐</strong>(정상 문장 뒤에 무의미한 말을 이어 붙임).</span><span class="sentence">기록 프록시로 실제 요청을 다시 보내며 변수를 하나씩 빼, 원인을 API가 엔진 입력 끝에 붙이던 전각 쉼표로 특정(제거 시 오류 지표 0.146 → 0.066).</span><span class="sentence">48kHz 출력을 API가 24kHz로 해석해 반 속도로 재생되는 문제까지 포함해, API 수정 4건을 도입 선행 조건으로 정리</span></li>
+        <li><span class="sentence">스트리밍 샘플링 후보 4개 A/B(조건별 160클립, Wilcoxon + 비교 56회 Bonferroni 보정): subtalker temperature 0.7만 보정 뒤에도 유의(UTMOS +0.074, 8개 음성 중 7개 상승)해 운영 서버 확인 후보로 둠.</span><span class="sentence">top_k 계열 2개는 이득이 없어 기각</span></li>
     </ul>
 </div>
 <div class="blk" id="watermark">
