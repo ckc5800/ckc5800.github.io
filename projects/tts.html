@@ -200,6 +200,12 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">60분 소크 <strong>39,483건</strong> 불량 0 · 엔진 메모리 증가 +3MiB</span></li>
         <li><span class="sentence">동시 60 무인 장시간 소크: HTTP 30.9시간 <strong>1,818,107건 불량 0</strong>(p95 891ms, 메모리 증가 0.81 MiB/h) · 웹 화면이 쓰는 WebSocket 경로 600분 <strong>588,481건 불량 0</strong>(p95 895ms).</span><span class="sentence">여기서 불량은 요청 실패와 무음·잘림 같은 결과 결함을 합친 수</span></li>
     </ul>
+    <div class="diagram-grid single">
+        <figure class="diagram-fig">
+            <img class="diagram" src="/assets/images/tts/tts-slot-states.svg" alt="처리 자리(동시 슬롯) 상태도: 요청 도착 후 60개 자리 중 빈자리를 차지해 처리하고 반납하며, 꽉 차면 짧게 대기하며 재시도하다 5초를 넘으면 429로 거절하고, Redis 장애 때는 서버별 자리 방식으로 전환하며, 반납 없이 프로세스가 끝나면 유효기간 5분 뒤 자동 회수">
+            <figcaption class="caption"><span class="sentence">동시 한도 60을 지키는 처리 자리 상태도.</span><span class="sentence">꽉 차면 0.05~0.2초 간격으로 재시도하다 5초를 넘으면 429로 거절.</span><span class="sentence">Redis가 끊기면 곧바로 서버별 자리(60 ÷ 워커 수)로 바꿔 한도를 유지하고, 반납 없이 프로세스가 죽어도 유효기간 5분이 지나면 자리를 자동 회수</span> <a class="fig-open" href="/assets/images/tts/tts-slot-states.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+        </figure>
+    </div>
     <p class="pd-stage">경과: 9월 52 → 10월 56 → 60</p>
     <ul class="detail-list">
         <li><span class="sentence">10월 4일간 전체 스윕으로 재확정: 후보 설정 13종을 단계마다 현행과 교대 3회 측정해 <strong>전부 기각</strong>, 전 워커 웜업 · 초반 90초 제외로 측정 기준도 강화.</span><span class="sentence">운영 기준은 <strong>최적(≤600ms) 동시 40 · 마지노선(≤1초) 동시 한도 56까지 전부 통과</strong>, HTTP·WebSocket 동일.</span><span class="sentence">9월 값 대비 향상분은 코드 변경과 측정 방식 변경이 섞여 있어 기여를 나누지 않고 그대로 기록</span></li>
@@ -244,6 +250,12 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">가짜 엔진을 둔 로컬 장애 시험 <strong>9항목 모두 통과</strong>, 시험 중 결함 8건을 찾아 수정 후 재측정.</span><span class="sentence">두 번째 서버를 정지·강제 종료·중계 단절해도 실패는 그 순간 진행 중이던 스트림뿐(정지 시 HTTP 3/1,824 · WS 0/1,824)이고 준비 상태 응답은 전 구간 정상.</span><span class="sentence">장애 중 첫 오디오 p95 <strong>329~333ms</strong>로 평시 수준, 차단은 1~2초 안에 열리고 회복 후 <strong>11~12초</strong> 안에 다시 투입</span></li>
         <li><span class="sentence">장애 3회를 주입한 1시간 소크에서도 오류는 진행 중 요청에 그치고 15초 안에 재투입.</span><span class="sentence">성능 절대값은 로컬 참고값이라 운영 배포 뒤 실서버 점검 항목으로 따로 남김</span></li>
     </ul>
+    <div class="diagram-grid single">
+        <figure class="diagram-fig">
+            <img class="diagram" src="/assets/images/tts/tts-redundancy.svg" alt="이중화 구성도: 메인 서버 A의 nginx와 API가 A·B 두 서버의 GPU 엔진을 함께 쓰고, 서버 B에는 엔진·중계·지표 수집만 두며, 엔진 감시·차단기 공유·공유 저장소를 통한 배포와 백업, 외부 준비 상태 감시로 구성">
+            <figcaption class="caption"><span class="sentence">이중화 구성(설계도, 운영 배포 전): 메인 서버 A의 API 1개가 A·B 엔진을 함께 쓰고, B에는 엔진·중계·지표 수집만 둠.</span><span class="sentence">A 서버 자체가 죽으면 A의 알림 경로로 알릴 수 없어 외부 준비 상태 감시를 필수로 둠.</span><span class="sentence">이 구성의 DB는 PostgreSQL, 현재 단일 서버 운영 형상은 SQLite</span> <a class="fig-open" href="/assets/images/tts/tts-redundancy.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+        </figure>
+    </div>
 </div>
     </div>
 </details>
@@ -322,6 +334,12 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">워커마다 사전을 다시 읽던 것을 <strong>직렬화·합치기</strong>로 정리하고, 갱신 신호만 구독하도록 변경.</span><span class="sentence">한 회차가 실패해도 대기 신호를 잃지 않게 해 누락 방지</span></li>
         <li><span class="sentence">규칙 변경이 기존 발음을 깨뜨리지 않는지 <strong>불변식 기준선</strong>으로 회귀 확인. 사용자에게 보이는 규칙 설명에서 내부 메모·코드 식별자는 제거</span></li>
     </ul>
+    <div class="diagram-grid single">
+        <figure class="diagram-fig">
+            <img class="diagram" src="/assets/images/tts/tts-text-pipeline.svg" alt="텍스트 처리 파이프라인: 입력 텍스트가 언어 결정, 줄바꿈·탭 처리, 기호 정리, 사용자 치환, 발음 사전 앞 단계, 언어별 TN 분기(한국어 TN 또는 규칙형 TN), 종결 부호 보강, 발음 사전 마지막 단계, 문장 나누기, 엔진 문장 준비를 거쳐 GPU 엔진으로 가는 순서">
+            <figcaption class="caption"><span class="sentence">텍스트 처리 파이프라인: 입력부터 엔진에 넘길 문장까지의 순서.</span><span class="sentence">한국어는 전용 TN, 그 밖의 9개 언어는 켠 언어만 규칙형 TN을 거치고, 발음 사전은 기동·편집 때 메모리에 올려 앞·마지막 두 단계에서 조회</span> <a class="fig-open" href="/assets/images/tts/tts-text-pipeline.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+        </figure>
+    </div>
 </div>
 <div class="blk" id="voice-mgmt">
 <h4 class="detail-head">음성 품질 관리와 운영 중 품질 감시 <span class="when">2026.12 · 로컬 측정</span></h4>
@@ -402,14 +420,24 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 </div>
 <div class="blk" id="arch">
 <h4 class="detail-head">시스템 구조</h4>
-    <div class="diagram-grid">
+    <div class="diagram-grid single">
         <figure class="diagram-fig">
-            <img class="diagram" src="/assets/images/tts-physical-architecture.svg" alt="Qwen3-TTS 물리 구조도: 클라이언트/SDK에서 tts-api를 거쳐 vLLM(GPU) 엔진으로 가는 컨테이너 구성(2026.10 제거한 Supertonic CPU 엔진 포함 시점의 그림)">
-            <figcaption class="caption"><span class="sentence">물리 구조: 컨테이너 단위 배치.</span><span class="sentence">실선이 기동 중인 경로, 점선은 미기동(nginx, PostgreSQL, vllm-b).</span><span class="sentence">그림의 Supertonic(CPU) 경로는 2026.10 제거</span></figcaption>
+            <img class="diagram" src="/assets/images/tts/tts-synthesis-detail.svg" alt="Qwen3-TTS 합성 처리 상세 구조도: 웹 화면·SDK·콜센터 연동 요청이 진입 포트와 입구 검사를 지나 사용자 확인, 텍스트 처리, 저장본 확인, 처리 자리 확보, 문장별 합성, 속도 조절, 다듬기·전송 순으로 처리되고 GPU 엔진의 Talker와 Code2Wav 2단계를 거치는 구성">
+            <figcaption class="caption"><span class="sentence">합성 처리 상세(스트리밍 기준): 요청이 거치는 6단계와 GPU 엔진 2단계.</span><span class="sentence">과부하 503 검사는 HTTP 입구에서, WebSocket은 세션 시작 때 따로 확인.</span><span class="sentence">같은 요청·같은 문장은 저장본을 바로 돌려줘 엔진을 거치지 않음</span> <a class="fig-open" href="/assets/images/tts/tts-synthesis-detail.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
         </figure>
         <figure class="diagram-fig">
-            <img class="diagram" src="/assets/images/tts-logical-architecture.svg" alt="Qwen3-TTS 논리 구조도: 입력·인증·텍스트 처리·음성 합성·품질 캐시를 거쳐 스트리밍/배치로 출력되는 6개 계층">
-            <figcaption class="caption"><span class="sentence">논리 구조: 요청이 거치는 6개 계층.</span><span class="sentence">캐시 히트면 텍스트 처리와 합성을 생략.</span></figcaption>
+            <img class="diagram" src="/assets/images/tts/tts-streaming-sequence.svg" alt="스트리밍 합성 요청 1건의 처리 순서: 긴급 정지 확인, 설정 읽기, 같은 요청 저장본 찾기, 처리 자리 잡기를 요청당 1번 하고, 문장마다 저장본 확인 후 엔진 연결부와 Talker, Code2Wav를 거쳐 소리 조각을 보낸 뒤 처리 기록, 자리 반납, 완성 음성 저장으로 마무리">
+            <figcaption class="caption"><span class="sentence">요청 1건의 처리 순서: 준비는 요청당 1번, 합성은 문장마다 반복.</span><span class="sentence">엔진 연결부가 무음 감시·폭주 차단을 맡아 문장당 최대 3번 다시 합성하고, 대체·잘림이 없을 때만 완성 음성을 저장</span> <a class="fig-open" href="/assets/images/tts/tts-streaming-sequence.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+        </figure>
+    </div>
+    <div class="diagram-grid">
+        <figure class="diagram-fig">
+            <img class="diagram" src="/assets/images/tts/tts-screen-synthesis.webp" alt="음성 합성 화면(다크 테마): 텍스트 입력, 실시간 재생과 완성본 받기, 음성 카드 선택, 읽기 분야 선택, 음성 개인정보 가림 옵션">
+            <figcaption class="caption"><span class="sentence">합성 화면: 음성 카드 선택, 실시간 재생, 개인정보 가림 옵션 (2026.12 화면, 계정명은 더미)</span></figcaption>
+        </figure>
+        <figure class="diagram-fig">
+            <img class="diagram" src="/assets/images/tts/tts-screen-dashboard.webp" alt="관리자 대시보드(라이트 테마): 가동 시간·요청 수·캐시 히트율, CPU·RAM·GPU 리소스, 엔진·Redis·서킷 브레이커 상태, 60초 실시간 모니터링">
+            <figcaption class="caption"><span class="sentence">관리자 대시보드: 리소스·상태 확인·실시간 지표 (2026.12 화면, 수치는 로컬 시험값)</span></figcaption>
         </figure>
     </div>
 </div>

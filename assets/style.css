@@ -2043,6 +2043,15 @@ mark.search-hit.is-current {
     margin: 0;
 }
 
+/* 원본 폭이 1280px 이상인 구조도는 두 칸에 나누면 글씨가 7~8px로 줄어 한 칸에 한 장씩 */
+.diagram-grid.single {
+    grid-template-columns: 1fr;
+}
+
+.fig-open {
+    white-space: nowrap;
+}
+
 .diagram-fig .caption {
     margin-top: 8px;
 }
