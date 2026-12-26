@@ -56,7 +56,9 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li><span class="sentence">내용 검사: zip·docx·gzip·JSON <code>\u</code> 이스케이프·퍼센트 인코딩을 풀어 본 보기에서 검사하고, IP는 엄격 패턴으로 대조.</span><span class="sentence">해제 여부 × IP 패턴을 2×2로 A/B 해 둘 다 채택(사고 5건 추가 차단, 실제 저장소 오탐 182개 파일 → 0)</span></li>
         <li><span class="sentence">개인 문서 규칙: 휴대폰·주민번호 중 하나를 포함해 개인정보 2종 이상이면 막음. 주소·이메일은 기관도 공개하는 정보라 그 둘만으로는 막지 않음.</span><span class="sentence">PDF 본문은 ToUnicode를 직접 해석해 한글 재현율 97.1%(pypdf 96.2%)를 의존성 없이 1.8배 빠르게 얻음</span></li>
         <li>첫 홀드아웃에서 놓친 원인 9개(UTF-16·cp949, 오피스 XML, 문자 참조, base64, 버전 문자열 등)를 보완 계획으로 먼저 커밋하고, 그다음 두 번째 홀드아웃을 만들고, 마지막에 구현하는 순서로 진행</li>
-        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 268개, CI 통과)</li>
+        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 282개, CI 통과)</li>
+        <li><span class="sentence">배치: pre-commit 훅(스테이징된 내용 검사), GitHub Actions(push·PR 커밋을 하나씩 검사, 공개 로그라 값을 가림), AI 코딩 에이전트 훅(Claude Code가 <code>git commit</code>을 실행하기 전에 가로챔) 세 곳에 같은 게이트를 붙임.</span><span class="sentence">최근 커밋 170개에서 세 경로와 이력 재생의 판정이 모두 같았고, 훅 지연 p95 0.61초</span></li>
+        <li><span class="sentence">자기 테스트 자료를 풀어 주는 허용 목록을 처음엔 폴더째 썼다가, 그러면 사고 2(테스트 폴더에 들어간 실제 이력서)를 그대로 통과시킨다는 것을 재현 케이스로 확인하고 파이썬 소스로 좁힘.</span><span class="sentence">허용 목록은 범위 시작 커밋의 것을 읽게 해 같은 커밋에서 목록을 넓혀 스스로 통과하지 못하게 함</span></li>
     </ul>
 
     <h4 class="detail-head" id="leakgate-sec4">결과</h4>
@@ -74,7 +76,7 @@ description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 
         <li>맹검이 아님: 계획·세트·구현을 같은 사람이 함. 순서와 커밋으로 영향을 줄였을 뿐 없애지는 못함</li>
         <li>사고 1~3은 예전에 이력 재작성으로 지워 실제 이력으로는 재생할 수 없음</li>
         <li>오탐률은 거부 목록의 용어 구성에 크게 좌우됨. 한글 앞 경계 때문에 띄어 쓰지 않은 합성어 안의 고객사명은 놓침(이번 이력에는 없었음)</li>
-        <li>pre-commit 훅·GitHub Actions·AI 코딩 에이전트 훅 배치(M5)와 기존 비밀값 탐지 도구 비교(M6)는 아직 하지 않음</li>
+        <li>에이전트 훅은 셸 명령을 단순 해석하므로 스크립트 안의 커밋은 못 보고, <code>--no-verify</code>로 훅을 건너뛰면 CI에서만 잡힘. 기존 비밀값 탐지 도구와의 비교(M6)는 아직 하지 않음</li>
     </ul>
 
     <p class="repo-link"><a href="https://github.com/ckc5800/leak-gate" target="_blank">GitHub 저장소 (사고 기록 · 사전 등록 기록 · 측정 결과)</a></p>

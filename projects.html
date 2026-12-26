@@ -452,7 +452,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제�
     <p class="project-meta">2026.12 · 탐지 규칙 설계 · 구현 · 검증</p>
     <dl class="ps">
         <dt>문제</dt><dd><span class="sentence">개인 저장소의 유출 사고 5건이 모두 사람이 감사하다 발견됨.</span><span class="sentence">커밋 전에 돌리던 grep 두 줄은 경로 오염·미참조 이미지·압축 문서 안 개인정보를 원리상 볼 수 없어, 사고를 재현한 케이스 27개 중 9개만 잡음</span></dd>
-        <dt>해결</dt><dd><span class="sentence">사고 형태를 재현 케이스 49개로 고정하고 구조 규칙 → 압축·인코딩 해제 → 개인 문서 규칙 순으로 한 축씩 A/B.</span><span class="sentence">규칙을 보지 않은 변형 세트를 측정 전에 등록해 다시 재고, 마지막으로 실제 커밋 720개를 하나씩 다시 밟아 검증</span></dd>
+        <dt>해결</dt><dd><span class="sentence">사고 형태를 재현 케이스 49개로 고정하고 구조 규칙 → 압축·인코딩 해제 → 개인 문서 규칙 순으로 한 축씩 A/B.</span><span class="sentence">규칙을 보지 않은 변형 세트를 측정 전에 등록해 다시 재고, 실제 커밋 720개를 하나씩 다시 밟아 검증한 뒤 pre-commit 훅·GitHub Actions·AI 코딩 에이전트 훅 세 곳에 배치</span></dd>
     </dl>
     <div class="metrics">
         <div class="metric"><span class="metric-value">9 → 27 / 27</span><span class="metric-label">재현 케이스 사고 차단 (기존 점검 → 채택 게이트), 오탐 4 → 0 / 22</span></div>
