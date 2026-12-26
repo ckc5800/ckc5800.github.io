@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 프로젝트
-description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제·해결·실측 수치와 미채택 실험까지.
+description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제·해결·실측 수치와 미채택 실험까지.
 ---
 
 <h2>프로젝트</h2>
@@ -40,6 +40,7 @@ description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제�
         <div class="side-nav-label">개인 프로젝트</div>
         <a href="#llmbench">llm-bench</a>
         <a href="#relgate">LLM 배포 게이트</a>
+        <a href="#leakgate">유출 차단 게이트</a>
         <a href="#rag">RAG Agent</a>
         <a href="#ragbench">PDF 전처리 벤치마크</a>
         <a href="#pdm">예지보전 Agent</a>
@@ -75,7 +76,7 @@ description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제�
             <span class="pick-note">카메라·LiDAR 센서 퓨전 Trans-Unet: 2D MIoU 31.94%, 단일 모달의 약 2배</span>
         </a>
     </div>
-    <p class="pick-more">아래는 전체 23건: 실무 12건 · 기술 검증 · 개인 연구 11건</p>
+    <p class="pick-more">아래는 전체 24건: 실무 12건 · 기술 검증 · 개인 연구 12건</p>
 </div>
 
 <div class="toc toc-projects">
@@ -111,6 +112,7 @@ description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제�
         <div class="toc-links">
             <a class="toc-link" href="#llmbench">llm-bench</a>
             <a class="toc-link" href="#relgate">LLM 배포 게이트</a>
+            <a class="toc-link" href="#leakgate">유출 차단 게이트</a>
             <a class="toc-link" href="#rag">RAG Agent</a>
             <a class="toc-link" href="#ragbench">PDF 전처리 벤치마크</a>
             <a class="toc-link" href="#pdm">예지보전 Agent</a>
@@ -396,7 +398,7 @@ description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제�
 <h2 class="section-title">기술 검증 · 개인 연구</h2>
 
 <section class="group group-brief">
-<h2 class="group-title" id="g-personal">개인 프로젝트<span class="group-count">9</span></h2>
+<h2 class="group-title" id="g-personal">개인 프로젝트<span class="group-count">10</span></h2>
 
 <div class="project">
     <h3 id="llmbench" data-print="full">llm-bench <span class="badge">개인 프로젝트</span></h3>
@@ -443,6 +445,29 @@ description: 실무 12건과 개인 연구 11건의 프로젝트 기록. 문제�
         <span class="tech-tag">Python</span>
     </div>
     <a class="detail-link" href="/projects/relgate.html">상세 보기 → <span class="detail-link-note">배경 · 측정 설계 · 구현 · 결과 · 한계</span><span class="detail-link-hit"> · 상세 본문에 검색어 있음</span></a>
+</div>
+
+<div class="project">
+    <h3 id="leakgate">커밋 전 유출 차단 게이트 (leak-gate) <span class="badge">개인 프로젝트</span></h3>
+    <p class="project-meta">2026.12 · 탐지 규칙 설계 · 구현 · 검증</p>
+    <dl class="ps">
+        <dt>문제</dt><dd><span class="sentence">개인 저장소의 유출 사고 5건이 모두 사람이 감사하다 발견됨.</span><span class="sentence">커밋 전에 돌리던 grep 두 줄은 경로 오염·미참조 이미지·압축 문서 안 개인정보를 원리상 볼 수 없어, 사고를 재현한 케이스 27개 중 9개만 잡음</span></dd>
+        <dt>해결</dt><dd><span class="sentence">사고 형태를 재현 케이스 49개로 고정하고 구조 규칙 → 압축·인코딩 해제 → 개인 문서 규칙 순으로 한 축씩 A/B.</span><span class="sentence">규칙을 보지 않은 변형 세트를 측정 전에 등록해 다시 재고, 마지막으로 실제 커밋 720개를 하나씩 다시 밟아 검증</span></dd>
+    </dl>
+    <div class="metrics">
+        <div class="metric"><span class="metric-value">9 → 27 / 27</span><span class="metric-label">재현 케이스 사고 차단 (기존 점검 → 채택 게이트), 오탐 4 → 0 / 22</span></div>
+        <div class="metric"><span class="metric-value">5 → 24 / 37</span><span class="metric-label">사전 등록 홀드아웃 차단 (보완 전 → 후), 오탐 0 / 10</span></div>
+        <div class="metric"><span class="metric-value">277 / 720</span><span class="metric-label">실제 이력 재생에서 찾은 유출 커밋 (HEAD 감사로는 안 보이던 것)</span></div>
+    </div>
+    <div class="tech-tags">
+        <span class="tech-tag">Python (표준 라이브러리만)</span>
+        <span class="tech-tag">Git</span>
+        <span class="tech-tag">PDF ToUnicode</span>
+        <span class="tech-tag">Pre-registration</span>
+        <span class="tech-tag">Mutation Testing</span>
+        <span class="tech-tag">GitHub Actions</span>
+    </div>
+    <a class="detail-link" href="/projects/leakgate.html">상세 보기 → <span class="detail-link-note">배경 · 측정 설계 · 구현 · 결과 · 한계</span><span class="detail-link-hit"> · 상세 본문에 검색어 있음</span></a>
 </div>
 
 <hr class="rule-sub">

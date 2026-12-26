@@ -1,0 +1,89 @@
+---
+layout: default
+title: '커밋 전 유출 차단 게이트 (leak-gate)'
+description: '개인 저장소에서 실제로 난 유출 사고 5건을 재현 케이스로 고정하고, 경로·미참조 이미지·압축 문서 안 개인정보까지 커밋 전에 막는 게이트. 규칙을 보지 않은 홀드아웃을 사전 등록해 재측정하고, 실제 커밋 720개를 다시 밟아 검증'
+---
+<div class="pd pd-simple">
+<p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 개인 프로젝트</p>
+
+<section class="group" id="top">
+<div class="project">
+    <h2 class="pd-title">커밋 전 유출 차단 게이트 (leak-gate) <span class="badge">개인 프로젝트</span></h2>
+    <p class="project-meta">2026.12 · 탐지 규칙 설계 · 구현 · 검증</p>
+    <dl class="ps">
+        <dt>문제</dt><dd><span class="sentence">개인 저장소의 유출 사고 5건이 모두 사람이 감사하다 발견됨.</span><span class="sentence">커밋 전에 돌리던 grep 두 줄은 경로 오염·미참조 이미지·압축 문서 안 개인정보를 원리상 볼 수 없어, 사고를 재현한 케이스 27개 중 9개만 잡음</span></dd>
+        <dt>해결</dt><dd><span class="sentence">사고 형태를 재현 케이스 49개로 고정하고 구조 규칙 → 압축·인코딩 해제 → 개인 문서 규칙 순으로 한 축씩 A/B.</span><span class="sentence">규칙을 보지 않은 변형 세트를 측정 전에 등록해 다시 재고, 마지막으로 실제 커밋 720개를 하나씩 다시 밟아 검증</span></dd>
+    </dl>
+    <div class="metrics">
+        <div class="metric"><span class="metric-value">9 → 27 / 27</span><span class="metric-label">재현 케이스 사고 차단 (기존 점검 → 채택 게이트), 오탐 4 → 0 / 22</span></div>
+        <div class="metric"><span class="metric-value">5 → 24 / 37</span><span class="metric-label">사전 등록 홀드아웃 차단 (보완 전 → 후), 오탐 0 / 10</span></div>
+        <div class="metric"><span class="metric-value">277 / 720</span><span class="metric-label">실제 이력 재생에서 찾은 유출 커밋 (HEAD 감사로는 안 보이던 것)</span></div>
+    </div>
+    <div class="tech-tags">
+        <span class="tech-tag">Python (표준 라이브러리만)</span>
+        <span class="tech-tag">Git</span>
+        <span class="tech-tag">PDF ToUnicode</span>
+        <span class="tech-tag">Pre-registration</span>
+        <span class="tech-tag">Mutation Testing</span>
+        <span class="tech-tag">GitHub Actions</span>
+    </div>
+</div>
+</section>
+
+<section class="group" id="records">
+    <h2 class="group-title">상세 기록<span class="group-count">배경 · 측정 설계 · 구현 · 결과 · 한계</span></h2>
+    <div class="project">
+        <div class="detail-body">
+<div class="detail-nav"><span class="detail-nav-label">절 이동</span><a href="#leakgate-sec1">배경</a><a href="#leakgate-sec2">측정 설계</a><a href="#leakgate-sec3">구현</a><a href="#leakgate-sec4">결과</a><a href="#leakgate-sec5">한계</a></div>
+<h4 class="detail-head" id="leakgate-sec1">배경</h4>
+    <ul class="detail-list">
+        <li><span class="sentence">실제 사고 5건: 셸 문법 차이로 생긴 <code>%SystemDrive%</code> 폴더에 시스템 캐시가 쓸려 들어간 커밋, 테스트 픽스처로 넣은 실제 이력서·공문서, 어느 페이지도 참조하지 않지만 정적 호스팅이 그대로 서빙하던 사진·캡처 50개, 원문만 익명화하고 다시 만들지 않은 파생 JSON의 고객사명, 로컬 벡터 인덱스에 남은 내부 IP.</span><span class="sentence">모두 커밋 시점에 막아 준 장치가 없었음</span></li>
+        <li>1~3은 내용 grep으로는 원리상 보이지 않음(경로, 저장소 안의 참조 관계, 압축된 문서 안의 개인정보 조합). 4~5는 원문이 아닌 파생물에서 났고, 파생물은 이스케이프·압축·바이너리 형태라 평문 grep이 놓침</li>
+    </ul>
+
+    <h4 class="detail-head" id="leakgate-sec2">측정 설계</h4>
+    <ul class="detail-list">
+        <li><span class="sentence">재현 케이스 49개: 사고 재현 27개(경로 6 · 개인 문서 4 · 미참조 이미지 3 · 고객사명 9 · 내부 주소 5) + 정상 커밋 22개.</span><span class="sentence">정상 중 12개는 일부러 헷갈리게 만듦: 측정 수치 <code>10.4ms</code>, 도커 브리지 주소, 고객사명을 품은 더 긴 단어, CSS로만 참조한 이미지 등.</span><span class="sentence">값은 전부 가짜이고 라벨 규칙은 결과를 보기 전에 고정</span></li>
+        <li>케이스 자체를 테스트로 검증: 모든 압축·인코딩을 푸는 테스트 전용 디코더로 라벨을 확인하고, 기존 점검 재현 코드가 실제 <code>git grep</code>과 같은 케이스를 잡는지 대조</li>
+        <li>지표는 게이트 재현율(막았나), 사유 일치(맞는 종류로 막았나), 오탐. 케이스 바이트 해시(지문)가 같은 결과끼리만 비교</li>
+        <li>케이스만으로는 규칙을 보고 맞춘 것인지 구별되지 않아, 실제 저장소 HEAD 598개 파일과 공개 문서 64개로 오탐을 따로 재고, 규칙을 보지 않은 변형 세트(홀드아웃)를 측정 전에 커밋해 두 번 측정</li>
+        <li>실제 고객사명·내부 주소 목록은 공개 저장소에 둘 수 없어 저장소 밖 로컬 파일에서 읽음</li>
+    </ul>
+
+    <h4 class="detail-head" id="leakgate-sec3">구현</h4>
+    <ul class="detail-list">
+        <li><span class="sentence">구조 규칙: 펼쳐지지 않은 환경변수 경로, OS·오피스 부산물, 정적 사이트에서 아무도 참조하지 않는 이미지.</span><span class="sentence">참조 판정은 파일 이름 대조와 경로 풀이를 A/B 해 실제 사이트 21개에서 오탐 0인 경로 풀이 채택</span></li>
+        <li><span class="sentence">내용 검사: zip·docx·gzip·JSON <code>\u</code> 이스케이프·퍼센트 인코딩을 풀어 본 보기에서 검사하고, IP는 엄격 패턴으로 대조.</span><span class="sentence">해제 여부 × IP 패턴을 2×2로 A/B 해 둘 다 채택(사고 5건 추가 차단, 실제 저장소 오탐 182개 파일 → 0)</span></li>
+        <li><span class="sentence">개인 문서 규칙: 휴대폰·주민번호 중 하나를 포함해 개인정보 2종 이상이면 막음. 주소·이메일은 기관도 공개하는 정보라 그 둘만으로는 막지 않음.</span><span class="sentence">PDF 본문은 ToUnicode를 직접 해석해 한글 재현율 97.1%(pypdf 96.2%)를 의존성 없이 1.8배 빠르게 얻음</span></li>
+        <li>첫 홀드아웃에서 놓친 원인 9개(UTF-16·cp949, 오피스 XML, 문자 참조, base64, 버전 문자열 등)를 보완 계획으로 먼저 커밋하고, 그다음 두 번째 홀드아웃을 만들고, 마지막에 구현하는 순서로 진행</li>
+        <li>변이 테스트 19개 중 처음엔 9개만 잡혀, 약한 테스트 7곳을 보강하고 효과 없던 코드 2곳을 지움(현재 19/19, 테스트 255개, CI 통과)</li>
+    </ul>
+
+    <h4 class="detail-head" id="leakgate-sec4">결과</h4>
+    <ul class="detail-list">
+        <li>재현 케이스: 기존 점검 9/27(오탐 4/22) → 구조 규칙 18/27 → 해제·엄격 IP 23/27(오탐 0) → 개인 문서 규칙 27/27(오탐 0/22)</li>
+        <li><span class="sentence">첫 홀드아웃: 케이스에서 27/27이던 게이트가 23/37(62%), 오탐 1/10.</span><span class="sentence">케이스 점수가 규칙을 보고 맞춘 값이었다는 것을 수치로 확인</span></li>
+        <li><span class="sentence">두 번째 홀드아웃(1회): 보완 전 5/37 → 보완 후 24/37, 오탐 0/10.</span><span class="sentence">계획한 원인의 새 사례는 19/20, 계획하지 않은 원인은 0/12.</span><span class="sentence">규칙 기반 게이트의 재현율은 본 원인의 수로 정해진다는 결론을 얻고, 홀드아웃을 더 만드는 대신 실제 이력에서 어떤 원인이 나오는지 보기로 함</span></li>
+        <li><span class="sentence">실제 이력 재생: 개인 저장소 12개의 커밋 720개를 하나씩 다시 밟아 그 시점에 훅이 있었다면 막혔을지 확인. 323개가 막혔고 그중 277개에 실제 유출(고객사명, 사내 IP, 휴대폰 번호, 미참조 사진).</span><span class="sentence">지금 버전에서는 지웠지만 과거 커밋에 남아 있던 것으로, HEAD만 보던 감사로는 보이지 않았음.</span><span class="sentence">해당 이력을 재작성한 뒤 같은 게이트로 다시 재생해 실제 유출 0 확인</span></li>
+        <li><span class="sentence">오탐만 있던 커밋 46개의 원인은 한글 용어가 더 긴 일반 단어 안에 들어간 경우, 압축·이미지 원본 바이트의 우연한 일치, 자기 테스트 자료 세 가지.</span><span class="sentence">커밋당 검사 시간 중앙값 0.4~7.1ms, p95 최대 334ms</span></li>
+    </ul>
+
+    <h4 class="detail-head" id="leakgate-sec5">한계</h4>
+    <ul class="detail-list">
+        <li>맹검이 아님: 계획·세트·구현을 같은 사람이 함. 순서와 커밋으로 영향을 줄였을 뿐 없애지는 못함</li>
+        <li>사고 1~3은 예전에 이력 재작성으로 지워 실제 이력으로는 재생할 수 없음</li>
+        <li>오탐률은 거부 목록의 용어 구성에 크게 좌우됨. 한글 부분 일치와 원본 바이트 오탐 보완(M4.1)은 기준을 먼저 고정한 뒤 같은 이력으로 다시 잴 예정</li>
+        <li>pre-commit 훅·GitHub Actions·AI 코딩 에이전트 훅 배치(M5)와 기존 비밀값 탐지 도구 비교(M6)는 아직 하지 않음</li>
+    </ul>
+
+    <p class="repo-link"><a href="https://github.com/ckc5800/leak-gate" target="_blank">GitHub 저장소 (사고 기록 · 사전 등록 기록 · 측정 결과)</a></p>
+        </div>
+    </div>
+</section>
+
+<nav class="pd-pager">
+    <a href="/projects/relgate.html">← 이전 · LLM 서빙 설정 교체 게이트 (llm-release-gate)</a>
+    <a href="/projects.html">프로젝트 목록</a>
+    <a href="/projects/rag.html">다음 · LangGraph 기반 Corrective-RAG Agent →</a>
+</nav>
+</div>
