@@ -378,7 +378,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <p><strong>측정 하네스:</strong> 성능 스윕을 도구화하던 중 "0.6B 라벨로 1.7B를 측정"한 오라벨 사고를 겪고, 측정 자체를 믿을 수 있게 만드는 안전장치를 하네스에 내장.</p>
     <ul class="detail-list">
         <li><span class="sentence">서빙 중인 모델 3중 검증: 환경변수·엔진 응답·부하기 재검증.</span><span class="sentence">불일치 시 스윕 시작 불가</span></li>
-        <li>파라미터 반영 확인 실패 시 해당 값 스킵, SLA 판정에 연속성 요구(스파이크 하나로 뚫린 상위 동시성 채택 금지)</li>
+        <li>파라미터 반영 확인 실패 시 해당 값 스킵, SLA 판정에 연속성 요구(작은 동시성부터 연속으로 통과한 구간까지만 채택)</li>
         <li>측정 오염 제거: 1초마다 폴링하던 nvidia-smi가 GPU를 멈춰 세우던 것을 찾아 주기 조정, 동일 문장 반복의 prefix cache 낙관은 가변 문장 모드 병행 측정으로 해소</li>
     </ul>
 </div>
@@ -437,7 +437,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         </figure>
         <figure class="diagram-fig">
             <img class="diagram" src="/assets/images/tts/tts-streaming-sequence.svg" alt="스트리밍 합성 요청 1건의 처리 순서: 긴급 정지 확인, 설정 읽기, 같은 요청 저장본 찾기, 처리 자리 잡기를 요청당 1번 하고, 문장마다 저장본 확인 후 엔진 연결부와 Talker, Code2Wav를 거쳐 소리 조각을 보낸 뒤 처리 기록, 자리 반납, 완성 음성 저장으로 마무리">
-            <figcaption class="caption"><span class="sentence">요청 1건의 처리 순서: 준비는 요청당 1번, 합성은 문장마다 반복.</span><span class="sentence">엔진 연결부가 무음 감시·폭주 차단을 맡아 문장당 최대 3번 다시 합성하고, 대체·잘림이 없을 때만 완성 음성을 저장</span> <a class="fig-open" href="/assets/images/tts/tts-streaming-sequence.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+            <figcaption class="caption"><span class="sentence">요청 1건의 처리 순서: 준비는 요청당 1번, 합성은 문장마다 반복.</span><span class="sentence">엔진 연결부가 무음 감시·폭주(끝나지 않는 생성) 차단을 맡아 문장당 최대 3번 다시 합성하고, 대체·잘림이 없을 때만 완성 음성을 저장</span> <a class="fig-open" href="/assets/images/tts/tts-streaming-sequence.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
         </figure>
     </div>
     <div class="diagram-grid">
@@ -559,7 +559,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         all.setAttribute('aria-pressed', on ? 'true' : 'false');
         all.textContent = on ? '기록 모두 접기' : '기록 모두 펼치기';
     });
-    // 목차 현재 위치 — 접혀 있어 화면에 없는 대상은 건너뛴다
+    // 목차 현재 위치: 접혀 있어 화면에 없는 대상은 건너뛴다
     var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
     function spy() {
         var cur = null;
