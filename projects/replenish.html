@@ -11,13 +11,13 @@ description: '예측 지표가 좋아지면 발주 결정도 좋아지는가를 
     <h2 class="pd-title">수요 예측 → 발주 결정 시뮬레이터 (replenish-agent) <span class="badge">개인 프로젝트</span></h2>
     <p class="project-meta">2026.08 · demand-forecast 후속, 발주 시뮬레이터·에이전트·검증 게이트 단독 구축</p>
     <dl class="ps">
-        <dt>문제</dt><dd><span class="sentence">demand-forecast는 예측 지표(RMSSE)로 모델을 비교했지만, 실제로 돈이 걸리는 것은 예측을 발주량으로 바꾼 뒤의 재고 비용과 품절.</span><span class="sentence">예측이 좋다고 결정이 좋아지는지는 따로 재야 함</span></dd>
-        <dt>해결</dt><dd><span class="sentence">같은 M5 500 시리즈로 리드타임·리뷰 주기·품절 비용을 둔 발주 시뮬레이터를 만들고, 예측 방식만 다른 base-stock 정책들을 총비용으로 비교.</span><span class="sentence">그 위에 예외 SKU만 골라 발주 제안 리포트를 쓰는 LLM 에이전트와, 리포트의 숫자가 도구 출력에 있는지 확인하는 게이트를 얹어 계산 주체를 A/B로 비교</span></dd>
+        <dt>문제</dt><dd><span class="sentence">예측 지표가 좋아지면 발주 결정(재고 비용·품절)도 좋아지는지에 대한 실측 근거 부재.</span><span class="sentence">LLM이 발주량 계산까지 맡아도 되는지도 미확인</span></dd>
+        <dt>해결</dt><dd><span class="sentence">같은 M5 500 시리즈로 발주 시뮬레이터를 만들어 예측 방식만 다른 정책을 총비용으로 비교하고, 예외 SKU 리포트를 쓰는 LLM 에이전트에서 계산 주체를 A/B로 비교.</span><span class="sentence">리포트 숫자를 도구 출력과 대조하는 게이트는 틀린 숫자를 주입해 검출률을 측정</span></dd>
     </dl>
     <div class="metrics">
-        <div class="metric"><span class="metric-value">5.0 / 20</span><span class="metric-label">계산을 LLM에 맡겼을 때 발주량 정답 일치 (3회 평균)</span></div>
-        <div class="metric"><span class="metric-value">80.1 → 95.2%</span><span class="metric-label">숫자 검증 게이트 검출률 (틀린 숫자 483건 주입)</span></div>
-        <div class="metric"><span class="metric-value">9 / 10</span><span class="metric-label">집계(store) 레벨에서 Chronos 정책이 이긴 시리즈 (부호검정 p=0.021)</span></div>
+        <div class="metric"><span class="metric-value">5.0 / 20</span><span class="metric-label">계산을 LLM에 맡겼을 때 발주량 정답 일치</span></div>
+        <div class="metric"><span class="metric-value">80.1 → 95.2%</span><span class="metric-label">숫자 검증 게이트 검출률 (주입 483건)</span></div>
+        <div class="metric"><span class="metric-value">−22.3%</span><span class="metric-label">바닥 레벨 이동평균 정책 총비용 (대조군 대비)</span></div>
     </div>
     <div class="tech-tags">
         <span class="tech-tag">Inventory Simulation</span>
