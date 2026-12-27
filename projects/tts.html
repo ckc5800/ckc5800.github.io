@@ -143,7 +143,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">안정성도 크게 달라짐.</span><span class="sentence"><strong>conc16 진입 시 엔진 중단(3회 재현)하던 것이 conc48 무오류(1,500+ 요청)로</strong></span></li>
     </ul>
     <ul class="detail-list">
-        <li><span class="sentence">0.22 에서는 executor를 uni로 바꿔도 <strong>0.68 → 0.73 rps(+6%)</strong>에 그쳤고 conc16에서 엔진 중단.</span><span class="sentence">병목은 executor가 아닌 엔진 버전.</span><span class="sentence">0.24로 옮긴 뒤 최대 안정치 <strong>3.09 rps</strong>(conc32, conc48까지 err=0).</span><span class="sentence">측정 조건별 비교는 차별점 ②에 정리</span></li>
+        <li><span class="sentence">0.22에서는 executor를 uni로 바꿔도 <strong>0.68 → 0.73 rps(+6%)</strong>에 그쳤고 conc16에서 엔진 중단.</span><span class="sentence">병목은 executor가 아닌 엔진 버전.</span><span class="sentence">0.24로 옮긴 뒤 최대 안정치 <strong>3.09 rps</strong>(conc32, conc48까지 err=0).</span><span class="sentence">측정 조건별 비교는 차별점 ②에 정리</span></li>
     </ul>
 </div>
 <div class="blk" id="latency-breakdown">
@@ -209,7 +209,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     </div>
     <p class="pd-stage">경과: 9월 52 → 10월 56 → 60</p>
     <ul class="detail-list">
-        <li><span class="sentence">10월 4일간 전체 스윕으로 재확정: 후보 설정 13종을 단계마다 현행과 교대 3회 측정해 <strong>전부 기각</strong>, 전 워커 웜업 · 초반 90초 제외로 측정 기준도 강화.</span><span class="sentence">운영 기준은 <strong>최적(≤600ms) 동시 40 · 마지노선(≤1초) 동시 한도 56까지 전부 통과</strong>, HTTP·WebSocket 동일.</span><span class="sentence">9월 값 대비 향상분은 코드 변경과 측정 방식 변경이 섞여 있어 기여를 나누지 않고 그대로 기록</span></li>
+        <li><span class="sentence">10월에 4일간 전체 스윕으로 재확정: 후보 설정 13종을 단계마다 현행과 교대 3회 측정해 <strong>전부 기각</strong>, 전 워커 웜업 · 초반 90초 제외로 측정 기준도 강화.</span><span class="sentence">운영 기준은 <strong>최적(≤600ms) 동시 40 · 마지노선(≤1초) 동시 한도 56까지 전부 통과</strong>, HTTP·WebSocket 동일.</span><span class="sentence">9월 값 대비 향상분은 코드 변경과 측정 방식 변경이 섞여 있어 기여를 나누지 않고 그대로 기록</span></li>
         <li><span class="sentence">한국어 음성 16종 혼합 · 응답 완료 즉시 다음 요청(closed-loop) · 캐시 우회 조건에서 측정, 판정 기준은 첫 오디오 도착 p95.</span><span class="sentence"><strong>최적(≤600ms) 동시 28 · 마지노선(≤1초) 동시 52</strong>로, 같은 방식으로 잰 캠페인 전(8 · 16)의 약 3배. WebSocket 경로 마지노선은 48</span></li>
         <li><span class="sentence">8시간 소크(동시 52, <strong>45.3만 건</strong>)에서 시간대별 p95 940~947ms · 불량 0.02% · 열화 추세 없음.</span><span class="sentence">음질은 14세트 자동 판정으로 동등 범위 확인(화자 유사도 0.945~0.954 · CER p95 0.07~0.14)</span></li>
         <li><span class="sentence">설정별 효과를 <strong>같은 시간대 교대 A/B 쌍</strong>으로만 분리(다른 날짜끼리 절대값 비교 금지).</span><span class="sentence">temperature 0.9 <strong>−37~41%</strong> &gt; stage1 컴파일 −6~7% ≈ 청크 6프레임 −4~8%(청크 6은 10월 음질 개선 때 8로 번복), 음질을 되살린 코덱 문맥 4는 비용 +0~8%.</span><span class="sentence">동시 24 기준 누적 <strong>973 → 554ms(−43%)</strong>, 단계 효과를 곱한 추정 567과 실측이 2% 안에서 일치</span></li>
@@ -313,7 +313,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <ul class="detail-list">
         <li><span class="sentence">특정 음성에서 첫 음성 응답이 나오지 않고 잘리는 현상을 음성 3종으로 분해.</span><span class="sentence">엔진을 직접 호출해 API 가드를 우회하고, 생성 오디오의 선행 무음이 컷선 500ms를 넘는 비율로 정의해 측정</span></li>
         <li><span class="sentence"><strong>원인이 음성마다 다름.</strong></span><span class="sentence">음성 A는 temperature 의존: 0.5에서 <strong>56.7% ±5.6</strong>, 0.9에서 <strong>16.0% ±4.1</strong>로 신뢰구간이 겹치지 않는 3.5배 차.</span><span class="sentence">음성 B는 같은 설정 변경에 무반응(5.7% ±2.6 vs 5.0% ±2.5), 음성 C는 전 조건 0%. 모든 음성에 한 번에 통하는 설정은 없음</span></li>
-        <li><span class="sentence">운영 기본값(0.5)이 음성 A 곡선의 최악점.</span><span class="sentence">발현 조건은 부하: 동시성 1 에서는 세 음성이 구분되지 않고 동시 8 에서만 운영 순위가 재현됨</span></li>
+        <li><span class="sentence">운영 기본값(0.5)이 음성 A 곡선의 최악점.</span><span class="sentence">발현 조건은 부하: 동시성 1에서는 세 음성이 구분되지 않고 동시 8 에서만 운영 순위가 재현됨</span></li>
         <li><span class="sentence">"조용한 화자를 복제해 무음으로 오판정된다"는 가설은 <strong>기각</strong>.</span><span class="sentence">붕괴 구간의 최대 RMS가 19~51로 판정 문턱 104에 크게 못 미쳐, 문턱 하향은 무음 송출로 이어지는 방향</span></li>
         <li><span class="sentence">조건당 n=48의 10.4%가 n=300에서 5.7%로 하락.</span><span class="sentence">이 저장소에서 소표본 결론이 뒤집힌 <strong>다섯 번째</strong> 사례라, 붕괴율 판정은 조건당 최소 n=300을 규칙으로 정함</span></li>
         <li><span class="sentence">분석 결과로 운영 기본 temperature를 <strong>0.5 → 0.9</strong>로 변경(2026.09).</span><span class="sentence">불량 <strong>0.93 → 0.17%</strong>, 첫 오디오 p95 −37~41%, 화자 유사도 0.9426 → 0.9522. 저온에서 잦던 붕괴의 대기·재시도가 지연 상위 구간(꼬리 지연)을 키우고 있던 것으로 판단</span></li>
@@ -386,7 +386,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <h4 class="detail-head">파라미터 전수 스크리닝과 측정 기준 고정 <span class="when">2026.09</span></h4>
     <ul class="detail-list">
         <li><span class="sentence">지연·음질·동시성에 닿을 수 있는 설정을 전 층에서 전수 열거: <strong>요청 26 · API 환경변수 32 · DB 기본값 약 45 · 엔진 yaml 29 · 측정 하네스 28</strong></span></li>
-        <li><span class="sentence">스윕 전에 코드 근거로 1차 선별.</span><span class="sentence">읽는 코드가 0건인 설정 3종, 엔진 페이로드에 실리지 않는 환경변수, 버킷 교집합이 0 이라 무효인 값, 포크가 조용히 드롭한 기능, 스트리밍 경로가 소비하지 않는 요청 필드 7종을 제외하고 남은 <strong>14종만</strong> 2수준 OFAT로 스크리닝</span></li>
+        <li><span class="sentence">스윕 전에 코드 근거로 1차 선별.</span><span class="sentence">읽는 코드가 0건인 설정 3종, 엔진 페이로드에 실리지 않는 환경변수, 버킷 교집합이 0이라 무효인 값, 포크가 조용히 드롭한 기능, 스트리밍 경로가 소비하지 않는 요청 필드 7종을 제외하고 남은 <strong>14종만</strong> 2수준 OFAT로 스크리닝</span></li>
         <li><span class="sentence">기준선을 처음·중간·끝 <strong>3회</strong> 잡아 잡음 폭을 먼저 재고, 변화량이 그 폭을 넘는 것만 유의로 채택</span></li>
         <li><span class="sentence">비교가 성립하도록 측정 기준을 2종으로 고정.</span><span class="sentence"><strong>pessimistic</strong>(최악 음성·39자 고정 문장·prefix 캐시 off·응답 캐시 bypass)과 <strong>mixed</strong>(운영 대표)를 두고 리포트마다 어느 기준인지 명기</span></li>
         <li><span class="sentence">야간 종합 매트릭스로 음질·동시성·안정성을 일괄 측정.</span><span class="sentence">단계 시작 전 잔여 시간을 보고 못 끝낼 단계는 통째로 생략하고, 어떤 경로로 끝나도 설정과 컨테이너를 원복</span></li>
@@ -473,7 +473,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li>배포 직후 활성 음성별 prefill 워밍과 정형 인사말 프리캐시를 자동 실행, 첫 사용자가 콜드 경로를 밟지 않게</li>
         <li><span class="sentence">API 키를 관리자 계정 소유로 묶고(계정 정지·삭제 시 그 계정의 키도 정지) 키별 허용 경로 그룹을 지정해 범위 밖 호출은 403.</span><span class="sentence">감사 로그에 호출한 키의 소유 계정을 함께 기록. 관리 화면 번들은 로케일·관리 화면 지연 로드로 1,504 → 575kB (2026.11)</span></li>
         <li><span class="sentence">합성 원문을 감사 로그·저장 음성·피드백·추적 기록 어디에도 남기지 않는 설정을 기본으로 켬(길이와 HMAC 식별자만 기록), 기존 설치도 갱신 때 1회 적용.</span><span class="sentence">엔진은 디버그 로그에서도 원문을 기록하지 않음</span></li>
-        <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ① 참조).</span><span class="sentence">품질 사고가 캐시에 굳는 것을 차단</span></li>
+        <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ① 참조).</span><span class="sentence">품질이 깨진 음성이 캐시에 남는 것을 차단</span></li>
     </ul>
 </div>
 <div class="blk" id="engineering">
