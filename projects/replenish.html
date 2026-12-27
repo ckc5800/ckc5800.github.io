@@ -1,17 +1,17 @@
 ---
 layout: default
 title: '수요 예측 → 발주 결정 시뮬레이터 (replenish-agent)'
-description: '예측 지표가 좋아지면 발주 결정도 좋아지는가를 M5 500 시리즈에서 재고 비용·서비스 수준으로 측정. 정책 A/B, 비용 구조 스윕, 계층 집계 레벨, LLM 발주 에이전트와 숫자 검증 게이트'
+description: '예측 지표가 좋아지면 발주 결정도 좋아지는가를 M5 500 시리즈에서 재고 비용, 서비스 수준으로 측정. 정책 A/B, 비용 구조 스윕, 계층 집계 레벨, LLM 발주 에이전트와 숫자 검증 게이트'
 ---
 <div class="pd pd-simple">
-<p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 개인 프로젝트</p>
+<p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;|&nbsp; 개인 프로젝트</p>
 
 <section class="group" id="top">
 <div class="project">
     <h2 class="pd-title">수요 예측 → 발주 결정 시뮬레이터 (replenish-agent) <span class="badge">개인 프로젝트</span></h2>
-    <p class="project-meta">2026.08 · demand-forecast 후속, 발주 시뮬레이터·에이전트·검증 게이트 단독 구축</p>
+    <p class="project-meta">2026.08 | demand-forecast 후속, 발주 시뮬레이터, 에이전트, 검증 게이트 단독 구축</p>
     <dl class="ps">
-        <dt>문제</dt><dd><span class="sentence">예측 지표가 좋아지면 발주 결정(재고 비용·품절)도 좋아지는지에 대한 실측 근거 부재.</span><span class="sentence">LLM이 발주량 계산까지 맡아도 되는지도 미확인</span></dd>
+        <dt>문제</dt><dd><span class="sentence">예측 지표가 좋아지면 발주 결정(재고 비용, 품절)도 좋아지는지에 대한 실측 근거 부재.</span><span class="sentence">LLM이 발주량 계산까지 맡아도 되는지도 미확인</span></dd>
         <dt>해결</dt><dd><span class="sentence">같은 M5 500 시리즈로 발주 시뮬레이터를 만들어 예측 방식만 다른 정책을 총비용으로 비교하고, 예외 SKU 리포트를 쓰는 LLM 에이전트에서 계산 주체를 A/B로 비교.</span><span class="sentence">리포트 숫자를 도구 출력과 대조하는 게이트는 틀린 숫자를 주입해 검출률을 측정</span></dd>
     </dl>
     <div class="metrics">
@@ -32,12 +32,12 @@ description: '예측 지표가 좋아지면 발주 결정도 좋아지는가를 
 </section>
 
 <section class="group" id="records">
-    <h2 class="group-title">상세 기록<span class="group-count">배경 · 측정 설계 · 결과 · 에이전트 · 한계</span></h2>
+    <h2 class="group-title">상세 기록<span class="group-count">배경, 측정 설계, 결과, 에이전트, 한계</span></h2>
     <div class="project">
         <div class="detail-body">
 <div class="detail-nav"><span class="detail-nav-label">절 이동</span><a href="#replenish-sec1">배경</a><a href="#replenish-sec2">측정 설계</a><a href="#replenish-sec3">결과</a><a href="#replenish-sec4">에이전트</a><a href="#replenish-sec5">한계</a></div>
 <h4 class="detail-head" id="replenish-sec1">배경</h4>
-    <p><span class="sentence">demand-forecast에서 바닥 레벨은 28일 이동평균, 집계 레벨은 제로샷 Chronos가 예측 지표 1위였음.</span><span class="sentence">같은 데이터·같은 샘플로 "그 순위가 발주 결정의 비용 순위로도 이어지는가"를 확인하려고 시작.</span></p>
+    <p><span class="sentence">demand-forecast에서 바닥 레벨은 28일 이동평균, 집계 레벨은 제로샷 Chronos가 예측 지표 1위였음.</span><span class="sentence">같은 데이터, 같은 샘플로 "그 순위가 발주 결정의 비용 순위로도 이어지는가"를 확인하려고 시작.</span></p>
 
     <h4 class="detail-head" id="replenish-sec2">측정 설계</h4>
     <ul class="detail-list">
@@ -52,12 +52,12 @@ description: '예측 지표가 좋아지면 발주 결정도 좋아지는가를 
         <li><span class="sentence">바닥 레벨에서는 이동평균 정책이 대조군 대비 총비용 <strong>−22.3%</strong>로 1위이고, Chronos 기반 두 정책은 대조군보다도 비쌈(+11.9%, +19.3%).</span><span class="sentence">정책군별 최적값끼리 비교해도 이동평균이 이김(Chronos +14.5%, +27.7%)</span></li>
         <li><span class="sentence">집계 레벨에서는 판정이 뒤집힘: <strong>store 레벨에서 Chronos(독립 가정)가 10개 중 9개 시리즈에서 이김</strong>(부호검정 p=0.021).</span><span class="sentence">store_dept는 40/70, p=0.282라 우위로 단정하지 않음. demand-forecast의 예측 지표가 역전된 지점과 방향이 같음</span></li>
         <li><span class="sentence">결과를 가장 크게 바꾼 것은 모델이 아니라 <strong>분위수를 발주량으로 바꾸는 방식</strong>.</span><span class="sentence">같은 Chronos 예측으로 총비용 1,704,240 ↔ 1,816,215, fill rate 0.982 ↔ 0.859</span></li>
-        <li><span class="sentence">교과서 뉴스벤더 임계비 p/(p+h)는 전 구간에서 90~100%로 붙어 목표 서비스 수준으로 쓸 수 없었음.</span><span class="sentence">보유비가 매일 붙는 점을 반영한 p/(p+h·cover)는 실측 최저점을 ±5%p로 따라가 이후 실험의 기준으로 씀</span></li>
+        <li><span class="sentence">교과서 뉴스벤더 임계비 p/(p+h)는 전 구간에서 90~100%로 붙어 목표 서비스 수준으로 쓸 수 없었음.</span><span class="sentence">보유비가 매일 붙는 점을 반영한 p/(p+h, cover)는 실측 최저점을 ±5%p로 따라가 이후 실험의 기준으로 씀</span></li>
     </ul>
 
     <h4 class="detail-head" id="replenish-sec4">에이전트</h4>
     <ul class="detail-list">
-        <li><span class="sentence">500개 SKU 중 품절 위험·과재고 상위만 골라 리포트를 만들고, 수집 → 선별 → 생성 → 숫자 검증 전 단계를 지연·토큰과 함께 트레이스로 남김.</span><span class="sentence">모델은 Ollama 로컬 qwen2.5:3b</span></li>
+        <li><span class="sentence">500개 SKU 중 품절 위험, 과재고 상위만 골라 리포트를 만들고, 수집 → 선별 → 생성 → 숫자 검증 전 단계를 지연, 토큰과 함께 트레이스로 남김.</span><span class="sentence">모델은 Ollama 로컬 qwen2.5:3b</span></li>
         <li><span class="sentence">같은 사실을 주고 계산 주체만 바꾼 A/B: LLM이 발주량을 계산하면 정답 일치 <strong>5.0/20</strong>, 상대오차 중앙값 33.8%, 필요 없는 발주 지시 5.0건에 토큰은 2배.</span><span class="sentence">도구가 계산하고 LLM은 인용만 하면 리포트 숫자 근거율 97.9%. 그래도 시키지 않은 뺄셈으로 만든 숫자가 반복마다 나와 0%는 아님</span></li>
         <li><span class="sentence">게이트 자체를 검증: 근거가 확인된 숫자를 흔들어 <strong>483건 주입</strong>하니 기존 허용 오차에서 검출률 80.1%.</span><span class="sentence">오탐을 늘리지 않고 허용 오차를 조여 <strong>95.2%</strong>로 올림</span></li>
         <li><span class="sentence"><strong>측정 도구 결함 4건</strong>을 찾아 고침(한국어 단위가 붙은 숫자 추출, 콤마 없는 4자리 이상 숫자 누락 등).</span><span class="sentence">고칠 때마다 결론 수치가 움직여 모두 회귀 테스트로 고정</span></li>
@@ -69,17 +69,17 @@ description: '예측 지표가 좋아지면 발주 결정도 좋아지는가를 
         <li>품절 때 판매가 수요보다 적게 관측되는 문제(관측 검열)는 시뮬레이터에 구현만 하고 전 정책 실측은 하지 않음</li>
         <li><span class="sentence">집계 레벨 표본이 작음(store 10, total 1).</span><span class="sentence">정책군별 최적 조준 값은 평가 데이터에서 골라 낙관 편향이 있음</span></li>
         <li><span class="sentence">에이전트 실측은 20개 SKU × 3회, 3B 모델 하나.</span><span class="sentence">게이트는 숫자가 사실 목록에 있는지만 보고, 그 숫자를 맞는 주장에 썼는지는 보지 않음</span></li>
-        <li>단가·최소 발주 수량·예산 제약은 넣지 않음</li>
+        <li>단가, 최소 발주 수량, 예산 제약은 넣지 않음</li>
     </ul>
 
-    <p class="repo-link"><a href="https://github.com/ckc5800/replenish-agent" target="_blank">GitHub 저장소 (실측 1~6 결과 · 트레이스 · 게이트 검증)</a></p>
+    <p class="repo-link"><a href="https://github.com/ckc5800/replenish-agent" target="_blank">GitHub 저장소 (실측 1~6 결과, 트레이스, 게이트 검증)</a></p>
         </div>
     </div>
 </section>
 
 <nav class="pd-pager">
-    <a href="/projects/forecast.html">← 이전 · 수요 예측 × 시계열 파운데이션 모델 검증 (demand-forecast)</a>
+    <a href="/projects/forecast.html">← 이전: 수요 예측 × 시계열 파운데이션 모델 검증 (demand-forecast)</a>
     <a href="/projects.html">프로젝트 목록</a>
-    <a href="/projects/mcp.html">다음 · 포트폴리오 MCP 서버 (portfolio-mcp) →</a>
+    <a href="/projects/mcp.html">다음: 포트폴리오 MCP 서버 (portfolio-mcp) →</a>
 </nav>
 </div>

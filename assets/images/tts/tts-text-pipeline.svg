@@ -2284,9 +2284,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Components -->
 
-        <g id="node-t-in" data-node-id="t-in" data-node-label="입력 텍스트" tabindex="0" role="button" aria-label="입력 텍스트 포커스, HTTP · WS · 호환 경로 공통, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="HTTP · WS · 호환 경로 공통" data-node-context="아키텍처 구성요소">
+        <g id="node-t-in" data-node-id="t-in" data-node-label="입력 텍스트" tabindex="0" role="button" aria-label="입력 텍스트 포커스, HTTP, WS, 호환 경로 공통, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="HTTP, WS, 호환 경로 공통" data-node-context="아키텍처 구성요소">
 
-          <title>입력 텍스트 · HTTP · WS · 호환 경로 공통 · 아키텍처 구성요소</title>
+          <title>입력 텍스트, HTTP, WS, 호환 경로 공통, 아키텍처 구성요소</title>
 
           <rect x="40" y="40" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2302,7 +2302,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="120" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">입력 텍스트</text>
 
-        <text x="120" y="86" class="t-muted" font-size="9" text-anchor="middle">HTTP · WS · 호환 경로 공통</text>
+        <text x="120" y="86" class="t-muted" font-size="9" text-anchor="middle">HTTP, WS, 호환 경로 공통</text>
 
         </g>
 
@@ -2310,7 +2310,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-t-lang" data-node-id="t-lang" data-node-label="언어 결정" tabindex="0" role="button" aria-label="언어 결정 포커스, 명시 → 글자 비율 → 음성 언어, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="명시 → 글자 비율 → 음성 언어" data-node-context="아키텍처 구성요소">
 
-          <title>언어 결정 · 명시 → 글자 비율 → 음성 언어 · 아키텍처 구성요소</title>
+          <title>언어 결정, 명시 → 글자 비율 → 음성 언어, 아키텍처 구성요소</title>
 
           <rect x="280" y="40" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2330,9 +2330,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-t-layout" data-node-id="t-layout" data-node-label="줄바꿈 · 탭 처리" tabindex="0" role="button" aria-label="줄바꿈 · 탭 처리 포커스, 문단·줄 표식 · 체인 앞, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="문단·줄 표식 · 체인 앞" data-node-tag="줄 나눔은 ko 만" data-node-context="아키텍처 구성요소">
+        <g id="node-t-layout" data-node-id="t-layout" data-node-label="줄바꿈, 탭 처리" tabindex="0" role="button" aria-label="줄바꿈, 탭 처리 포커스, 문단, 줄 표식, 체인 앞, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="문단, 줄 표식, 체인 앞" data-node-tag="줄 나눔은 ko 만" data-node-context="아키텍처 구성요소">
 
-          <title>줄바꿈 · 탭 처리 · 문단·줄 표식 · 체인 앞 · 아키텍처 구성요소 · 줄 나눔은 ko 만</title>
+          <title>줄바꿈, 탭 처리, 문단, 줄 표식, 체인 앞, 아키텍처 구성요소, 줄 나눔은 ko 만</title>
 
           <rect x="520" y="40" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2344,9 +2344,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="600" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">줄바꿈 · 탭 처리</text>
+          <text data-node-label="" x="600" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">줄바꿈, 탭 처리</text>
 
-        <text x="600" y="86" class="t-muted" font-size="9" text-anchor="middle">문단·줄 표식 · 체인 앞</text>
+        <text x="600" y="86" class="t-muted" font-size="9" text-anchor="middle">문단, 줄 표식, 체인 앞</text>
 
         <text x="600" y="96" class="t-backend" font-size="7" text-anchor="middle">줄 나눔은 ko 만</text>
 
@@ -2354,9 +2354,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-t-clean" data-node-id="t-clean" data-node-label="기호 정리" tabindex="0" role="button" aria-label="기호 정리 포커스, 길이 · NFC · 기호·마크업, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="길이 · NFC · 기호·마크업" data-node-context="아키텍처 구성요소">
+        <g id="node-t-clean" data-node-id="t-clean" data-node-label="기호 정리" tabindex="0" role="button" aria-label="기호 정리 포커스, 길이, NFC, 기호, 마크업, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="길이, NFC, 기호, 마크업" data-node-context="아키텍처 구성요소">
 
-          <title>기호 정리 · 길이 · NFC · 기호·마크업 · 아키텍처 구성요소</title>
+          <title>기호 정리, 길이, NFC, 기호, 마크업, 아키텍처 구성요소</title>
 
           <rect x="760" y="40" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2370,15 +2370,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="840" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">기호 정리</text>
 
-        <text x="840" y="86" class="t-muted" font-size="9" text-anchor="middle">길이 · NFC · 기호·마크업</text>
+        <text x="840" y="86" class="t-muted" font-size="9" text-anchor="middle">길이, NFC, 기호, 마크업</text>
 
         </g>
 
 
 
-        <g id="node-t-custom" data-node-id="t-custom" data-node-label="사용자 치환" tabindex="0" role="button" aria-label="사용자 치환 포커스, 관리자 규칙 · 언어 일치만, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="관리자 규칙 · 언어 일치만" data-node-context="아키텍처 구성요소">
+        <g id="node-t-custom" data-node-id="t-custom" data-node-label="사용자 치환" tabindex="0" role="button" aria-label="사용자 치환 포커스, 관리자 규칙, 언어 일치만, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="관리자 규칙, 언어 일치만" data-node-context="아키텍처 구성요소">
 
-          <title>사용자 치환 · 관리자 규칙 · 언어 일치만 · 아키텍처 구성요소</title>
+          <title>사용자 치환, 관리자 규칙, 언어 일치만, 아키텍처 구성요소</title>
 
           <rect x="1000" y="40" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2392,15 +2392,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1080" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">사용자 치환</text>
 
-        <text x="1080" y="86" class="t-muted" font-size="9" text-anchor="middle">관리자 규칙 · 언어 일치만</text>
+        <text x="1080" y="86" class="t-muted" font-size="9" text-anchor="middle">관리자 규칙, 언어 일치만</text>
 
         </g>
 
 
 
-        <g id="node-t-prepre" data-node-id="t-prepre" data-node-label="발음 사전 앞 단계" tabindex="0" role="button" aria-label="발음 사전 앞 단계 포커스, 도메인 한정 · 숫자 섞인 키, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="도메인 한정 · 숫자 섞인 키" data-node-context="아키텍처 구성요소">
+        <g id="node-t-prepre" data-node-id="t-prepre" data-node-label="발음 사전 앞 단계" tabindex="0" role="button" aria-label="발음 사전 앞 단계 포커스, 도메인 한정, 숫자 섞인 키, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="도메인 한정, 숫자 섞인 키" data-node-context="아키텍처 구성요소">
 
-          <title>발음 사전 앞 단계 · 도메인 한정 · 숫자 섞인 키 · 아키텍처 구성요소</title>
+          <title>발음 사전 앞 단계, 도메인 한정, 숫자 섞인 키, 아키텍처 구성요소</title>
 
           <rect x="1000" y="200" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2414,15 +2414,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1080" y="230" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">발음 사전 앞 단계</text>
 
-        <text x="1080" y="246" class="t-muted" font-size="9" text-anchor="middle">도메인 한정 · 숫자 섞인 키</text>
+        <text x="1080" y="246" class="t-muted" font-size="9" text-anchor="middle">도메인 한정, 숫자 섞인 키</text>
 
         </g>
 
 
 
-        <g id="node-t-disp" data-node-id="t-disp" data-node-label="TN 언어 분기" tabindex="0" role="button" aria-label="TN 언어 분기 포커스, 켜진 언어만 · 그 밖은 원문, 아키텍처 구성요소" aria-pressed="false" data-node-kind="security" data-node-sublabel="켜진 언어만 · 그 밖은 원문" data-node-tag="ko 외 9개 기본 꺼짐" data-node-context="아키텍처 구성요소">
+        <g id="node-t-disp" data-node-id="t-disp" data-node-label="TN 언어 분기" tabindex="0" role="button" aria-label="TN 언어 분기 포커스, 켜진 언어만, 그 밖은 원문, 아키텍처 구성요소" aria-pressed="false" data-node-kind="security" data-node-sublabel="켜진 언어만, 그 밖은 원문" data-node-tag="ko 외 9개 기본 꺼짐" data-node-context="아키텍처 구성요소">
 
-          <title>TN 언어 분기 · 켜진 언어만 · 그 밖은 원문 · 아키텍처 구성요소 · ko 외 9개 기본 꺼짐</title>
+          <title>TN 언어 분기, 켜진 언어만, 그 밖은 원문, 아키텍처 구성요소, ko 외 9개 기본 꺼짐</title>
 
           <rect x="760" y="200" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2438,7 +2438,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="840" y="230" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">TN 언어 분기</text>
 
-        <text x="840" y="246" class="t-muted" font-size="9" text-anchor="middle">켜진 언어만 · 그 밖은 원문</text>
+        <text x="840" y="246" class="t-muted" font-size="9" text-anchor="middle">켜진 언어만, 그 밖은 원문</text>
 
         <text x="840" y="256" class="t-security" font-size="7" text-anchor="middle">ko 외 9개 기본 꺼짐</text>
 
@@ -2448,7 +2448,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-t-tnko" data-node-id="t-tnko" data-node-label="한국어 TN" tabindex="0" role="button" aria-label="한국어 TN 포커스, 도메인 → 내장 규칙 → 마무리, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="도메인 → 내장 규칙 → 마무리" data-node-tag="실패 시 원문 전체" data-node-context="아키텍처 구성요소">
 
-          <title>한국어 TN · 도메인 → 내장 규칙 → 마무리 · 아키텍처 구성요소 · 실패 시 원문 전체</title>
+          <title>한국어 TN, 도메인 → 내장 규칙 → 마무리, 아키텍처 구성요소, 실패 시 원문 전체</title>
 
           <rect x="520" y="200" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2470,9 +2470,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-t-tnfx" data-node-id="t-tnfx" data-node-label="규칙형 TN (ko 외 9개)" tabindex="0" role="button" aria-label="규칙형 TN (ko 외 9개) 포커스, en·ja 시드 · 그 밖은 표 행만, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="en·ja 시드 · 그 밖은 표 행만" data-node-tag="깨진 규칙만 건너뜀" data-node-context="아키텍처 구성요소">
+        <g id="node-t-tnfx" data-node-id="t-tnfx" data-node-label="규칙형 TN (ko 외 9개)" tabindex="0" role="button" aria-label="규칙형 TN (ko 외 9개) 포커스, en, ja 시드, 그 밖은 표 행만, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="en, ja 시드, 그 밖은 표 행만" data-node-tag="깨진 규칙만 건너뜀" data-node-context="아키텍처 구성요소">
 
-          <title>규칙형 TN (ko 외 9개) · en·ja 시드 · 그 밖은 표 행만 · 아키텍처 구성요소 · 깨진 규칙만 건너뜀</title>
+          <title>규칙형 TN (ko 외 9개), en, ja 시드, 그 밖은 표 행만, 아키텍처 구성요소, 깨진 규칙만 건너뜀</title>
 
           <rect x="760" y="360" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2486,7 +2486,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="840" y="390" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">규칙형 TN (ko 외 9개)</text>
 
-        <text x="840" y="406" class="t-muted" font-size="9" text-anchor="middle">en·ja 시드 · 그 밖은 표 행만</text>
+        <text x="840" y="406" class="t-muted" font-size="9" text-anchor="middle">en, ja 시드, 그 밖은 표 행만</text>
 
         <text x="840" y="416" class="t-backend" font-size="7" text-anchor="middle">깨진 규칙만 건너뜀</text>
 
@@ -2494,9 +2494,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-t-dict" data-node-id="t-dict" data-node-label="발음 사전" tabindex="0" role="button" aria-label="발음 사전 포커스, 통합 표 reading_entry, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="통합 표 reading_entry" data-node-tag="URL·약어 조회 순서" data-node-context="아키텍처 구성요소">
+        <g id="node-t-dict" data-node-id="t-dict" data-node-label="발음 사전" tabindex="0" role="button" aria-label="발음 사전 포커스, 통합 표 reading_entry, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="통합 표 reading_entry" data-node-tag="URL, 약어 조회 순서" data-node-context="아키텍처 구성요소">
 
-          <title>발음 사전 · 통합 표 reading_entry · 아키텍처 구성요소 · URL·약어 조회 순서</title>
+          <title>발음 사전, 통합 표 reading_entry, 아키텍처 구성요소, URL, 약어 조회 순서</title>
 
           <rect x="280" y="200" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2514,15 +2514,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <text x="360" y="246" class="t-muted" font-size="9" text-anchor="middle">통합 표 reading_entry</text>
 
-        <text x="360" y="256" class="t-database" font-size="7" text-anchor="middle">URL·약어 조회 순서</text>
+        <text x="360" y="256" class="t-database" font-size="7" text-anchor="middle">URL, 약어 조회 순서</text>
 
         </g>
 
 
 
-        <g id="node-t-punct" data-node-id="t-punct" data-node-label="종결 부호 보강" tabindex="0" role="button" aria-label="종결 부호 보강 포커스, 중복 부호 · 끝 마침표 · 공백, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="중복 부호 · 끝 마침표 · 공백" data-node-context="아키텍처 구성요소">
+        <g id="node-t-punct" data-node-id="t-punct" data-node-label="종결 부호 보강" tabindex="0" role="button" aria-label="종결 부호 보강 포커스, 중복 부호, 끝 마침표, 공백, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="중복 부호, 끝 마침표, 공백" data-node-context="아키텍처 구성요소">
 
-          <title>종결 부호 보강 · 중복 부호 · 끝 마침표 · 공백 · 아키텍처 구성요소</title>
+          <title>종결 부호 보강, 중복 부호, 끝 마침표, 공백, 아키텍처 구성요소</title>
 
           <rect x="520" y="360" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2536,7 +2536,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="600" y="390" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">종결 부호 보강</text>
 
-        <text x="600" y="406" class="t-muted" font-size="9" text-anchor="middle">중복 부호 · 끝 마침표 · 공백</text>
+        <text x="600" y="406" class="t-muted" font-size="9" text-anchor="middle">중복 부호, 끝 마침표, 공백</text>
 
         </g>
 
@@ -2544,7 +2544,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-t-ppost" data-node-id="t-ppost" data-node-label="발음 사전 마지막 단계" tabindex="0" role="button" aria-label="발음 사전 마지막 단계 포커스, 영문 키는 단어 경계 일치, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="영문 키는 단어 경계 일치" data-node-context="아키텍처 구성요소">
 
-          <title>발음 사전 마지막 단계 · 영문 키는 단어 경계 일치 · 아키텍처 구성요소</title>
+          <title>발음 사전 마지막 단계, 영문 키는 단어 경계 일치, 아키텍처 구성요소</title>
 
           <rect x="280" y="360" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2564,9 +2564,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-t-split" data-node-id="t-split" data-node-label="문장 나누기" tabindex="0" role="button" aria-label="문장 나누기 포커스, 경계 분할 · 짧은 조각 병합, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="경계 분할 · 짧은 조각 병합" data-node-tag="연결 어미 병합 ko 만" data-node-context="아키텍처 구성요소">
+        <g id="node-t-split" data-node-id="t-split" data-node-label="문장 나누기" tabindex="0" role="button" aria-label="문장 나누기 포커스, 경계 분할, 짧은 조각 병합, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="경계 분할, 짧은 조각 병합" data-node-tag="연결 어미 병합 ko 만" data-node-context="아키텍처 구성요소">
 
-          <title>문장 나누기 · 경계 분할 · 짧은 조각 병합 · 아키텍처 구성요소 · 연결 어미 병합 ko 만</title>
+          <title>문장 나누기, 경계 분할, 짧은 조각 병합, 아키텍처 구성요소, 연결 어미 병합 ko 만</title>
 
           <rect x="40" y="360" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2580,7 +2580,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="120" y="390" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">문장 나누기</text>
 
-        <text x="120" y="406" class="t-muted" font-size="9" text-anchor="middle">경계 분할 · 짧은 조각 병합</text>
+        <text x="120" y="406" class="t-muted" font-size="9" text-anchor="middle">경계 분할, 짧은 조각 병합</text>
 
         <text x="120" y="416" class="t-backend" font-size="7" text-anchor="middle">연결 어미 병합 ko 만</text>
 
@@ -2588,9 +2588,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-t-eos" data-node-id="t-eos" data-node-label="엔진 문장 준비" tabindex="0" role="button" aria-label="엔진 문장 준비 포커스, 안쪽 '.' → ':' · 끝 '::', 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="안쪽 '.' → ':' · 끝 '::'" data-node-context="아키텍처 구성요소">
+        <g id="node-t-eos" data-node-id="t-eos" data-node-label="엔진 문장 준비" tabindex="0" role="button" aria-label="엔진 문장 준비 포커스, 안쪽 '.' → ':', 끝 '::', 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="안쪽 '.' → ':', 끝 '::'" data-node-context="아키텍처 구성요소">
 
-          <title>엔진 문장 준비 · 안쪽 '.' → ':' · 끝 '::' · 아키텍처 구성요소</title>
+          <title>엔진 문장 준비, 안쪽 '.' → ':', 끝 '::', 아키텍처 구성요소</title>
 
           <rect x="40" y="520" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2604,7 +2604,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="120" y="550" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">엔진 문장 준비</text>
 
-        <text x="120" y="566" class="t-muted" font-size="9" text-anchor="middle">안쪽 '.' → ':' · 끝 '::'</text>
+        <text x="120" y="566" class="t-muted" font-size="9" text-anchor="middle">안쪽 '.' → ':', 끝 '::'</text>
 
         </g>
 
@@ -2612,7 +2612,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-t-engine" data-node-id="t-engine" data-node-label="GPU 엔진" tabindex="0" role="button" aria-label="GPU 엔진 포커스, 문장 단위 합성, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="문장 단위 합성" data-node-context="아키텍처 구성요소">
 
-          <title>GPU 엔진 · 문장 단위 합성 · 아키텍처 구성요소</title>
+          <title>GPU 엔진, 문장 단위 합성, 아키텍처 구성요소</title>
 
           <rect x="280" y="520" width="160" height="64" rx="8" class="c-mask"/>
 

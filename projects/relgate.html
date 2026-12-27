@@ -4,18 +4,18 @@ title: 'LLM 서빙 설정 교체 게이트 (llm-release-gate)'
 description: 'LLM 배포 사고 중에는 모델은 그대로인데 서빙 설정이 원인인 경우가 많고, 응답이 오는지만 보는 스모크 테스트로는 걸러지지 않음: 공개 사고의 원인 설정을 재현해 설정 변경을 문항 단위로 검사하고 막는 게이트. 판정 기준과 주장은 측정 전에 커밋'
 ---
 <div class="pd pd-simple">
-<p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;·&nbsp; 개인 프로젝트</p>
+<p class="pd-crumb"><a href="/projects.html">← 프로젝트 목록</a> &nbsp;|&nbsp; 개인 프로젝트</p>
 
 <section class="group" id="top">
 <div class="project">
     <h2 class="pd-title">LLM 서빙 설정 교체 게이트 (llm-release-gate) <span class="badge">개인 프로젝트</span></h2>
-    <p class="project-meta">2026.12 · 배포 게이트 설계 · 구현 · 검증</p>
+    <p class="project-meta">2026.12 | 배포 게이트 설계, 구현, 검증</p>
     <dl class="ps">
         <dt>문제</dt><dd><span class="sentence">LLM 배포 사고 중에는 모델은 그대로인데 서빙 설정(채팅 템플릿, 컨텍스트, 출력 한도, 샘플링, 양자화)이 원인인 경우가 많음.</span><span class="sentence">응답이 오는지만 보는 스모크 테스트로는 걸러지지 않음</span></dd>
-        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준·후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고, 처음 보는 후보로 다시 측정</span></dd>
+        <dt>해결</dt><dd><span class="sentence">공개 기록된 사고의 원인 설정을 Ollama로 재현하고, 설정이 바뀌면 기준, 후보에 같은 문항을 보내 문항 단위로 비교해 막는 게이트 구현.</span><span class="sentence">판정 기준과 검증할 주장은 측정 전에 커밋하고, 처음 보는 후보로 다시 측정</span></dd>
     </dl>
     <div class="metrics">
-        <div class="metric"><span class="metric-value">10 / 10</span><span class="metric-label">막아야 할 변경 차단 (최종 2단 게이트 · 사전 등록 홀드아웃 2회)</span></div>
+        <div class="metric"><span class="metric-value">10 / 10</span><span class="metric-label">막아야 할 변경 차단 (최종 2단 게이트, 사전 등록 홀드아웃 2회)</span></div>
         <div class="metric"><span class="metric-value">1 / 21</span><span class="metric-label">무해한 변경을 잘못 막음</span></div>
         <div class="metric"><span class="metric-value">3 / 10</span><span class="metric-label">같은 세트에서 기존 점검 방식이 막은 수</span></div>
     </div>
@@ -32,12 +32,12 @@ description: 'LLM 배포 사고 중에는 모델은 그대로인데 서빙 설�
 </section>
 
 <section class="group" id="records">
-    <h2 class="group-title">상세 기록<span class="group-count">배경 · 측정 설계 · 구현 · 결과 · 한계</span></h2>
+    <h2 class="group-title">상세 기록<span class="group-count">배경, 측정 설계, 구현, 결과, 한계</span></h2>
     <div class="project">
         <div class="detail-body">
 <div class="detail-nav"><span class="detail-nav-label">절 이동</span><a href="#relgate-sec1">배경</a><a href="#relgate-sec2">측정 설계</a><a href="#relgate-sec3">구현</a><a href="#relgate-sec4">결과</a><a href="#relgate-sec5">한계</a></div>
 <h4 class="detail-head" id="relgate-sec1">배경</h4>
-    <p><span class="sentence">공개 이슈·토론·문서에서 가중치는 그대로인데 서빙 설정 때문에 품질이 떨어진 사례 8종을 모음.</span><span class="sentence">턴 종료 토큰 누락, Ollama 기본 컨텍스트에 의한 조용한 입력 잘림, 템플릿 변환 오류, 출력 한도 기본값 16, 엔진 기본 샘플링, 사고 모드 기본 켜짐, 양자화의 다국어 품질 저하.</span><span class="sentence">이런 사고는 <strong>HTTP 200에 답도 비어 있지 않아 스모크 테스트를 통과함</strong>.</span></p>
+    <p><span class="sentence">공개 이슈, 토론, 문서에서 가중치는 그대로인데 서빙 설정 때문에 품질이 떨어진 사례 8종을 모음.</span><span class="sentence">턴 종료 토큰 누락, Ollama 기본 컨텍스트에 의한 조용한 입력 잘림, 템플릿 변환 오류, 출력 한도 기본값 16, 엔진 기본 샘플링, 사고 모드 기본 켜짐, 양자화의 다국어 품질 저하.</span><span class="sentence">이런 사고는 <strong>HTTP 200에 답도 비어 있지 않아 스모크 테스트를 통과함</strong>.</span></p>
 
     <h4 class="detail-head" id="relgate-sec2">측정 설계</h4>
     <ul class="detail-list">
@@ -45,12 +45,12 @@ description: 'LLM 배포 사고 중에는 모델은 그대로인데 서빙 설�
         <li><span class="sentence">정답 라벨은 200문항짜리 큰 평가 세트(오라클)와 측정 전에 커밋한 라벨 규칙이 정함.</span><span class="sentence">정답률 3%p 또는 한 계열 15%p 하락(McNemar 단측 p &lt; 0.05), 제어 토큰 유출 2%, 잘림 +5%p, 출력 토큰 3배 중 하나라도 해당하면 막아야 할 변경</span></li>
         <li><span class="sentence">후보를 "사고"와 "무해"로 나눈 것은 측정 전 가설이고, 실제 라벨은 오라클 결과로 정함.</span><span class="sentence">무해하다고 본 8비트 양자화(q8_0)는 실제로는 막아야 할 변경으로, 사고로 본 반복 벌점 1.25는 통과로 나옴</span></li>
         <li><span class="sentence">게이트는 20~80문항짜리 작은 세트(카나리)만으로 오라클 판정을 맞혀야 함.</span><span class="sentence">기존 점검 방식(스모크 테스트 + 점검 5문항)을 대조군으로 함께 측정</span></li>
-        <li><span class="sentence">매 단계 후보·판정 기준·검증할 주장을 측정 전에 커밋하고, 게이트를 고를 때 보지 않은 새 후보 세트(홀드아웃)로 다시 측정.</span><span class="sentence">홀드아웃은 3회</span></li>
+        <li><span class="sentence">매 단계 후보, 판정 기준, 검증할 주장을 측정 전에 커밋하고, 게이트를 고를 때 보지 않은 새 후보 세트(홀드아웃)로 다시 측정.</span><span class="sentence">홀드아웃은 3회</span></li>
     </ul>
 
     <h4 class="detail-head" id="relgate-sec3">구현</h4>
     <ul class="detail-list">
-        <li><span class="sentence">게이트 CLI: 1단 20문항에서 막히면 바로 끝내고, 통과하면 80문항으로 다시 판정.</span><span class="sentence">종료 코드 0(통과)·1(막음)·2(설정 오류). 설정 파일의 모르는 키는 오타로 보고 거부</span></li>
+        <li><span class="sentence">게이트 CLI: 1단 20문항에서 막히면 바로 끝내고, 통과하면 80문항으로 다시 판정.</span><span class="sentence">종료 코드 0(통과), 1(막음), 2(설정 오류). 설정 파일의 모르는 키는 오타로 보고 거부</span></li>
         <li><span class="sentence">git 모드: HEAD의 설정 파일을 기준, 스테이징된 파일을 후보로 비교.</span><span class="sentence">이름만 바꾼 변경은 문항 생성 없이 통과</span></li>
         <li><span class="sentence"><strong>가중치 잠금</strong>: 같은 태그로 다시 받아 가중치가 바뀌어도 설정 파일은 그대로라, 모델 digest를 잠금 파일에 적어 두고 다르면 막음.</span><span class="sentence">임시 태그에 다른 양자화 모델을 덮어써 실제로 막히는 것을 확인</span></li>
         <li>pre-commit 훅(복제 저장소에서 실행 확인)과 GitHub Actions 워크플로(GPU self-hosted 러너가 필요해 미실행, 포크 PR에서는 돌지 않게 제한)</li>
@@ -73,14 +73,14 @@ description: 'LLM 배포 사고 중에는 모델은 그대로인데 서빙 설�
         <li>qwen2.5:7b로 바꿨을 때 형식 지시 계열만 20%p 떨어진 변화는 80문항으로도 못 잡음</li>
     </ul>
 
-    <p class="repo-link"><a href="https://github.com/ckc5800/llm-release-gate" target="_blank">GitHub 저장소 (사고 목록 · 사전 등록 기록 · 측정 결과)</a></p>
+    <p class="repo-link"><a href="https://github.com/ckc5800/llm-release-gate" target="_blank">GitHub 저장소 (사고 목록, 사전 등록 기록, 측정 결과)</a></p>
         </div>
     </div>
 </section>
 
 <nav class="pd-pager">
-    <a href="/projects/llmbench.html">← 이전 · llm-bench</a>
+    <a href="/projects/llmbench.html">← 이전: llm-bench</a>
     <a href="/projects.html">프로젝트 목록</a>
-    <a href="/projects/leakgate.html">다음 · 커밋 전 유출 차단 게이트 (leak-gate) →</a>
+    <a href="/projects/leakgate.html">다음: 커밋 전 유출 차단 게이트 (leak-gate) →</a>
 </nav>
 </div>

@@ -1682,7 +1682,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <path data-graph-role="automatic-crossover-underlay" d="M 369.5 92 L 369.5 120 Q 369.5 132 357.5 132 L 223.9 132 Q 211.9 132 211.9 144 L 211.9 240" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
 
-          <path data-edge-from="trying" data-edge-to="waiting" data-edge-label="꽉 참 · 연결 혼잡" data-edge-key="3" data-edge-id="trying-waiting" data-composition-points="369.5,92;369.5,132;211.9,132;211.9,240" data-composition-crossover="halo" data-composition-independent="true" d="M 369.5 92 L 369.5 120 Q 369.5 132 357.5 132 L 223.9 132 Q 211.9 132 211.9 144 L 211.9 240" class="a-default" data-animate="edge" style="--step: 3;" stroke-width="1.2" marker-end="url(#arrowhead)"/><circle r="3" class="afx-dot a-default"><animateMotion dur="2.78s" begin="-1.11s" repeatCount="indefinite" path="M 369.5 92 L 369.5 120 Q 369.5 132 357.5 132 L 223.9 132 Q 211.9 132 211.9 144 L 211.9 240"/></circle>
+          <path data-edge-from="trying" data-edge-to="waiting" data-edge-label="꽉 참, 연결 혼잡" data-edge-key="3" data-edge-id="trying-waiting" data-composition-points="369.5,92;369.5,132;211.9,132;211.9,240" data-composition-crossover="halo" data-composition-independent="true" d="M 369.5 92 L 369.5 120 Q 369.5 132 357.5 132 L 223.9 132 Q 211.9 132 211.9 144 L 211.9 240" class="a-default" data-animate="edge" style="--step: 3;" stroke-width="1.2" marker-end="url(#arrowhead)"/><circle r="3" class="afx-dot a-default"><animateMotion dur="2.78s" begin="-1.11s" repeatCount="indefinite" path="M 369.5 92 L 369.5 120 Q 369.5 132 357.5 132 L 223.9 132 Q 211.9 132 211.9 144 L 211.9 240"/></circle>
 
         </g>
 
@@ -1758,7 +1758,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-arrive" data-node-id="arrive" data-node-label="요청 도착" tabindex="0" role="button" aria-label="요청 도착 포커스, 자리 관리 방식 확인, 라이프사이클 상태" aria-pressed="false" data-node-kind="start" data-node-sublabel="자리 관리 방식 확인" data-node-context="라이프사이클 상태">
 
-          <title>요청 도착 · 자리 관리 방식 확인 · 라이프사이클 상태</title>
+          <title>요청 도착, 자리 관리 방식 확인, 라이프사이클 상태</title>
 
           <rect x="56" y="28" width="147" height="64" rx="8" class="c-mask"/>
 
@@ -1780,7 +1780,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-trying" data-node-id="trying" data-node-label="자리 잡기" tabindex="0" role="button" aria-label="자리 잡기 포커스, 60개 중 빈자리 있으면 차지, 라이프사이클 상태" aria-pressed="false" data-node-kind="decision" data-node-sublabel="60개 중 빈자리 있으면 차지" data-node-context="라이프사이클 상태">
 
-          <title>자리 잡기 · 60개 중 빈자리 있으면 차지 · 라이프사이클 상태</title>
+          <title>자리 잡기, 60개 중 빈자리 있으면 차지, 라이프사이클 상태</title>
 
           <rect x="303" y="28" width="185" height="64" rx="8" class="c-mask"/>
 
@@ -1804,7 +1804,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-held" data-node-id="held" data-node-label="처리 중" tabindex="0" role="button" aria-label="처리 중 포커스, 2번째 문장부터 유효기간 5분 연장, 라이프사이클 상태" aria-pressed="false" data-node-kind="active" data-node-sublabel="2번째 문장부터 유효기간 5분 연장" data-node-context="라이프사이클 상태">
 
-          <title>처리 중 · 2번째 문장부터 유효기간 5분 연장 · 라이프사이클 상태</title>
+          <title>처리 중, 2번째 문장부터 유효기간 5분 연장, 라이프사이클 상태</title>
 
           <rect x="592" y="28" width="217" height="64" rx="8" class="c-mask"/>
 
@@ -1824,7 +1824,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-released" data-node-id="released" data-node-label="반납" tabindex="0" role="button" aria-label="반납 포커스, 자리 1개 돌려줌, 라이프사이클 상태" aria-pressed="false" data-node-kind="success" data-node-sublabel="자리 1개 돌려줌" data-node-tag="실패 시 재시도" data-node-context="라이프사이클 상태">
 
-          <title>반납 · 자리 1개 돌려줌 · 라이프사이클 상태 · 실패 시 재시도</title>
+          <title>반납, 자리 1개 돌려줌, 라이프사이클 상태, 실패 시 재시도</title>
 
           <rect x="909" y="28" width="140" height="64" rx="8" class="c-mask"/>
 
@@ -1854,7 +1854,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-waiting" data-node-id="waiting" data-node-label="잠시 대기" tabindex="0" role="button" aria-label="잠시 대기 포커스, 0.05~0.2초 간격 재시도, 라이프사이클 상태" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="0.05~0.2초 간격 재시도" data-node-context="라이프사이클 상태">
 
-          <title>잠시 대기 · 0.05~0.2초 간격 재시도 · 라이프사이클 상태</title>
+          <title>잠시 대기, 0.05~0.2초 간격 재시도, 라이프사이클 상태</title>
 
           <rect x="143.4375" y="240" width="163" height="64" rx="8" class="c-mask"/>
 
@@ -1876,7 +1876,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-rejected" data-node-id="rejected" data-node-label="429 거절" tabindex="0" role="button" aria-label="429 거절 포커스, 5초 뒤 다시 시도 안내, 라이프사이클 상태" aria-pressed="false" data-node-kind="failure" data-node-sublabel="5초 뒤 다시 시도 안내" data-node-tag="일괄 계정당 16건 초과도" data-node-context="라이프사이클 상태">
 
-          <title>429 거절 · 5초 뒤 다시 시도 안내 · 라이프사이클 상태 · 일괄 계정당 16건 초과도</title>
+          <title>429 거절, 5초 뒤 다시 시도 안내, 라이프사이클 상태, 일괄 계정당 16건 초과도</title>
 
           <rect x="263.4375" y="416" width="158" height="64" rx="8" class="c-mask"/>
 
@@ -1904,7 +1904,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-failopen" data-node-id="failopen" data-node-label="검사 없이 통과" tabindex="0" role="button" aria-label="검사 없이 통과 포커스, Redis 연결이 끊긴 순간, 라이프사이클 상태" aria-pressed="false" data-node-kind="neutral" data-node-sublabel="Redis 연결이 끊긴 순간" data-node-context="라이프사이클 상태">
 
-          <title>검사 없이 통과 · Redis 연결이 끊긴 순간 · 라이프사이클 상태</title>
+          <title>검사 없이 통과, Redis 연결이 끊긴 순간, 라이프사이클 상태</title>
 
           <rect x="613.4375" y="240" width="166" height="64" rx="8" class="c-mask"/>
 
@@ -1922,7 +1922,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-local" data-node-id="local" data-node-label="서버별 자리" tabindex="0" role="button" aria-label="서버별 자리 포커스, 장애 동안 60 ÷ 워커 수, 라이프사이클 상태" aria-pressed="false" data-node-kind="active" data-node-sublabel="장애 동안 60 ÷ 워커 수" data-node-context="라이프사이클 상태">
 
-          <title>서버별 자리 · 장애 동안 60 ÷ 워커 수 · 라이프사이클 상태</title>
+          <title>서버별 자리, 장애 동안 60 ÷ 워커 수, 라이프사이클 상태</title>
 
           <rect x="378.4375" y="240" width="163" height="64" rx="8" class="c-mask"/>
 
@@ -1940,7 +1940,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-expired" data-node-id="expired" data-node-label="자동 회수" tabindex="0" role="button" aria-label="자동 회수 포커스, 유효기간 5분 지나면, 라이프사이클 상태" aria-pressed="false" data-node-kind="neutral" data-node-sublabel="유효기간 5분 지나면" data-node-context="라이프사이클 상태">
 
-          <title>자동 회수 · 유효기간 5분 지나면 · 라이프사이클 상태</title>
+          <title>자동 회수, 유효기간 5분 지나면, 라이프사이클 상태</title>
 
           <rect x="851.4375" y="240" width="147" height="64" rx="8" class="c-mask"/>
 
@@ -1990,11 +1990,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <g data-edge-from="trying" data-edge-to="waiting" data-edge-label="꽉 참 · 연결 혼잡" data-edge-key="3" data-edge-id="trying-waiting">
+        <g data-edge-from="trying" data-edge-to="waiting" data-edge-label="꽉 참, 연결 혼잡" data-edge-key="3" data-edge-id="trying-waiting">
 
           <rect x="91.9" y="178" width="114" height="16" rx="4" class="c-mask"/>
 
-          <text x="148.9" y="189.5" class="t-muted" font-size="10" text-anchor="middle">꽉 참 · 연결 혼잡</text>
+          <text x="148.9" y="189.5" class="t-muted" font-size="10" text-anchor="middle">꽉 참, 연결 혼잡</text>
 
         </g>
 

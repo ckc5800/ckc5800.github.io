@@ -2248,11 +2248,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Boundaries (behind everything) -->
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="서버 A · 메인 서버" x="410" y="160" width="450" height="414" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="서버 A: 메인 서버" x="410" y="160" width="450" height="414" rx="12" class="c-region" stroke-width="1"/>
 
 
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="서버 B · GPU 서버" x="870" y="160" width="390" height="264" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="서버 B: GPU 서버" x="870" y="160" width="390" height="264" rx="12" class="c-region" stroke-width="1"/>
 
 
 
@@ -2342,7 +2342,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <path data-graph-role="automatic-crossover-underlay" d="M 745 554 L 745 640" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
 
-          <path data-edge-from="watch" data-edge-to="alert" data-edge-label="다운·디스크·재시작" data-edge-key="10" data-edge-id="watch-alert" data-composition-points="745,554;745,640" data-composition-crossover="halo" data-composition-independent="true" d="M 745 554 L 745 640" class="a-default" data-animate="edge" style="--step: 10;" stroke-width="1.5" marker-end="url(#arrowhead)"/><circle r="3" class="afx-dot a-default"><animateMotion dur="1.20s" begin="-0.10s" repeatCount="indefinite" path="M 745 554 L 745 640"/></circle>
+          <path data-edge-from="watch" data-edge-to="alert" data-edge-label="다운, 디스크, 재시작" data-edge-key="10" data-edge-id="watch-alert" data-composition-points="745,554;745,640" data-composition-crossover="halo" data-composition-independent="true" d="M 745 554 L 745 640" class="a-default" data-animate="edge" style="--step: 10;" stroke-width="1.5" marker-end="url(#arrowhead)"/><circle r="3" class="afx-dot a-default"><animateMotion dur="1.20s" begin="-0.10s" repeatCount="indefinite" path="M 745 554 L 745 640"/></circle>
 
         </g>
 
@@ -2374,7 +2374,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <path data-graph-role="automatic-crossover-underlay" d="M 982 640 L 982 254" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
 
-          <path data-edge-from="deploy" data-edge-to="relay" data-edge-label="시각·신원 점검" data-edge-key="14" data-edge-id="deploy-relay" data-composition-points="982,640;982,254" data-composition-crossover="halo" data-composition-independent="true" d="M 982 640 L 982 254" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/><circle r="3" class="afx-dot a-dashed"><animateMotion dur="3.51s" begin="-0.93s" repeatCount="indefinite" path="M 982 640 L 982 254"/></circle>
+          <path data-edge-from="deploy" data-edge-to="relay" data-edge-label="시각, 신원 점검" data-edge-key="14" data-edge-id="deploy-relay" data-composition-points="982,640;982,254" data-composition-crossover="halo" data-composition-independent="true" d="M 982 640 L 982 254" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/><circle r="3" class="afx-dot a-dashed"><animateMotion dur="3.51s" begin="-0.93s" repeatCount="indefinite" path="M 982 640 L 982 254"/></circle>
 
         </g>
 
@@ -2414,9 +2414,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Components -->
 
-        <g id="node-client" data-node-id="client" data-node-label="클라이언트" tabindex="0" role="button" aria-label="클라이언트 포커스, HTTP · WebSocket, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="HTTP · WebSocket" data-node-context="아키텍처 구성요소">
+        <g id="node-client" data-node-id="client" data-node-label="클라이언트" tabindex="0" role="button" aria-label="클라이언트 포커스, HTTP, WebSocket, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="HTTP, WebSocket" data-node-context="아키텍처 구성요소">
 
-          <title>클라이언트 · HTTP · WebSocket · 아키텍처 구성요소</title>
+          <title>클라이언트, HTTP, WebSocket, 아키텍처 구성요소</title>
 
           <rect x="40" y="190" width="130" height="64" rx="8" class="c-mask"/>
 
@@ -2432,7 +2432,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="105" y="220" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">클라이언트</text>
 
-        <text x="105" y="236" class="t-muted" font-size="9" text-anchor="middle">HTTP · WebSocket</text>
+        <text x="105" y="236" class="t-muted" font-size="9" text-anchor="middle">HTTP, WebSocket</text>
 
         </g>
 
@@ -2440,7 +2440,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-l4" data-node-id="l4" data-node-label="회사 L4 VIP" tabindex="0" role="button" aria-label="회사 L4 VIP 포커스, 사내 진입점, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="사내 진입점" data-node-context="아키텍처 구성요소">
 
-          <title>회사 L4 VIP · 사내 진입점 · 아키텍처 구성요소</title>
+          <title>회사 L4 VIP, 사내 진입점, 아키텍처 구성요소</title>
 
           <rect x="220" y="190" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2462,9 +2462,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-nginx" data-node-id="nginx" data-node-label="tts-nginx" tabindex="0" role="button" aria-label="tts-nginx 포커스, 메인 서버 입구 · api 1개로 전달, 서버 A · 메인 서버" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="메인 서버 입구 · api 1개로 전달" data-node-context="서버 A · 메인 서버">
+        <g id="node-nginx" data-node-id="nginx" data-node-label="tts-nginx" tabindex="0" role="button" aria-label="tts-nginx 포커스, 메인 서버 입구, api 1개로 전달, 서버 A: 메인 서버" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="메인 서버 입구, api 1개로 전달" data-node-context="서버 A: 메인 서버">
 
-          <title>tts-nginx · 메인 서버 입구 · api 1개로 전달 · 서버 A · 메인 서버</title>
+          <title>tts-nginx, 메인 서버 입구, api 1개로 전달, 서버 A: 메인 서버</title>
 
           <rect x="440" y="190" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2478,15 +2478,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="520" y="220" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tts-nginx</text>
 
-        <text x="520" y="236" class="t-muted" font-size="8.1" text-anchor="middle">메인 서버 입구 · api 1개로 전달</text>
+        <text x="520" y="236" class="t-muted" font-size="8.1" text-anchor="middle">메인 서버 입구, api 1개로 전달</text>
 
         </g>
 
 
 
-        <g id="node-api" data-node-id="api" data-node-label="tts-api" tabindex="0" role="button" aria-label="tts-api 포커스, A·B 엔진 둘 다 사용, 서버 A · 메인 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="A·B 엔진 둘 다 사용" data-node-tag="정상 엔진 × 60" data-node-context="서버 A · 메인 서버">
+        <g id="node-api" data-node-id="api" data-node-label="tts-api" tabindex="0" role="button" aria-label="tts-api 포커스, A, B 엔진 둘 다 사용, 서버 A: 메인 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="A, B 엔진 둘 다 사용" data-node-tag="정상 엔진 × 60" data-node-context="서버 A: 메인 서버">
 
-          <title>tts-api · A·B 엔진 둘 다 사용 · 서버 A · 메인 서버 · 정상 엔진 × 60</title>
+          <title>tts-api, A, B 엔진 둘 다 사용, 서버 A: 메인 서버, 정상 엔진 × 60</title>
 
           <rect x="660" y="190" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2500,7 +2500,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="745" y="220" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tts-api</text>
 
-        <text x="745" y="236" class="t-muted" font-size="9" text-anchor="middle">A·B 엔진 둘 다 사용</text>
+        <text x="745" y="236" class="t-muted" font-size="9" text-anchor="middle">A, B 엔진 둘 다 사용</text>
 
         <text x="745" y="246" class="t-backend" font-size="7" text-anchor="middle">정상 엔진 × 60</text>
 
@@ -2508,9 +2508,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-vllma" data-node-id="vllma" data-node-label="A · vLLM-A" tabindex="0" role="button" aria-label="A · vLLM-A 포커스, tts-vllm-a · :8400 · GPU, 서버 A · 메인 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="tts-vllm-a · :8400 · GPU" data-node-context="서버 A · 메인 서버">
+        <g id="node-vllma" data-node-id="vllma" data-node-label="A: vLLM-A" tabindex="0" role="button" aria-label="A: vLLM-A 포커스, tts-vllm-a, :8400, GPU, 서버 A: 메인 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="tts-vllm-a, :8400, GPU" data-node-context="서버 A: 메인 서버">
 
-          <title>A · vLLM-A · tts-vllm-a · :8400 · GPU · 서버 A · 메인 서버</title>
+          <title>A: vLLM-A, tts-vllm-a, :8400, GPU, 서버 A: 메인 서버</title>
 
           <rect x="660" y="340" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2522,17 +2522,17 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="745" y="370" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">A · vLLM-A</text>
+          <text data-node-label="" x="745" y="370" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">A: vLLM-A</text>
 
-        <text x="745" y="386" class="t-muted" font-size="9" text-anchor="middle">tts-vllm-a · :8400 · GPU</text>
+        <text x="745" y="386" class="t-muted" font-size="9" text-anchor="middle">tts-vllm-a, :8400, GPU</text>
 
         </g>
 
 
 
-        <g id="node-redis" data-node-id="redis" data-node-label="tts-redis" tabindex="0" role="button" aria-label="tts-redis 포커스, 차단기 · 자리 수 · 감시 기록, 서버 A · 메인 서버" aria-pressed="false" data-node-kind="database" data-node-sublabel="차단기 · 자리 수 · 감시 기록" data-node-context="서버 A · 메인 서버">
+        <g id="node-redis" data-node-id="redis" data-node-label="tts-redis" tabindex="0" role="button" aria-label="tts-redis 포커스, 차단기, 자리 수, 감시 기록, 서버 A: 메인 서버" aria-pressed="false" data-node-kind="database" data-node-sublabel="차단기, 자리 수, 감시 기록" data-node-context="서버 A: 메인 서버">
 
-          <title>tts-redis · 차단기 · 자리 수 · 감시 기록 · 서버 A · 메인 서버</title>
+          <title>tts-redis, 차단기, 자리 수, 감시 기록, 서버 A: 메인 서버</title>
 
           <rect x="440" y="340" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2548,15 +2548,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="520" y="370" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tts-redis</text>
 
-        <text x="520" y="386" class="t-muted" font-size="9" text-anchor="middle">차단기 · 자리 수 · 감시 기록</text>
+        <text x="520" y="386" class="t-muted" font-size="9" text-anchor="middle">차단기, 자리 수, 감시 기록</text>
 
         </g>
 
 
 
-        <g id="node-pg" data-node-id="pg" data-node-label="tts-postgres" tabindex="0" role="button" aria-label="tts-postgres 포커스, DB · A 로컬 디스크, 서버 A · 메인 서버" aria-pressed="false" data-node-kind="database" data-node-sublabel="DB · A 로컬 디스크" data-node-context="서버 A · 메인 서버">
+        <g id="node-pg" data-node-id="pg" data-node-label="tts-postgres" tabindex="0" role="button" aria-label="tts-postgres 포커스, DB, A 로컬 디스크, 서버 A: 메인 서버" aria-pressed="false" data-node-kind="database" data-node-sublabel="DB, A 로컬 디스크" data-node-context="서버 A: 메인 서버">
 
-          <title>tts-postgres · DB · A 로컬 디스크 · 서버 A · 메인 서버</title>
+          <title>tts-postgres, DB, A 로컬 디스크, 서버 A: 메인 서버</title>
 
           <rect x="440" y="490" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2572,15 +2572,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="520" y="520" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tts-postgres</text>
 
-        <text x="520" y="536" class="t-muted" font-size="9" text-anchor="middle">DB · A 로컬 디스크</text>
+        <text x="520" y="536" class="t-muted" font-size="9" text-anchor="middle">DB, A 로컬 디스크</text>
 
         </g>
 
 
 
-        <g id="node-watch" data-node-id="watch" data-node-label="B 감시" tabindex="0" role="button" aria-label="B 감시 포커스, tts-api 안 · 30 s 주기, 서버 A · 메인 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="tts-api 안 · 30 s 주기" data-node-context="서버 A · 메인 서버">
+        <g id="node-watch" data-node-id="watch" data-node-label="B 감시" tabindex="0" role="button" aria-label="B 감시 포커스, tts-api 안, 30 s 주기, 서버 A: 메인 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="tts-api 안, 30 s 주기" data-node-context="서버 A: 메인 서버">
 
-          <title>B 감시 · tts-api 안 · 30 s 주기 · 서버 A · 메인 서버</title>
+          <title>B 감시, tts-api 안, 30 s 주기, 서버 A: 메인 서버</title>
 
           <rect x="660" y="490" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2596,15 +2596,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="745" y="520" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">B 감시</text>
 
-        <text x="745" y="536" class="t-muted" font-size="9" text-anchor="middle">tts-api 안 · 30 s 주기</text>
+        <text x="745" y="536" class="t-muted" font-size="9" text-anchor="middle">tts-api 안, 30 s 주기</text>
 
         </g>
 
 
 
-        <g id="node-relay" data-node-id="relay" data-node-label="tts-relay-b" tabindex="0" role="button" aria-label="tts-relay-b 포커스, A IP 만 허용, 서버 B · GPU 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="A IP 만 허용" data-node-tag="연결 제한 1 s · 2 s" data-node-context="서버 B · GPU 서버">
+        <g id="node-relay" data-node-id="relay" data-node-label="tts-relay-b" tabindex="0" role="button" aria-label="tts-relay-b 포커스, A IP 만 허용, 서버 B: GPU 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="A IP 만 허용" data-node-tag="연결 제한 1 s, 2 s" data-node-context="서버 B: GPU 서버">
 
-          <title>tts-relay-b · A IP 만 허용 · 서버 B · GPU 서버 · 연결 제한 1 s · 2 s</title>
+          <title>tts-relay-b, A IP 만 허용, 서버 B: GPU 서버, 연결 제한 1 s, 2 s</title>
 
           <rect x="900" y="190" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2622,15 +2622,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <text x="975" y="236" class="t-muted" font-size="9" text-anchor="middle">A IP 만 허용</text>
 
-        <text x="975" y="246" class="t-security" font-size="7" text-anchor="middle">연결 제한 1 s · 2 s</text>
+        <text x="975" y="246" class="t-security" font-size="7" text-anchor="middle">연결 제한 1 s, 2 s</text>
 
         </g>
 
 
 
-        <g id="node-exp" data-node-id="exp" data-node-label="tts-exporter-b" tabindex="0" role="button" aria-label="tts-exporter-b 포커스, GPU · 로그 · 신원 · 호스트, 서버 B · GPU 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="GPU · 로그 · 신원 · 호스트" data-node-context="서버 B · GPU 서버">
+        <g id="node-exp" data-node-id="exp" data-node-label="tts-exporter-b" tabindex="0" role="button" aria-label="tts-exporter-b 포커스, GPU, 로그, 신원, 호스트, 서버 B: GPU 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="GPU, 로그, 신원, 호스트" data-node-context="서버 B: GPU 서버">
 
-          <title>tts-exporter-b · GPU · 로그 · 신원 · 호스트 · 서버 B · GPU 서버</title>
+          <title>tts-exporter-b, GPU, 로그, 신원, 호스트, 서버 B: GPU 서버</title>
 
           <rect x="1080" y="190" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2644,15 +2644,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1155" y="220" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">tts-exporter-b</text>
 
-        <text x="1155" y="236" class="t-muted" font-size="9" text-anchor="middle">GPU · 로그 · 신원 · 호스트</text>
+        <text x="1155" y="236" class="t-muted" font-size="9" text-anchor="middle">GPU, 로그, 신원, 호스트</text>
 
         </g>
 
 
 
-        <g id="node-engb" data-node-id="engb" data-node-label="B · vLLM-A" tabindex="0" role="button" aria-label="B · vLLM-A 포커스, tts-engine1-b · :8400, 서버 B · GPU 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="tts-engine1-b · :8400" data-node-context="서버 B · GPU 서버">
+        <g id="node-engb" data-node-id="engb" data-node-label="B: vLLM-A" tabindex="0" role="button" aria-label="B: vLLM-A 포커스, tts-engine1-b, :8400, 서버 B: GPU 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="tts-engine1-b, :8400" data-node-context="서버 B: GPU 서버">
 
-          <title>B · vLLM-A · tts-engine1-b · :8400 · 서버 B · GPU 서버</title>
+          <title>B: vLLM-A, tts-engine1-b, :8400, 서버 B: GPU 서버</title>
 
           <rect x="1080" y="340" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2664,17 +2664,17 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="1155" y="370" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">B · vLLM-A</text>
+          <text data-node-label="" x="1155" y="370" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">B: vLLM-A</text>
 
-        <text x="1155" y="386" class="t-muted" font-size="9" text-anchor="middle">tts-engine1-b · :8400</text>
+        <text x="1155" y="386" class="t-muted" font-size="9" text-anchor="middle">tts-engine1-b, :8400</text>
 
         </g>
 
 
 
-        <g id="node-nfsdep" data-node-id="nfsdep" data-node-label="공유 배포 저장소" tabindex="0" role="button" aria-label="공유 배포 저장소 포커스, NFS · 최근 3판, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="NFS · 최근 3판" data-node-context="아키텍처 구성요소">
+        <g id="node-nfsdep" data-node-id="nfsdep" data-node-label="공유 배포 저장소" tabindex="0" role="button" aria-label="공유 배포 저장소 포커스, NFS, 최근 3판, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="NFS, 최근 3판" data-node-context="아키텍처 구성요소">
 
-          <title>공유 배포 저장소 · NFS · 최근 3판 · 아키텍처 구성요소</title>
+          <title>공유 배포 저장소, NFS, 최근 3판, 아키텍처 구성요소</title>
 
           <rect x="1080" y="490" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2690,15 +2690,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1155" y="520" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">공유 배포 저장소</text>
 
-        <text x="1155" y="536" class="t-muted" font-size="9" text-anchor="middle">NFS · 최근 3판</text>
+        <text x="1155" y="536" class="t-muted" font-size="9" text-anchor="middle">NFS, 최근 3판</text>
 
         </g>
 
 
 
-        <g id="node-deploy" data-node-id="deploy" data-node-label="deploy.sh · ship.sh" tabindex="0" role="button" aria-label="deploy.sh · ship.sh 포커스, A 에서 실행 · 점검 4종, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="A 에서 실행 · 점검 4종" data-node-tag="불일치면 중단" data-node-context="아키텍처 구성요소">
+        <g id="node-deploy" data-node-id="deploy" data-node-label="deploy.sh, ship.sh" tabindex="0" role="button" aria-label="deploy.sh, ship.sh 포커스, A 에서 실행, 점검 4종, 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="A 에서 실행, 점검 4종" data-node-tag="불일치면 중단" data-node-context="아키텍처 구성요소">
 
-          <title>deploy.sh · ship.sh · A 에서 실행 · 점검 4종 · 아키텍처 구성요소 · 불일치면 중단</title>
+          <title>deploy.sh, ship.sh, A 에서 실행, 점검 4종, 아키텍처 구성요소, 불일치면 중단</title>
 
           <rect x="900" y="640" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2710,9 +2710,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="985" y="670" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">deploy.sh · ship.sh</text>
+          <text data-node-label="" x="985" y="670" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">deploy.sh, ship.sh</text>
 
-        <text x="985" y="686" class="t-muted" font-size="9" text-anchor="middle">A 에서 실행 · 점검 4종</text>
+        <text x="985" y="686" class="t-muted" font-size="9" text-anchor="middle">A 에서 실행, 점검 4종</text>
 
         <text x="985" y="696" class="t-backend" font-size="7" text-anchor="middle">불일치면 중단</text>
 
@@ -2722,7 +2722,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-operator" data-node-id="operator" data-node-label="운영자" tabindex="0" role="button" aria-label="운영자 포커스, 서버 셸, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="서버 셸" data-node-context="아키텍처 구성요소">
 
-          <title>운영자 · 서버 셸 · 아키텍처 구성요소</title>
+          <title>운영자, 서버 셸, 아키텍처 구성요소</title>
 
           <rect x="1100" y="640" width="130" height="64" rx="8" class="c-mask"/>
 
@@ -2744,9 +2744,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-alert" data-node-id="alert" data-node-label="알림" tabindex="0" role="button" aria-label="알림 포커스, 앱 알림 · 웹훅, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="앱 알림 · 웹훅" data-node-context="아키텍처 구성요소">
+        <g id="node-alert" data-node-id="alert" data-node-label="알림" tabindex="0" role="button" aria-label="알림 포커스, 앱 알림, 웹훅, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="앱 알림, 웹훅" data-node-context="아키텍처 구성요소">
 
-          <title>알림 · 앱 알림 · 웹훅 · 아키텍처 구성요소</title>
+          <title>알림, 앱 알림, 웹훅, 아키텍처 구성요소</title>
 
           <rect x="660" y="640" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2762,15 +2762,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="745" y="670" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">알림</text>
 
-        <text x="745" y="686" class="t-muted" font-size="9" text-anchor="middle">앱 알림 · 웹훅</text>
+        <text x="745" y="686" class="t-muted" font-size="9" text-anchor="middle">앱 알림, 웹훅</text>
 
         </g>
 
 
 
-        <g id="node-backup" data-node-id="backup" data-node-label="backup.sh" tabindex="0" role="button" aria-label="backup.sh 포커스, 03:00 전체 · 매시 경량(캐시 제외), 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="03:00 전체 · 매시 경량(캐시 제외)" data-node-tag="A 로컬 전체 7일 · 경량 24" data-node-context="아키텍처 구성요소">
+        <g id="node-backup" data-node-id="backup" data-node-label="backup.sh" tabindex="0" role="button" aria-label="backup.sh 포커스, 03:00 전체, 매시 경량(캐시 제외), 아키텍처 구성요소" aria-pressed="false" data-node-kind="backend" data-node-sublabel="03:00 전체, 매시 경량(캐시 제외)" data-node-tag="A 로컬 전체 7일, 경량 24" data-node-context="아키텍처 구성요소">
 
-          <title>backup.sh · 03:00 전체 · 매시 경량(캐시 제외) · 아키텍처 구성요소 · A 로컬 전체 7일 · 경량 24</title>
+          <title>backup.sh, 03:00 전체, 매시 경량(캐시 제외), 아키텍처 구성요소, A 로컬 전체 7일, 경량 24</title>
 
           <rect x="230" y="640" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2784,17 +2784,17 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="310" y="670" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">backup.sh</text>
 
-        <text x="310" y="686" class="t-muted" font-size="7.6" text-anchor="middle">03:00 전체 · 매시 경량(캐시 제외)</text>
+        <text x="310" y="686" class="t-muted" font-size="7.6" text-anchor="middle">03:00 전체, 매시 경량(캐시 제외)</text>
 
-        <text x="310" y="696" class="t-backend" font-size="7" text-anchor="middle">A 로컬 전체 7일 · 경량 24</text>
+        <text x="310" y="696" class="t-backend" font-size="7" text-anchor="middle">A 로컬 전체 7일, 경량 24</text>
 
         </g>
 
 
 
-        <g id="node-nfsbk" data-node-id="nfsbk" data-node-label="공유 백업 저장소" tabindex="0" role="button" aria-label="공유 백업 저장소 포커스, NFS · 전체 7 + 경량 24, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="NFS · 전체 7 + 경량 24" data-node-context="아키텍처 구성요소">
+        <g id="node-nfsbk" data-node-id="nfsbk" data-node-label="공유 백업 저장소" tabindex="0" role="button" aria-label="공유 백업 저장소 포커스, NFS, 전체 7 + 경량 24, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="NFS, 전체 7 + 경량 24" data-node-context="아키텍처 구성요소">
 
-          <title>공유 백업 저장소 · NFS · 전체 7 + 경량 24 · 아키텍처 구성요소</title>
+          <title>공유 백업 저장소, NFS, 전체 7 + 경량 24, 아키텍처 구성요소</title>
 
           <rect x="40" y="640" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2810,15 +2810,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="115" y="670" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">공유 백업 저장소</text>
 
-        <text x="115" y="686" class="t-muted" font-size="9" text-anchor="middle">NFS · 전체 7 + 경량 24</text>
+        <text x="115" y="686" class="t-muted" font-size="9" text-anchor="middle">NFS, 전체 7 + 경량 24</text>
 
         </g>
 
 
 
-        <g id="node-monitor" data-node-id="monitor" data-node-label="외부 /ready 감시" tabindex="0" role="button" aria-label="외부 /ready 감시 포커스, 회사 가동 감시 도구 · 1분, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="회사 가동 감시 도구 · 1분" data-node-tag="필수 · A 다운 알림" data-node-context="아키텍처 구성요소">
+        <g id="node-monitor" data-node-id="monitor" data-node-label="외부 /ready 감시" tabindex="0" role="button" aria-label="외부 /ready 감시 포커스, 회사 가동 감시 도구, 1분, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="회사 가동 감시 도구, 1분" data-node-tag="필수, A 다운 알림" data-node-context="아키텍처 구성요소">
 
-          <title>외부 /ready 감시 · 회사 가동 감시 도구 · 1분 · 아키텍처 구성요소 · 필수 · A 다운 알림</title>
+          <title>외부 /ready 감시, 회사 가동 감시 도구, 1분, 아키텍처 구성요소, 필수, A 다운 알림</title>
 
           <rect x="440" y="40" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2834,9 +2834,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="525" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">외부 /ready 감시</text>
 
-        <text x="525" y="86" class="t-muted" font-size="9" text-anchor="middle">회사 가동 감시 도구 · 1분</text>
+        <text x="525" y="86" class="t-muted" font-size="9" text-anchor="middle">회사 가동 감시 도구, 1분</text>
 
-        <text x="525" y="96" class="t-external" font-size="7" text-anchor="middle">필수 · A 다운 알림</text>
+        <text x="525" y="96" class="t-external" font-size="7" text-anchor="middle">필수, A 다운 알림</text>
 
         </g>
 
@@ -2924,11 +2924,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <g data-edge-from="watch" data-edge-to="alert" data-edge-label="다운·디스크·재시작" data-edge-key="10" data-edge-id="watch-alert">
+        <g data-edge-from="watch" data-edge-to="alert" data-edge-label="다운, 디스크, 재시작" data-edge-key="10" data-edge-id="watch-alert">
 
           <rect x="642.5999999999999" y="590" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
 
-          <text x="690.8" y="600" class="t-edge-default" font-size="8" text-anchor="middle">다운·디스크·재시작</text>
+          <text x="690.8" y="600" class="t-edge-default" font-size="8" text-anchor="middle">다운, 디스크, 재시작</text>
 
         </g>
 
@@ -2950,11 +2950,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <g data-edge-from="deploy" data-edge-to="relay" data-edge-label="시각·신원 점검" data-edge-key="14" data-edge-id="deploy-relay">
+        <g data-edge-from="deploy" data-edge-to="relay" data-edge-label="시각, 신원 점검" data-edge-key="14" data-edge-id="deploy-relay">
 
           <rect x="898.8" y="440" width="77.2" height="14" rx="3" class="c-mask"/>
 
-          <text x="937.4" y="450" class="t-edge-dashed" font-size="8" text-anchor="middle">시각·신원 점검</text>
+          <text x="937.4" y="450" class="t-edge-dashed" font-size="8" text-anchor="middle">시각, 신원 점검</text>
 
         </g>
 
@@ -2994,21 +2994,21 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="서버 A · 메인 서버">
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="서버 A: 메인 서버">
 
           <rect data-graph-role="structural-frame-label-mask" x="414" y="170" width="107.2" height="16" rx="3" class="c-mask"/>
 
-          <text data-boundary-label="" x="418" y="183" class="t-cloud" font-size="9" font-weight="600">서버 A · 메인 서버</text>
+          <text data-boundary-label="" x="418" y="183" class="t-cloud" font-size="9" font-weight="600">서버 A: 메인 서버</text>
 
         </g>
 
 
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="서버 B · GPU 서버">
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="서버 B: GPU 서버">
 
           <rect data-graph-role="structural-frame-label-mask" x="874" y="170" width="101.8" height="16" rx="3" class="c-mask"/>
 
-          <text data-boundary-label="" x="878" y="183" class="t-cloud" font-size="9" font-weight="600">서버 B · GPU 서버</text>
+          <text data-boundary-label="" x="878" y="183" class="t-cloud" font-size="9" font-weight="600">서버 B: GPU 서버</text>
 
         </g>
 

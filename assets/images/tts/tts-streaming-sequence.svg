@@ -2228,7 +2228,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <text x="258.16666666666663" y="283" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">5초 캐시 값 · 음성</tspan><tspan x="258.16666666666663" dy="11">미지정은 언어별 기본</tspan><tspan x="258.16666666666663" dy="11">음성 · 사용량 확인</tspan></text>
+        <text x="258.16666666666663" y="283" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">5초 캐시 값, 음성</tspan><tspan x="258.16666666666663" dy="11">미지정은 언어별 기본</tspan><tspan x="258.16666666666663" dy="11">음성, 사용량 확인</tspan></text>
 
         </g>
 
@@ -2296,7 +2296,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <text x="258.16666666666663" y="493" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">5초 재시도 · 못 잡으면</tspan><tspan x="258.16666666666663" dy="11">429</tspan></text>
+        <text x="258.16666666666663" y="493" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">5초 재시도, 못 잡으면</tspan><tspan x="258.16666666666663" dy="11">429</tspan></text>
 
         </g>
 
@@ -2446,13 +2446,13 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <text x="258.16666666666663" y="958" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">무음 감시 · 폭주 차단 ·</tspan><tspan x="258.16666666666663" dy="11">최대 3번 재합성</tspan></text>
+        <text x="258.16666666666663" y="958" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">무음 감시, 폭주 차단, </tspan><tspan x="258.16666666666663" dy="11">최대 3번 재합성</tspan></text>
 
         </g>
 
 
 
-        <g data-edge-from="api" data-edge-to="client" data-edge-label="소리 조각 · 문장 쉼" data-edge-key="17" data-edge-id="out">
+        <g data-edge-from="api" data-edge-to="client" data-edge-label="소리 조각, 문장 쉼" data-edge-key="17" data-edge-id="out">
 
           <path data-composition-edge-from="api" data-composition-edge-to="client" data-composition-edge-id="out" data-composition-points="232.16666666666666,1010;117.5,1010" d="M 232.16666666666666 1010 L 117.5 1010" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/><circle r="3" class="afx-dot a-default"><animateMotion dur="1.20s" begin="-0.84s" repeatCount="indefinite" path="M 232.16666666666666 1010 L 117.5 1010"/></circle>
 
@@ -2460,11 +2460,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <rect x="106.13333333333333" y="990" width="137.39999999999998" height="18" rx="3" class="c-mask"/>
 
-          <text x="174.83333333333331" y="1000" class="t-muted" font-size="11" text-anchor="middle">소리 조각 · 문장 쉼</text>
+          <text x="174.83333333333331" y="1000" class="t-muted" font-size="11" text-anchor="middle">소리 조각, 문장 쉼</text>
 
         </g>
 
-        <text x="129.5" y="1028" class="t-muted" font-size="7"><tspan x="129.5" dy="0">앞 부드럽게 · 끝 무음</tspan><tspan x="129.5" dy="11">정리 · 사용량 계산</tspan></text>
+        <text x="129.5" y="1028" class="t-muted" font-size="7"><tspan x="129.5" dy="0">앞 부드럽게, 끝 무음</tspan><tspan x="129.5" dy="11">정리, 사용량 계산</tspan></text>
 
         </g>
 
@@ -2516,7 +2516,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <rect data-graph-role="message-note-background" x="256.16666666666663" y="1202.6" width="83.8" height="27.40000000000009" rx="2" class="c-mask" pointer-events="none"/>
 
-        <text x="258.16666666666663" y="1213" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">끝까지 성공 · 음성</tspan><tspan x="258.16666666666663" dy="11">대체·잘림 없을 때만</tspan></text>
+        <text x="258.16666666666663" y="1213" class="t-muted" font-size="7"><tspan x="258.16666666666663" dy="0">끝까지 성공, 음성</tspan><tspan x="258.16666666666663" dy="11">대체, 잘림 없을 때만</tspan></text>
 
         </g>
 
@@ -2552,9 +2552,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Participants -->
 
-        <g id="node-client" data-node-id="client" data-node-label="클라이언트" tabindex="0" role="button" aria-label="클라이언트 포커스, 웹 화면 · SDK, 시퀀스 참가자" aria-pressed="false" data-node-kind="external" data-node-sublabel="웹 화면 · SDK" data-node-context="시퀀스 참가자">
+        <g id="node-client" data-node-id="client" data-node-label="클라이언트" tabindex="0" role="button" aria-label="클라이언트 포커스, 웹 화면, SDK, 시퀀스 참가자" aria-pressed="false" data-node-kind="external" data-node-sublabel="웹 화면, SDK" data-node-context="시퀀스 참가자">
 
-          <title>클라이언트 · 웹 화면 · SDK · 시퀀스 참가자</title>
+          <title>클라이언트, 웹 화면, SDK, 시퀀스 참가자</title>
 
           <rect x="62" y="72" width="97" height="60" rx="6" class="c-mask"/>
 
@@ -2570,7 +2570,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="110.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">클라이언트</text>
 
-          <text x="110.5" y="122" class="t-muted" font-size="7" text-anchor="middle">웹 화면 · SDK</text>
+          <text x="110.5" y="122" class="t-muted" font-size="7" text-anchor="middle">웹 화면, SDK</text>
 
         </g>
 
@@ -2578,7 +2578,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-api" data-node-id="api" data-node-label="tts-api" tabindex="0" role="button" aria-label="tts-api 포커스, 합성 API 서버, 시퀀스 참가자" aria-pressed="false" data-node-kind="backend" data-node-sublabel="합성 API 서버" data-node-context="시퀀스 참가자">
 
-          <title>tts-api · 합성 API 서버 · 시퀀스 참가자</title>
+          <title>tts-api: 합성 API 서버, 시퀀스 참가자</title>
 
           <rect x="190.66666666666666" y="72" width="97" height="60" rx="6" class="c-mask"/>
 
@@ -2598,9 +2598,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-redis" data-node-id="redis" data-node-label="Redis" tabindex="0" role="button" aria-label="Redis 포커스, 저장본 · 자리 수, 시퀀스 참가자" aria-pressed="false" data-node-kind="database" data-node-sublabel="저장본 · 자리 수" data-node-context="시퀀스 참가자">
+        <g id="node-redis" data-node-id="redis" data-node-label="Redis" tabindex="0" role="button" aria-label="Redis 포커스, 저장본, 자리 수, 시퀀스 참가자" aria-pressed="false" data-node-kind="database" data-node-sublabel="저장본, 자리 수" data-node-context="시퀀스 참가자">
 
-          <title>Redis · 저장본 · 자리 수 · 시퀀스 참가자</title>
+          <title>Redis, 저장본, 자리 수, 시퀀스 참가자</title>
 
           <rect x="319.3333333333333" y="72" width="97" height="60" rx="6" class="c-mask"/>
 
@@ -2616,15 +2616,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="367.8333333333333" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Redis</text>
 
-          <text x="367.8333333333333" y="122" class="t-muted" font-size="7" text-anchor="middle">저장본 · 자리 수</text>
+          <text x="367.8333333333333" y="122" class="t-muted" font-size="7" text-anchor="middle">저장본, 자리 수</text>
 
         </g>
 
 
 
-        <g id="node-pg" data-node-id="pg" data-node-label="DB" tabindex="0" role="button" aria-label="DB 포커스, 설정 · 처리 기록, 시퀀스 참가자" aria-pressed="false" data-node-kind="database" data-node-sublabel="설정 · 처리 기록" data-node-context="시퀀스 참가자">
+        <g id="node-pg" data-node-id="pg" data-node-label="DB" tabindex="0" role="button" aria-label="DB 포커스, 설정, 처리 기록, 시퀀스 참가자" aria-pressed="false" data-node-kind="database" data-node-sublabel="설정, 처리 기록" data-node-context="시퀀스 참가자">
 
-          <title>DB · 설정 · 처리 기록 · 시퀀스 참가자</title>
+          <title>DB, 설정, 처리 기록, 시퀀스 참가자</title>
 
           <rect x="448" y="72" width="97" height="60" rx="6" class="c-mask"/>
 
@@ -2640,15 +2640,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="496.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">DB</text>
 
-          <text x="496.5" y="122" class="t-muted" font-size="7" text-anchor="middle">설정 · 처리 기록</text>
+          <text x="496.5" y="122" class="t-muted" font-size="7" text-anchor="middle">설정, 처리 기록</text>
 
         </g>
 
 
 
-        <g id="node-engcli" data-node-id="engcli" data-node-label="엔진 연결부" tabindex="0" role="button" aria-label="엔진 연결부 포커스, 감시 · 재시도 · 속도, 시퀀스 참가자" aria-pressed="false" data-node-kind="backend" data-node-sublabel="감시 · 재시도 · 속도" data-node-context="시퀀스 참가자">
+        <g id="node-engcli" data-node-id="engcli" data-node-label="엔진 연결부" tabindex="0" role="button" aria-label="엔진 연결부 포커스, 감시, 재시도, 속도, 시퀀스 참가자" aria-pressed="false" data-node-kind="backend" data-node-sublabel="감시, 재시도, 속도" data-node-context="시퀀스 참가자">
 
-          <title>엔진 연결부 · 감시 · 재시도 · 속도 · 시퀀스 참가자</title>
+          <title>엔진 연결부, 감시, 재시도, 속도, 시퀀스 참가자</title>
 
           <rect x="576.6666666666666" y="72" width="97" height="60" rx="6" class="c-mask"/>
 
@@ -2662,7 +2662,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="625.1666666666666" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">엔진 연결부</text>
 
-          <text x="625.1666666666666" y="122" class="t-muted" font-size="7" text-anchor="middle">감시 · 재시도 · 속도</text>
+          <text x="625.1666666666666" y="122" class="t-muted" font-size="7" text-anchor="middle">감시, 재시도, 속도</text>
 
         </g>
 
@@ -2670,7 +2670,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-stage0" data-node-id="stage0" data-node-label="Stage0 Talker" tabindex="0" role="button" aria-label="Stage0 Talker 포커스, 음성 코드 생성, 시퀀스 참가자" aria-pressed="false" data-node-kind="backend" data-node-sublabel="음성 코드 생성" data-node-context="시퀀스 참가자">
 
-          <title>Stage0 Talker · 음성 코드 생성 · 시퀀스 참가자</title>
+          <title>Stage0 Talker, 음성 코드 생성, 시퀀스 참가자</title>
 
           <rect x="705.3333333333333" y="72" width="97" height="60" rx="6" class="c-mask"/>
 
@@ -2692,7 +2692,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-stage1" data-node-id="stage1" data-node-label="Stage1 Code2Wav" tabindex="0" role="button" aria-label="Stage1 Code2Wav 포커스, 코드 → 소리, 시퀀스 참가자" aria-pressed="false" data-node-kind="backend" data-node-sublabel="코드 → 소리" data-node-context="시퀀스 참가자">
 
-          <title>Stage1 Code2Wav · 코드 → 소리 · 시퀀스 참가자</title>
+          <title>Stage1 Code2Wav, 코드 → 소리, 시퀀스 참가자</title>
 
           <rect x="834" y="72" width="97" height="60" rx="6" class="c-mask"/>
 

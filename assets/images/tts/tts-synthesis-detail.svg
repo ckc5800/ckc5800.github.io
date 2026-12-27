@@ -2304,11 +2304,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Boundaries (behind everything) -->
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="tts-api · 합성 API 서버" x="520" y="10" width="750" height="834" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="tts-api: 합성 API 서버" x="520" y="10" width="750" height="834" rx="12" class="c-region" stroke-width="1"/>
 
 
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="vllm-a · GPU 엔진" x="1330" y="490" width="220" height="234" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="vllm-a, GPU 엔진" x="1330" y="490" width="220" height="234" rx="12" class="c-region" stroke-width="1"/>
 
 
 
@@ -2326,7 +2326,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <path data-graph-role="automatic-crossover-underlay" d="M 190 193.05 L 300 193.05" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
 
-          <path data-edge-from="c-sdk" data-edge-to="nginx" data-edge-label="HTTP(S) · WS(S)" data-edge-key="1" data-edge-id="sdk-nginx" data-composition-points="190,193.05;300,193.05" data-composition-crossover="halo" data-composition-independent="true" d="M 190 193.05 L 300 193.05" class="a-emphasis" data-animate="edge" style="--step: 1;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/><circle r="3" class="afx-dot a-emphasis"><animateMotion dur="1.20s" begin="-0.37s" repeatCount="indefinite" path="M 190 193.05 L 300 193.05"/></circle>
+          <path data-edge-from="c-sdk" data-edge-to="nginx" data-edge-label="HTTP(S), WS(S)" data-edge-key="1" data-edge-id="sdk-nginx" data-composition-points="190,193.05;300,193.05" data-composition-crossover="halo" data-composition-independent="true" d="M 190 193.05 L 300 193.05" class="a-emphasis" data-animate="edge" style="--step: 1;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/><circle r="3" class="afx-dot a-emphasis"><animateMotion dur="1.20s" begin="-0.37s" repeatCount="indefinite" path="M 190 193.05 L 300 193.05"/></circle>
 
         </g>
 
@@ -2406,7 +2406,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <path data-graph-role="automatic-crossover-underlay" d="M 1360 192 L 1240 192" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
 
-          <path data-edge-from="reading" data-edge-to="p-text" data-edge-label="기동·편집 때 메모리로" data-edge-key="11" data-edge-id="reading-text" data-composition-points="1360,192;1240,192" data-composition-crossover="halo" data-composition-independent="true" d="M 1360 192 L 1240 192" class="a-dashed" data-animate="edge" style="--step: 11;" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/><circle r="3" class="afx-dot a-dashed"><animateMotion dur="1.20s" begin="-0.47s" repeatCount="indefinite" path="M 1360 192 L 1240 192"/></circle>
+          <path data-edge-from="reading" data-edge-to="p-text" data-edge-label="기동, 편집 때 메모리로" data-edge-key="11" data-edge-id="reading-text" data-composition-points="1360,192;1240,192" data-composition-crossover="halo" data-composition-independent="true" d="M 1360 192 L 1240 192" class="a-dashed" data-animate="edge" style="--step: 11;" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/><circle r="3" class="afx-dot a-dashed"><animateMotion dur="1.20s" begin="-0.47s" repeatCount="indefinite" path="M 1360 192 L 1240 192"/></circle>
 
         </g>
 
@@ -2488,7 +2488,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-c-web" data-node-id="c-web" data-node-label="웹 화면" tabindex="0" role="button" aria-label="웹 화면 포커스, 네이티브 WS, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="네이티브 WS" data-node-context="아키텍처 구성요소">
 
-          <title>웹 화면 · 네이티브 WS · 아키텍처 구성요소</title>
+          <title>웹 화면, 네이티브 WS, 아키텍처 구성요소</title>
 
           <rect x="40" y="40" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2510,9 +2510,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-c-sdk" data-node-id="c-sdk" data-node-label="SDK · 외부 앱" tabindex="0" role="button" aria-label="SDK · 외부 앱 포커스, HTTP · WS · OpenAI 호환, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="HTTP · WS · OpenAI 호환" data-node-context="아키텍처 구성요소">
+        <g id="node-c-sdk" data-node-id="c-sdk" data-node-label="SDK, 외부 앱" tabindex="0" role="button" aria-label="SDK, 외부 앱 포커스, HTTP, WS, OpenAI 호환, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="HTTP, WS, OpenAI 호환" data-node-context="아키텍처 구성요소">
 
-          <title>SDK · 외부 앱 · HTTP · WS · OpenAI 호환 · 아키텍처 구성요소</title>
+          <title>SDK, 외부 앱, HTTP, WS, OpenAI 호환, 아키텍처 구성요소</title>
 
           <rect x="40" y="160" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2526,17 +2526,17 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="115" y="190" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">SDK · 외부 앱</text>
+          <text data-node-label="" x="115" y="190" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">SDK, 외부 앱</text>
 
-        <text x="115" y="206" class="t-muted" font-size="9" text-anchor="middle">HTTP · WS · OpenAI 호환</text>
+        <text x="115" y="206" class="t-muted" font-size="9" text-anchor="middle">HTTP, WS, OpenAI 호환</text>
 
         </g>
 
 
 
-        <g id="node-c-call" data-node-id="c-call" data-node-label="콜센터 · LLM 연동" tabindex="0" role="button" aria-label="콜센터 · LLM 연동 포커스, 기존 호환 · Soniox WS, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="기존 호환 · Soniox WS" data-node-tag="Soniox 기본 꺼짐" data-node-context="아키텍처 구성요소">
+        <g id="node-c-call" data-node-id="c-call" data-node-label="콜센터, LLM 연동" tabindex="0" role="button" aria-label="콜센터, LLM 연동 포커스, 기존 호환, Soniox WS, 아키텍처 구성요소" aria-pressed="false" data-node-kind="external" data-node-sublabel="기존 호환, Soniox WS" data-node-tag="Soniox 기본 꺼짐" data-node-context="아키텍처 구성요소">
 
-          <title>콜센터 · LLM 연동 · 기존 호환 · Soniox WS · 아키텍처 구성요소 · Soniox 기본 꺼짐</title>
+          <title>콜센터, LLM 연동, 기존 호환, Soniox WS, 아키텍처 구성요소, Soniox 기본 꺼짐</title>
 
           <rect x="40" y="280" width="150" height="64" rx="8" class="c-mask"/>
 
@@ -2550,9 +2550,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="115" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">콜센터 · LLM 연동</text>
+          <text data-node-label="" x="115" y="310" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">콜센터, LLM 연동</text>
 
-        <text x="115" y="326" class="t-muted" font-size="9" text-anchor="middle">기존 호환 · Soniox WS</text>
+        <text x="115" y="326" class="t-muted" font-size="9" text-anchor="middle">기존 호환, Soniox WS</text>
 
         <text x="115" y="336" class="t-external" font-size="7" text-anchor="middle">Soniox 기본 꺼짐</text>
 
@@ -2560,9 +2560,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-nginx" data-node-id="nginx" data-node-label="진입 포트" tabindex="0" role="button" aria-label="진입 포트 포커스, 운영 :8210 · 외부형 nginx, 아키텍처 구성요소" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="운영 :8210 · 외부형 nginx" data-node-context="아키텍처 구성요소">
+        <g id="node-nginx" data-node-id="nginx" data-node-label="진입 포트" tabindex="0" role="button" aria-label="진입 포트 포커스, 운영 :8210, 외부형 nginx, 아키텍처 구성요소" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="운영 :8210, 외부형 nginx" data-node-context="아키텍처 구성요소">
 
-          <title>진입 포트 · 운영 :8210 · 외부형 nginx · 아키텍처 구성요소</title>
+          <title>진입 포트, 운영 :8210, 외부형 nginx, 아키텍처 구성요소</title>
 
           <rect x="300" y="160" width="140" height="64" rx="8" class="c-mask"/>
 
@@ -2576,15 +2576,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="370" y="190" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">진입 포트</text>
 
-        <text x="370" y="206" class="t-muted" font-size="8.8" text-anchor="middle">운영 :8210 · 외부형 nginx</text>
+        <text x="370" y="206" class="t-muted" font-size="8.8" text-anchor="middle">운영 :8210, 외부형 nginx</text>
 
         </g>
 
 
 
-        <g id="node-mw" data-node-id="mw" data-node-label="입구 검사" tabindex="0" role="button" aria-label="입구 검사 포커스, 점검 모드 · 과부하 차단 · 요청 번호, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="점검 모드 · 과부하 차단 · 요청 번호" data-node-tag="혼잡 시 503" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-mw" data-node-id="mw" data-node-label="입구 검사" tabindex="0" role="button" aria-label="입구 검사 포커스, 점검 모드, 과부하 차단, 요청 번호, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="점검 모드, 과부하 차단, 요청 번호" data-node-tag="혼잡 시 503" data-node-context="tts-api: 합성 API 서버">
 
-          <title>입구 검사 · 점검 모드 · 과부하 차단 · 요청 번호 · tts-api · 합성 API 서버 · 혼잡 시 503</title>
+          <title>입구 검사, 점검 모드, 과부하 차단, 요청 번호, tts-api: 합성 API 서버, 혼잡 시 503</title>
 
           <rect x="550" y="160" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2600,7 +2600,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="635" y="190" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">입구 검사</text>
 
-        <text x="635" y="206" class="t-muted" font-size="7.7" text-anchor="middle">점검 모드 · 과부하 차단 · 요청 번호</text>
+        <text x="635" y="206" class="t-muted" font-size="7.7" text-anchor="middle">점검 모드, 과부하 차단, 요청 번호</text>
 
         <text x="635" y="216" class="t-security" font-size="7" text-anchor="middle">혼잡 시 503</text>
 
@@ -2608,9 +2608,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-e-http" data-node-id="e-http" data-node-label="HTTP 합성 서비스" tabindex="0" role="button" aria-label="HTTP 합성 서비스 포커스, 일괄 · 스트리밍 · OpenAI 호환, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="일괄 · 스트리밍 · OpenAI 호환" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-e-http" data-node-id="e-http" data-node-label="HTTP 합성 서비스" tabindex="0" role="button" aria-label="HTTP 합성 서비스 포커스, 일괄, 스트리밍, OpenAI 호환, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="일괄, 스트리밍, OpenAI 호환" data-node-context="tts-api: 합성 API 서버">
 
-          <title>HTTP 합성 서비스 · 일괄 · 스트리밍 · OpenAI 호환 · tts-api · 합성 API 서버</title>
+          <title>HTTP 합성 서비스, 일괄, 스트리밍, OpenAI 호환, tts-api: 합성 API 서버</title>
 
           <rect x="800" y="40" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2624,15 +2624,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="885" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">HTTP 합성 서비스</text>
 
-        <text x="885" y="86" class="t-muted" font-size="9" text-anchor="middle">일괄 · 스트리밍 · OpenAI 호환</text>
+        <text x="885" y="86" class="t-muted" font-size="9" text-anchor="middle">일괄, 스트리밍, OpenAI 호환</text>
 
         </g>
 
 
 
-        <g id="node-e-ws" data-node-id="e-ws" data-node-label="WS 합성 세션" tabindex="0" role="button" aria-label="WS 합성 세션 포커스, 네이티브 · 기존 호환 · Soniox, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="네이티브 · 기존 호환 · Soniox" data-node-tag="과부하는 세션에서 확인" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-e-ws" data-node-id="e-ws" data-node-label="WS 합성 세션" tabindex="0" role="button" aria-label="WS 합성 세션 포커스, 네이티브, 기존 호환, Soniox, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="네이티브, 기존 호환, Soniox" data-node-tag="과부하는 세션에서 확인" data-node-context="tts-api: 합성 API 서버">
 
-          <title>WS 합성 세션 · 네이티브 · 기존 호환 · Soniox · tts-api · 합성 API 서버 · 과부하는 세션에서 확인</title>
+          <title>WS 합성 세션, 네이티브, 기존 호환, Soniox, tts-api: 합성 API 서버, 과부하는 세션에서 확인</title>
 
           <rect x="800" y="160" width="170" height="64" rx="8" class="c-mask"/>
 
@@ -2646,7 +2646,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="885" y="190" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">WS 합성 세션</text>
 
-        <text x="885" y="206" class="t-muted" font-size="9" text-anchor="middle">네이티브 · 기존 호환 · Soniox</text>
+        <text x="885" y="206" class="t-muted" font-size="9" text-anchor="middle">네이티브, 기존 호환, Soniox</text>
 
         <text x="885" y="216" class="t-backend" font-size="7" text-anchor="middle">과부하는 세션에서 확인</text>
 
@@ -2654,9 +2654,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-guard" data-node-id="p-guard" data-node-label="1. 사용자 확인" tabindex="0" role="button" aria-label="1. 사용자 확인 포커스, 로그인 · 사용량 한도 · 긴급 정지 · 음성, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="로그인 · 사용량 한도 · 긴급 정지 · 음성" data-node-tag="음성 미지정 → 언어별 기본 음성" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-guard" data-node-id="p-guard" data-node-label="1. 사용자 확인" tabindex="0" role="button" aria-label="1. 사용자 확인 포커스, 로그인, 사용량 한도, 긴급 정지, 음성, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="로그인, 사용량 한도, 긴급 정지, 음성" data-node-tag="음성 미지정 → 언어별 기본 음성" data-node-context="tts-api: 합성 API 서버">
 
-          <title>1. 사용자 확인 · 로그인 · 사용량 한도 · 긴급 정지 · 음성 · tts-api · 합성 API 서버 · 음성 미지정 → 언어별 기본 음성</title>
+          <title>1. 사용자 확인, 로그인, 사용량 한도, 긴급 정지, 음성, tts-api: 합성 API 서버, 음성 미지정 → 언어별 기본 음성</title>
 
           <rect x="1060" y="40" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2670,7 +2670,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1150" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">1. 사용자 확인</text>
 
-        <text x="1150" y="86" class="t-muted" font-size="7.3" text-anchor="middle">로그인 · 사용량 한도 · 긴급 정지 · 음성</text>
+        <text x="1150" y="86" class="t-muted" font-size="7.3" text-anchor="middle">로그인, 사용량 한도, 긴급 정지, 음성</text>
 
         <text x="1150" y="96" class="t-backend" font-size="7" text-anchor="middle">음성 미지정 → 언어별 기본 음성</text>
 
@@ -2678,9 +2678,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-text" data-node-id="p-text" data-node-label="2. 텍스트 처리" tabindex="0" role="button" aria-label="2. 텍스트 처리 포커스, 숫자·기호 읽기 변환 → 문장 나누기, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="숫자·기호 읽기 변환 → 문장 나누기" data-node-tag="주소 안 단어도 발음 사전" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-text" data-node-id="p-text" data-node-label="2. 텍스트 처리" tabindex="0" role="button" aria-label="2. 텍스트 처리 포커스, 숫자, 기호 읽기 변환 → 문장 나누기, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="숫자, 기호 읽기 변환 → 문장 나누기" data-node-tag="주소 안 단어도 발음 사전" data-node-context="tts-api: 합성 API 서버">
 
-          <title>2. 텍스트 처리 · 숫자·기호 읽기 변환 → 문장 나누기 · tts-api · 합성 API 서버 · 주소 안 단어도 발음 사전</title>
+          <title>2. 텍스트 처리, 숫자, 기호 읽기 변환 → 문장 나누기, tts-api: 합성 API 서버, 주소 안 단어도 발음 사전</title>
 
           <rect x="1060" y="160" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2694,7 +2694,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1150" y="190" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">2. 텍스트 처리</text>
 
-        <text x="1150" y="206" class="t-muted" font-size="8.6" text-anchor="middle">숫자·기호 읽기 변환 → 문장 나누기</text>
+        <text x="1150" y="206" class="t-muted" font-size="8.6" text-anchor="middle">숫자, 기호 읽기 변환 → 문장 나누기</text>
 
         <text x="1150" y="216" class="t-backend" font-size="7" text-anchor="middle">주소 안 단어도 발음 사전</text>
 
@@ -2702,9 +2702,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-session" data-node-id="p-session" data-node-label="3. 저장본 확인" tabindex="0" role="button" aria-label="3. 저장본 확인 포커스, 같은 요청이면 저장 음성 바로 반환, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="같은 요청이면 저장 음성 바로 반환" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-session" data-node-id="p-session" data-node-label="3. 저장본 확인" tabindex="0" role="button" aria-label="3. 저장본 확인 포커스, 같은 요청이면 저장 음성 바로 반환, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="같은 요청이면 저장 음성 바로 반환" data-node-context="tts-api: 합성 API 서버">
 
-          <title>3. 저장본 확인 · 같은 요청이면 저장 음성 바로 반환 · tts-api · 합성 API 서버</title>
+          <title>3. 저장본 확인, 같은 요청이면 저장 음성 바로 반환, tts-api: 합성 API 서버</title>
 
           <rect x="1060" y="280" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2724,9 +2724,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-slot" data-node-id="p-slot" data-node-label="4. 처리 자리 확보" tabindex="0" role="button" aria-label="4. 처리 자리 확보 포커스, 최대 60건 · 5초 대기, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="최대 60건 · 5초 대기" data-node-tag="못 잡으면 429" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-slot" data-node-id="p-slot" data-node-label="4. 처리 자리 확보" tabindex="0" role="button" aria-label="4. 처리 자리 확보 포커스, 최대 60건, 5초 대기, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="security" data-node-sublabel="최대 60건, 5초 대기" data-node-tag="못 잡으면 429" data-node-context="tts-api: 합성 API 서버">
 
-          <title>4. 처리 자리 확보 · 최대 60건 · 5초 대기 · tts-api · 합성 API 서버 · 못 잡으면 429</title>
+          <title>4. 처리 자리 확보, 최대 60건, 5초 대기, tts-api: 합성 API 서버, 못 잡으면 429</title>
 
           <rect x="1060" y="400" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2742,7 +2742,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1150" y="430" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">4. 처리 자리 확보</text>
 
-        <text x="1150" y="446" class="t-muted" font-size="9" text-anchor="middle">최대 60건 · 5초 대기</text>
+        <text x="1150" y="446" class="t-muted" font-size="9" text-anchor="middle">최대 60건, 5초 대기</text>
 
         <text x="1150" y="456" class="t-security" font-size="7" text-anchor="middle">못 잡으면 429</text>
 
@@ -2750,9 +2750,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-loop" data-node-id="p-loop" data-node-label="5. 문장별 합성" tabindex="0" role="button" aria-label="5. 문장별 합성 포커스, 문장 저장본 확인 → 엔진 호출, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="문장 저장본 확인 → 엔진 호출" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-loop" data-node-id="p-loop" data-node-label="5. 문장별 합성" tabindex="0" role="button" aria-label="5. 문장별 합성 포커스, 문장 저장본 확인 → 엔진 호출, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="문장 저장본 확인 → 엔진 호출" data-node-context="tts-api: 합성 API 서버">
 
-          <title>5. 문장별 합성 · 문장 저장본 확인 → 엔진 호출 · tts-api · 합성 API 서버</title>
+          <title>5. 문장별 합성, 문장 저장본 확인 → 엔진 호출, tts-api: 합성 API 서버</title>
 
           <rect x="1060" y="520" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2772,9 +2772,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-speed" data-node-id="p-speed" data-node-label="속도 조절" tabindex="0" role="button" aria-label="속도 조절 포커스, 음높이 유지 · 전용 스레드 4개, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="음높이 유지 · 전용 스레드 4개" data-node-tag="속도 1.0 이면 그대로" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-speed" data-node-id="p-speed" data-node-label="속도 조절" tabindex="0" role="button" aria-label="속도 조절 포커스, 음높이 유지, 전용 스레드 4개, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="음높이 유지, 전용 스레드 4개" data-node-tag="속도 1.0 이면 그대로" data-node-context="tts-api: 합성 API 서버">
 
-          <title>속도 조절 · 음높이 유지 · 전용 스레드 4개 · tts-api · 합성 API 서버 · 속도 1.0 이면 그대로</title>
+          <title>속도 조절, 음높이 유지, 전용 스레드 4개, tts-api: 합성 API 서버, 속도 1.0 이면 그대로</title>
 
           <rect x="1060" y="640" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2788,7 +2788,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1150" y="670" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">속도 조절</text>
 
-        <text x="1150" y="686" class="t-muted" font-size="9" text-anchor="middle">음높이 유지 · 전용 스레드 4개</text>
+        <text x="1150" y="686" class="t-muted" font-size="9" text-anchor="middle">음높이 유지, 전용 스레드 4개</text>
 
         <text x="1150" y="696" class="t-backend" font-size="7" text-anchor="middle">속도 1.0 이면 그대로</text>
 
@@ -2796,9 +2796,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-p-post" data-node-id="p-post" data-node-label="6. 다듬기 · 전송" tabindex="0" role="button" aria-label="6. 다듬기 · 전송 포커스, 앞뒤 무음 정리 · 쉼 · 저장 · 기록, tts-api · 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="앞뒤 무음 정리 · 쉼 · 저장 · 기록" data-node-tag="로그엔 원문 대신 해시" data-node-context="tts-api · 합성 API 서버">
+        <g id="node-p-post" data-node-id="p-post" data-node-label="6. 다듬기, 전송" tabindex="0" role="button" aria-label="6. 다듬기, 전송 포커스, 앞뒤 무음 정리, 쉼, 저장, 기록, tts-api: 합성 API 서버" aria-pressed="false" data-node-kind="backend" data-node-sublabel="앞뒤 무음 정리, 쉼, 저장, 기록" data-node-tag="로그엔 원문 대신 해시" data-node-context="tts-api: 합성 API 서버">
 
-          <title>6. 다듬기 · 전송 · 앞뒤 무음 정리 · 쉼 · 저장 · 기록 · tts-api · 합성 API 서버 · 로그엔 원문 대신 해시</title>
+          <title>6. 다듬기, 전송, 앞뒤 무음 정리, 쉼, 저장, 기록, tts-api: 합성 API 서버, 로그엔 원문 대신 해시</title>
 
           <rect x="1060" y="760" width="180" height="64" rx="8" class="c-mask"/>
 
@@ -2810,9 +2810,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           </g>
 
-          <text data-node-label="" x="1150" y="790" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">6. 다듬기 · 전송</text>
+          <text data-node-label="" x="1150" y="790" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">6. 다듬기, 전송</text>
 
-        <text x="1150" y="806" class="t-muted" font-size="8.6" text-anchor="middle">앞뒤 무음 정리 · 쉼 · 저장 · 기록</text>
+        <text x="1150" y="806" class="t-muted" font-size="8.6" text-anchor="middle">앞뒤 무음 정리, 쉼, 저장, 기록</text>
 
         <text x="1150" y="816" class="t-backend" font-size="7" text-anchor="middle">로그엔 원문 대신 해시</text>
 
@@ -2820,9 +2820,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-postgres" data-node-id="postgres" data-node-label="DB" tabindex="0" role="button" aria-label="DB 포커스, 설정 tts.db · 기록 audit.db, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="설정 tts.db · 기록 audit.db" data-node-context="아키텍처 구성요소">
+        <g id="node-postgres" data-node-id="postgres" data-node-label="DB" tabindex="0" role="button" aria-label="DB 포커스, 설정 tts.db, 기록 audit.db, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="설정 tts.db, 기록 audit.db" data-node-context="아키텍처 구성요소">
 
-          <title>DB · 설정 tts.db · 기록 audit.db · 아키텍처 구성요소</title>
+          <title>DB, 설정 tts.db, 기록 audit.db, 아키텍처 구성요소</title>
 
           <rect x="1360" y="40" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2838,7 +2838,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1440" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">DB</text>
 
-        <text x="1440" y="86" class="t-muted" font-size="9" text-anchor="middle">설정 tts.db · 기록 audit.db</text>
+        <text x="1440" y="86" class="t-muted" font-size="9" text-anchor="middle">설정 tts.db, 기록 audit.db</text>
 
         </g>
 
@@ -2846,7 +2846,7 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <g id="node-reading" data-node-id="reading" data-node-label="발음 사전" tabindex="0" role="button" aria-label="발음 사전 포커스, tts.db reading_entry 표, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="tts.db reading_entry 표" data-node-tag="스위치 0 = 옛 저장소" data-node-context="아키텍처 구성요소">
 
-          <title>발음 사전 · tts.db reading_entry 표 · 아키텍처 구성요소 · 스위치 0 = 옛 저장소</title>
+          <title>발음 사전, tts.db reading_entry 표, 아키텍처 구성요소, 스위치 0 = 옛 저장소</title>
 
           <rect x="1360" y="160" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2870,9 +2870,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-redis" data-node-id="redis" data-node-label="Redis" tabindex="0" role="button" aria-label="Redis 포커스, 음성 저장본 · 자리 수, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="음성 저장본 · 자리 수" data-node-context="아키텍처 구성요소">
+        <g id="node-redis" data-node-id="redis" data-node-label="Redis" tabindex="0" role="button" aria-label="Redis 포커스, 음성 저장본, 자리 수, 아키텍처 구성요소" aria-pressed="false" data-node-kind="database" data-node-sublabel="음성 저장본, 자리 수" data-node-context="아키텍처 구성요소">
 
-          <title>Redis · 음성 저장본 · 자리 수 · 아키텍처 구성요소</title>
+          <title>Redis, 음성 저장본, 자리 수, 아키텍처 구성요소</title>
 
           <rect x="1360" y="280" width="160" height="184" rx="8" class="c-mask"/>
 
@@ -2888,15 +2888,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
           <text data-node-label="" x="1440" y="370" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Redis</text>
 
-        <text x="1440" y="386" class="t-muted" font-size="9" text-anchor="middle">음성 저장본 · 자리 수</text>
+        <text x="1440" y="386" class="t-muted" font-size="9" text-anchor="middle">음성 저장본, 자리 수</text>
 
         </g>
 
 
 
-        <g id="node-stage0" data-node-id="stage0" data-node-label="Stage0 Talker" tabindex="0" role="button" aria-label="Stage0 Talker 포커스, 음성 코드 생성, vllm-a · GPU 엔진" aria-pressed="false" data-node-kind="backend" data-node-sublabel="음성 코드 생성" data-node-context="vllm-a · GPU 엔진">
+        <g id="node-stage0" data-node-id="stage0" data-node-label="Stage0 Talker" tabindex="0" role="button" aria-label="Stage0 Talker 포커스, 음성 코드 생성, vllm-a, GPU 엔진" aria-pressed="false" data-node-kind="backend" data-node-sublabel="음성 코드 생성" data-node-context="vllm-a, GPU 엔진">
 
-          <title>Stage0 Talker · 음성 코드 생성 · vllm-a · GPU 엔진</title>
+          <title>Stage0 Talker, 음성 코드 생성, vllm-a, GPU 엔진</title>
 
           <rect x="1360" y="520" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2916,9 +2916,9 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
 
 
-        <g id="node-stage1" data-node-id="stage1" data-node-label="Stage1 Code2Wav" tabindex="0" role="button" aria-label="Stage1 Code2Wav 포커스, 코드 → 소리 변환, vllm-a · GPU 엔진" aria-pressed="false" data-node-kind="backend" data-node-sublabel="코드 → 소리 변환" data-node-context="vllm-a · GPU 엔진">
+        <g id="node-stage1" data-node-id="stage1" data-node-label="Stage1 Code2Wav" tabindex="0" role="button" aria-label="Stage1 Code2Wav 포커스, 코드 → 소리 변환, vllm-a, GPU 엔진" aria-pressed="false" data-node-kind="backend" data-node-sublabel="코드 → 소리 변환" data-node-context="vllm-a, GPU 엔진">
 
-          <title>Stage1 Code2Wav · 코드 → 소리 변환 · vllm-a · GPU 엔진</title>
+          <title>Stage1 Code2Wav, 코드 → 소리 변환, vllm-a, GPU 엔진</title>
 
           <rect x="1360" y="640" width="160" height="64" rx="8" class="c-mask"/>
 
@@ -2948,11 +2948,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <g data-edge-from="c-sdk" data-edge-to="nginx" data-edge-label="HTTP(S) · WS(S)" data-edge-key="1" data-edge-id="sdk-nginx">
+        <g data-edge-from="c-sdk" data-edge-to="nginx" data-edge-label="HTTP(S), WS(S)" data-edge-key="1" data-edge-id="sdk-nginx">
 
           <rect x="204" y="173.05" width="82" height="14" rx="3" class="c-mask"/>
 
-          <text x="245" y="183.05" class="t-edge-emphasis" font-size="8" text-anchor="middle">HTTP(S) · WS(S)</text>
+          <text x="245" y="183.05" class="t-edge-emphasis" font-size="8" text-anchor="middle">HTTP(S), WS(S)</text>
 
         </g>
 
@@ -3016,11 +3016,11 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         </g>
 
-        <g data-edge-from="reading" data-edge-to="p-text" data-edge-label="기동·편집 때 메모리로" data-edge-key="11" data-edge-id="reading-text">
+        <g data-edge-from="reading" data-edge-to="p-text" data-edge-label="기동, 편집 때 메모리로" data-edge-key="11" data-edge-id="reading-text">
 
           <rect x="1244.6" y="172" width="110.8" height="14" rx="3" class="c-mask"/>
 
-          <text x="1300" y="182" class="t-edge-dashed" font-size="8" text-anchor="middle">기동·편집 때 메모리로</text>
+          <text x="1300" y="182" class="t-edge-dashed" font-size="8" text-anchor="middle">기동, 편집 때 메모리로</text>
 
         </g>
 
@@ -3100,21 +3100,21 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="tts-api · 합성 API 서버">
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="tts-api: 합성 API 서버">
 
           <rect data-graph-role="structural-frame-label-mask" x="524" y="18" width="151.56130412258062" height="18" rx="3" class="c-mask"/>
 
-          <text data-boundary-label="" x="528" y="32.25806551612903" class="t-cloud" font-size="10.258065516129031" font-weight="600">tts-api · 합성 API 서버</text>
+          <text data-boundary-label="" x="528" y="32.25806551612903" class="t-cloud" font-size="10.258065516129031" font-weight="600">tts-api: 합성 API 서버</text>
 
         </g>
 
 
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="vllm-a · GPU 엔진">
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="vllm-a, GPU 엔진">
 
           <rect data-graph-role="structural-frame-label-mask" x="1334" y="498" width="114.63226826451611" height="18" rx="3" class="c-mask"/>
 
-          <text data-boundary-label="" x="1338" y="512.258065516129" class="t-cloud" font-size="10.258065516129031" font-weight="600">vllm-a · GPU 엔진</text>
+          <text data-boundary-label="" x="1338" y="512.258065516129" class="t-cloud" font-size="10.258065516129031" font-weight="600">vllm-a, GPU 엔진</text>
 
         </g>
 
