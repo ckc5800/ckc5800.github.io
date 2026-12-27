@@ -269,19 +269,15 @@ main.container {
     margin-top: 2px;
 }
 
-/* 가장 긴 문장이 816px 라, 본문이 그보다 좁아지면 강제 줄바꿈을 풀고 자연스럽게 흐르게 둔다 */
+/* 좁은 화면에서는 왼쪽 정렬. 문장마다 줄을 바꾸고, 접힌 줄과 구분되게 문장 사이를 띄운다 */
 @media (max-width: 1060px) {
     .intro {
         font-size: 16px;
         text-align: left;
     }
 
-    .intro .sentence {
-        display: inline;
-    }
-
     .intro .sentence + .sentence {
-        margin-top: 0;
+        margin-top: 8px;
     }
 }
 
