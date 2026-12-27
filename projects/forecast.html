@@ -38,8 +38,8 @@ description: 'M5 수요 데이터에서 제로샷 시계열 파운데이션 모�
 
     <h4 class="detail-head" id="forecast-sec2">구현</h4>
     <ul class="detail-list">
-        <li>롤링 오리진 백테스트 하네스: RMSSE(M5 공식), MASE, WQL, 가변 길이 시리즈, 시리즈별 시작 요일 대응, 스케일 미정의는 NaN+제외 보고</li>
-        <li>전 시리즈 공용 LightGBM(랙, 롤링, 요일, 카테고리, 달력 공변량, tweedie, 재귀 다단 예측) / Chronos-bolt 제로샷 / 시리즈 특성 기반 모델 라우팅</li>
+        <li>롤링 오리진 백테스트 하네스: 지표는 RMSSE(M5 공식)와 MASE, WQL. 길이와 시작 요일이 제각각인 시리즈에 대응하고, 스케일 미정의는 NaN+제외로 보고</li>
+        <li>전 시리즈 공용 LightGBM(랙/롤링/요일/카테고리/달력 피처, tweedie 손실, 재귀 다단 예측) / Chronos-bolt 제로샷 / 시리즈 특성 기반 모델 라우팅</li>
         <li>예측 곡선 시각화: 집계 레벨의 주간 패턴 추종 vs 바닥 레벨 간헐 수요를 한 장으로 (재현 스크립트 포함)</li>
     </ul>
 

@@ -166,8 +166,8 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
     <h3 id="tts-ops">TTS 운영, 품질 관리 <span class="badge">MiCo AI</span></h3>
     <p class="project-meta">2025.10 ~ 2026.02 | 기존 TTS 서비스 운영, 품질 담당</p>
     <dl class="ps">
-        <dt>문제</dt><dd>스트리밍 API 리팩토링 이후, 기존 TTS(ZipVoice) 서비스의 합성 품질을 검수하고 데이터, 모델을 계속 손봐야 했음</dd>
-        <dt>해결</dt><dd>합성 결과 QA, TTS 학습 데이터 정제, ZipVoice 한국어 모델 학습, 사내 운영 테스트를 맡고, 상태, 에러, 통계를 한 화면에서 보는 운영 페이지를 직접 제작</dd>
+        <dt>문제</dt><dd>스트리밍 API 리팩토링 이후, 기존 TTS(ZipVoice) 서비스의 합성 품질을 검수하고 데이터와 모델을 계속 손봐야 했음</dd>
+        <dt>해결</dt><dd>합성 결과 QA와 학습 데이터 정제, ZipVoice 한국어 모델 학습, 사내 운영 테스트를 담당. 상태와 에러 통계를 한 화면에서 보는 운영 페이지도 직접 제작</dd>
     </dl>
     <div class="tech-tags">
         <span class="tech-tag">TTS</span>
@@ -205,8 +205,8 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
     <h3 id="stt" data-print="full">STT 배포 <span class="badge">MiCo AI</span></h3>
     <p class="project-meta">2025.07 ~ 2025.09 | STT 배포, 서빙 담당 (팀 협업)</p>
     <dl class="ps">
-        <dt>문제</dt><dd>대량 상담 전화를 실시간 처리해야 하는데 기존 STT가 채널 부족, 추론 지연으로 병목</dd>
-        <dt>해결</dt><dd><span class="sentence">팀이 구성한 Triton 기반 파일, 스트리밍 두 모델을 배포, 운영하면서, 그 위의 전처리, 후처리, 서비스 계층을 모듈화해 두 경로가 공통 로직을 쓰도록 정비</span></dd>
+        <dt>문제</dt><dd>대량 상담 전화를 실시간 처리해야 하는데 기존 STT가 채널 부족과 추론 지연으로 병목</dd>
+        <dt>해결</dt><dd><span class="sentence">팀이 구성한 Triton 기반의 파일용과 스트리밍용 두 모델을 배포하고 운영. 그 위의 계층(전처리, 후처리, 서비스)을 모듈화해 두 경로가 공통 로직을 쓰도록 정비</span></dd>
     </dl>
     <div class="tech-tags">
         <span class="tech-tag">Whisper-large-v3-turbo</span>
@@ -452,7 +452,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
     <p class="project-meta">2026.12 | 탐지 규칙 설계, 구현, 검증</p>
     <dl class="ps">
         <dt>문제</dt><dd><span class="sentence">개인 저장소의 유출 사고 5건이 모두 사람이 감사하다 발견됨.</span><span class="sentence">커밋 전에 돌리던 grep 두 줄은 경로 오염, 미참조 이미지, 압축 문서 안 개인정보를 원리상 볼 수 없어, 사고를 재현한 케이스 27개 중 9개만 잡음</span></dd>
-        <dt>해결</dt><dd><span class="sentence">사고 형태를 재현 케이스 49개로 고정하고 구조 규칙 → 압축, 인코딩 해제 → 개인 문서 규칙 순으로 한 축씩 A/B.</span><span class="sentence">규칙을 보지 않은 변형 세트를 측정 전에 등록해 다시 재고, 실제 커밋 720개를 하나씩 다시 밟아 검증한 뒤 pre-commit, pre-push 훅, GitHub Actions, AI 코딩 에이전트 훅에 배치.</span><span class="sentence">가짜 표식을 심은 문서를 실제 RAG 인제스트에 통과시켜 파생물 6종에 남은 표식 126개 중 117개를 찾고, 빈틈 3개를 보완해 126개 모두 찾음</span></dd>
+        <dt>해결</dt><dd><span class="sentence">사고 형태를 재현 케이스 49개로 고정하고 구조 규칙 → 압축, 인코딩 해제 → 개인 문서 규칙 순으로 한 축씩 A/B.</span><span class="sentence">규칙을 보지 않은 변형 세트를 측정 전에 등록해 다시 재고, 실제 커밋 720개를 하나씩 다시 밟아 검증.</span><span class="sentence">이후 git 훅(pre-commit, pre-push)과 GitHub Actions, AI 코딩 에이전트 훅에 배치.</span><span class="sentence">가짜 표식을 심은 문서를 실제 RAG 인제스트에 통과시켜 파생물 6종에 남은 표식 126개 중 117개를 찾고, 빈틈 3개를 보완해 126개 모두 찾음</span></dd>
     </dl>
     <div class="metrics">
         <div class="metric"><span class="metric-value">9 → 27 / 27</span><span class="metric-label">재현 케이스 사고 차단 (기존 점검 → 채택 게이트), 오탐 4 → 0 / 22</span></div>

@@ -37,7 +37,7 @@ description: 'LLM 배포 사고 중에는 모델은 그대로인데 서빙 설�
         <div class="detail-body">
 <div class="detail-nav"><span class="detail-nav-label">절 이동</span><a href="#relgate-sec1">배경</a><a href="#relgate-sec2">측정 설계</a><a href="#relgate-sec3">구현</a><a href="#relgate-sec4">결과</a><a href="#relgate-sec5">한계</a></div>
 <h4 class="detail-head" id="relgate-sec1">배경</h4>
-    <p><span class="sentence">공개 이슈, 토론, 문서에서 가중치는 그대로인데 서빙 설정 때문에 품질이 떨어진 사례 8종을 모음.</span><span class="sentence">턴 종료 토큰 누락, Ollama 기본 컨텍스트에 의한 조용한 입력 잘림, 템플릿 변환 오류, 출력 한도 기본값 16, 엔진 기본 샘플링, 사고 모드 기본 켜짐, 양자화의 다국어 품질 저하.</span><span class="sentence">이런 사고는 <strong>HTTP 200에 답도 비어 있지 않아 스모크 테스트를 통과함</strong>.</span></p>
+    <p><span class="sentence">공개 이슈, 토론, 문서에서 가중치는 그대로인데 서빙 설정 때문에 품질이 떨어진 사례 8종을 모음.</span><span class="sentence">원인은 템플릿 문제(턴 종료 토큰 누락, 변환 오류)와 엔진 기본값(조용한 입력 잘림, 출력 한도 16, 샘플링, 사고 모드 켜짐), 양자화의 다국어 품질 저하.</span><span class="sentence">이런 사고는 <strong>HTTP 200에 답도 비어 있지 않아 스모크 테스트를 통과함</strong>.</span></p>
 
     <h4 class="detail-head" id="relgate-sec2">측정 설계</h4>
     <ul class="detail-list">

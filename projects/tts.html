@@ -171,7 +171,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <div class="blk" id="engine-read">
 <h4 class="detail-head">엔진 내부 분석: 개선 여지 목록 <span class="when">2026.09</span></h4>
     <ul class="detail-list">
-        <li><span class="sentence">설정 스윕이 한계에 닿아 엔진 두 단(Talker, Code2Wav) 소스를 파일 단위로 분석해 개선 여지를 목록화.</span><span class="sentence">Talker 28층, code_predictor 5층, 보코더 114.3M 파라미터가 <strong>fp32로 강제</strong>되는 것까지 코드, 부팅 로그, 설정 파일을 대조해 확정</span></li>
+        <li><span class="sentence">설정 스윕이 한계에 닿아 엔진 두 단(Talker, Code2Wav) 소스를 파일 단위로 분석해 개선 여지를 목록화.</span><span class="sentence">Talker 28층, code_predictor 5층, 보코더 114.3M 파라미터가 <strong>fp32로 강제</strong>되는 것을 확인.</span><span class="sentence">근거는 코드와 부팅 로그, 설정 파일 대조</span></li>
         <li><span class="sentence">보코더의 CUDA 그래프가 <strong>배치 2 이상에서 전부 eager로 폴백</strong>하는 것을 적중률로 확인(단건 99.5% → 동시 12에서 56%).</span><span class="sentence">배치 상한을 1로 고정하자 적중률 99.5%가 돌아오는 것을 실측해 원인을 확정</span></li>
         <li><span class="sentence">캡처된 그래프 모양이 실제 입력과 어긋나 <strong>29~33% 패딩</strong>으로 낭비되던 것을 찾아, 캡처 길이를 실측 주력 윈도로 교체하면 패딩 0에 메모리는 중립임을 확인</span></li>
         <li><span class="sentence">샘플링 마지막 단계가 CUDA 그래프 밖에 있어 프레임당 약 120번의 커널 실행이 쌓이는 구조를 마이크로벤치로 계량: 배치와 무관하게 프레임당 2~3ms로, 토큰 시간의 <strong>약 29%</strong></span></li>
@@ -215,7 +215,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li><span class="sentence">설정별 효과를 <strong>같은 시간대 교대 A/B 쌍</strong>으로만 분리(다른 날짜끼리 절대값 비교 금지).</span><span class="sentence">temperature 0.9 <strong>−37~41%</strong> &gt; stage1 컴파일 −6~7% ≈ 청크 6프레임 −4~8%(청크 6은 10월 음질 개선 때 8로 번복), 음질을 되살린 코덱 문맥 4는 비용 +0~8%.</span><span class="sentence">동시 24 기준 누적 <strong>973 → 554ms(−43%)</strong>, 단계 효과를 곱한 추정 567과 실측이 2% 안에서 일치</span></li>
     </ul>
     <ul class="detail-list">
-        <li><span class="sentence">같은 GPU에서 <strong>burst p95 TTFB 1,008ms → 652ms</strong> (동시 20 기준). ≤500ms는 달성 불가에서 동시 15로, ≤1000ms는 20~25에서 30으로 상향.</span><span class="sentence">동시 스트림 수용 한계 36 실측 (2026.07 말), 9월 확정 캠페인에서 마지노선 52, 10월 전체 스윕에서 한도 56 통과, 10월 하순 stage0 KV 캐시, 참조 오디오 단독 인코딩 적용 뒤 <strong>마지노선 60</strong>으로 재확정(차별점 ③)</span></li>
+        <li><span class="sentence">같은 GPU에서 <strong>burst p95 TTFB 1,008ms → 652ms</strong> (동시 20 기준). ≤500ms는 달성 불가에서 동시 15로, ≤1000ms는 20~25에서 30으로 상향.</span><span class="sentence">동시 스트림 수용 한계의 변화: 36(2026.07 말 실측) → 마지노선 52(9월 확정 캠페인) → 56 통과(10월 전체 스윕).</span><span class="sentence">10월 하순에 stage0 KV 캐시와 참조 오디오 단독 인코딩을 적용한 뒤 <strong>마지노선 60</strong>으로 재확정(차별점 ③)</span></li>
         <li><span class="sentence">부하 테스트 3층 설계: 스모크(생사 확인) → 순간 집중 부하(동시 4~256 워커가 같은 순간 도착) → 지속 부하(Poisson 도착 모사, 텍스트 길이 3종, 화자 5명, 캐시 히트 30% 반영, 시나리오별 3분).</span><span class="sentence"><strong>256건이 같은 순간 도착하는 부하에도 실패 0</strong>, 지속 부하 <strong>TTFB p50 70ms</strong>(p95 219, p99 292ms), 최대 처리량 <strong>8.7 rps</strong> (2026.07.20 실측)</span></li>
     </ul>
 </div>
@@ -232,7 +232,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <ul class="detail-list">
         <li><span class="sentence">엔진을 재생성할 때마다 음성 하나의 요청 30~40%가 첫 오디오 +250ms 늦어지고, 어느 음성인지는 매번 바뀌는 현상.</span><span class="sentence">동시 28 p95가 이 음성 유무로 <strong>420 ↔ 660ms</strong> 흔들려 최대 동시 처리 A/B 판정을 가리고 있었음</span></li>
         <li><span class="sentence">원인은 참조 음성 인코딩의 비결정성: 엔진은 참조 음성을 처음 쓸 때 bf16으로 인코딩해 캐시하는데, 같은 요청 묶음에 처음 쓰는 참조가 둘 이상이면 함께 인코딩함.</span><span class="sentence">bf16은 묶음 모양에 따라 같은 파일에서도 결과 코드가 달라짐(같은 파일 2개 묶음만으로 <strong>프레임 40% 상이</strong>).</span><span class="sentence">화자 문맥으로 붙는 끝 4프레임이 바뀌면 첫 방출이 통째 무음이 되어 무음 가드가 버리고, 한 방출 늦게 소리가 나감</span></li>
-        <li><span class="sentence">로컬 5개 인스턴스 재현, 오프라인 인코더 하네스, 서버 A/B로 확정: 현행은 인스턴스 2개 중 1개에서 느린 음성(p95 659ms), 단독 인코딩 강제는 <strong>0/2(p95 423, 424ms)</strong>, fp32도 0/2.</span><span class="sentence">결정적인 단독 인코딩을 채택. 위 10월 하순 재확정의 전제</span></li>
+        <li><span class="sentence">확정 방법은 로컬 5개 인스턴스 재현과 오프라인 인코더 하네스, 서버 A/B.</span><span class="sentence">현행은 인스턴스 2개 중 1개에서 느린 음성(p95 659ms), 단독 인코딩 강제는 <strong>0/2(p95 423, 424ms)</strong>, fp32도 0/2.</span><span class="sentence">결정적인 단독 인코딩을 채택. 위 10월 하순 재확정의 전제</span></li>
     </ul>
 </div>
 <div class="blk" id="capacity-agents">
@@ -240,7 +240,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <ul class="detail-list">
         <li><span class="sentence">"동시 몇 명까지 되나"에 rps로 답하면 영업, 고객이 활용하기 어려움.</span><span class="sentence">3계층 부하 결과를 상담원 수로 환산한 표를 리포트에 수록: <strong>활성 400명이 분당 1건 사용 시 6.7 rps, GPU 84%</strong>로 권장 상한. 활성률 30% 가정 시 등록 약 1,300명 규모</span></li>
         <li><span class="sentence">긴급 안내 폭증 시나리오: 평시 1 rps가 흐르는 중 60초 시점에 30건을 동시 투입해 <strong>193요청 실패 0, p99 742ms</strong>, 큐 즉시 회복 확인</span></li>
-        <li><span class="sentence">같은 문서에 <strong>한계 5가지</strong>를 같은 비중으로 명시: 단일 GPU 기준, 배포 직후 콜드 캐시 p99 4초, 클라이언트 재시도 포함 시 관측 부하 1.1~1.3배, 게이트웨이 단일 IP 호출 시 레이트 리밋, 스테이징 전제</span></li>
+        <li><span class="sentence">같은 문서에 <strong>한계 5가지</strong>를 같은 비중으로 명시: (1) 단일 GPU 기준 (2) 배포 직후 콜드 캐시 p99 4초 (3) 클라이언트 재시도 포함 시 관측 부하 1.1~1.3배 (4) 게이트웨이 단일 IP 호출 시 레이트 리밋 (5) 스테이징 전제</span></li>
     </ul>
 </div>
 <div class="blk" id="ha">
@@ -254,7 +254,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <div class="diagram-grid single">
         <figure class="diagram-fig">
             <img class="diagram" src="/assets/images/tts/tts-redundancy.svg" alt="이중화 구성도: 메인 서버 A의 nginx와 API가 A, B 두 서버의 GPU 엔진을 함께 쓰고, 서버 B에는 엔진, 중계, 지표 수집만 두며, 엔진 감시, 차단기 공유, 공유 저장소를 통한 배포와 백업, 외부 준비 상태 감시로 구성">
-            <figcaption class="caption"><span class="sentence">이중화 구성(설계도, 운영 배포 전): 메인 서버 A의 API 1개가 A, B 엔진을 함께 쓰고, B에는 엔진, 중계, 지표 수집만 둠.</span><span class="sentence">A 서버 자체가 죽으면 A의 알림 경로로 알릴 수 없어 외부 준비 상태 감시를 필수로 둠.</span><span class="sentence">이 구성의 DB는 PostgreSQL, 현재 단일 서버 운영 형상은 SQLite</span> <a class="fig-open" href="/assets/images/tts/tts-redundancy.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+            <figcaption class="caption"><span class="sentence">이중화 구성(설계도, 운영 배포 전): 메인 서버 A의 API 1개가 A와 B의 엔진을 함께 사용.</span><span class="sentence">B에는 엔진과 중계, 지표 수집만 둠.</span><span class="sentence">A 서버 자체가 죽으면 A의 알림 경로로 알릴 수 없어 외부 준비 상태 감시를 필수로 둠.</span><span class="sentence">이 구성의 DB는 PostgreSQL, 현재 단일 서버 운영 형상은 SQLite</span> <a class="fig-open" href="/assets/images/tts/tts-redundancy.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
         </figure>
     </div>
 </div>
@@ -302,7 +302,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <ul class="detail-list">
         <li><span class="sentence">서버 청취에서 기계음이 다시 들려, 9월의 "청크 경계 단절 없음" 판정을 <strong>표본 음성당 12개 → 228개</strong>로 다시 재고 스스로 철회.</span><span class="sentence">청크 설정 A/B와 사람 블라인드 청감 18문항으로는 해소되지 않음</span></li>
         <li><span class="sentence">원인은 엔진 코드의 경고에서 지목: 보코더 좌문맥(4프레임)이 디코더 sliding window(72)의 <strong>1/18</strong>.</span><span class="sentence">좌문맥 25로 늘리면 자동 음질 점수 <strong>+0.24(p&lt;0.001)</strong>지만 단건 rtf ×2.4, 서버 최대 동시 처리는 28 미만으로 떨어짐</span></li>
-        <li><span class="sentence">처리량을 깎던 구조도 확인: 참조 음성 문맥이 좌문맥을 따라 늘어나 계산 창이 함께 커지고 있었음.</span><span class="sentence">참조 문맥을 4로 고정하고 <strong>좌문맥 12, 청크 8</strong>을 채택, 최대 동시 처리는 그대로(p95 1초 이내 56 이상)에 p99 +15%, 자동 음질 점수 <strong>+0.17</strong>, 블라인드 장문 <strong>11:1</strong>, 피치 급변 지표 −15%</span></li>
+        <li><span class="sentence">처리량을 깎던 구조도 확인: 참조 음성 문맥이 좌문맥을 따라 늘어나 계산 창이 함께 커지고 있었음.</span><span class="sentence">참조 문맥을 4로 고정하고 <strong>좌문맥 12와 청크 8</strong>을 채택.</span><span class="sentence">최대 동시 처리는 그대로(p95 1초 이내 56 이상)이고 p99는 +15%.</span><span class="sentence">음질은 자동 점수 <strong>+0.17</strong>, 블라인드 장문 <strong>11:1</strong>, 피치 급변 지표 −15%</span></li>
         <li><span class="sentence">자동 음질 점수(UTMOS)는 도입 전에 사람 표시와 대조.</span><span class="sentence">음성끼리 절대 비교는 편향이 커서 버리고, 같은 음성, 문장의 조건 비교에서만 사람 판정과 순서가 일치(3/3)해 그 용도로만 사용</span></li>
         <li><span class="sentence">발음 자동 판정도 같은 기준으로 검토: 발음 시험 세트 70건(7종 × 10)으로 TN 단계 60/60, 받아쓰기 판정을 보정했으나,</span><span class="sentence">음소 단위 자동 판정은 사람 판정과 일치율이 최고 77.8%에 그쳐 미채택 (2026.11)</span></li>
         <li><span class="sentence">temperature 0.5~0.9를 전 화자 36명 × 1,080건으로 비교: 피치 급변, 음질 점수, 지연 차이 없음, 낮은 온도에서 잘림만 증가해 0.9 유지.</span><span class="sentence">피치 급변 지표와 사람 청취 순위의 상관은 <strong>0.11</strong>이라 화자 판정은 청취 기준으로 하고, 청취 1~2점 한국어 화자 8명을 기본 비활성으로 결정</span></li>
@@ -330,7 +330,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <div class="blk" id="tn">
     <p class="point"><strong>⑤ 한국어 읽기 규칙을 반복 점검으로 정비</strong>: 숫자, 기호가 섞인 문장을 사람처럼 읽히게 하는 정규화(TN) 층을, 영역 점검을 거듭하며 교정.</p>
     <ul class="detail-list">
-        <li><span class="sentence">같은 영역을 날짜를 달리해 다시 점검하는 방식으로 규칙 결함을 찾아냄.</span><span class="sentence">교정 사례는 <strong>D-7, D+3을 날짜 수로 읽되 D-day 문맥에서만</strong>, <strong>좌석, 열, 게이트의 'A'를 암페어가 아닌 글자로</strong>, <strong>범위의 뒤쪽 단위(만, 억)를 앞 숫자와 공유</strong>, 'M/D(요일)~M/D(요일)'를 날짜 범위로 읽기 등</span></li>
+        <li><span class="sentence">같은 영역을 날짜를 달리해 다시 점검하는 방식으로 규칙 결함을 찾아냄.</span><span class="sentence">교정 사례: (1) <strong>D-7이나 D+3은 D-day 문맥에서만 날짜 수로</strong> (2) <strong>좌석/열/게이트의 'A'는 암페어가 아닌 글자로</strong> (3) <strong>범위의 뒤쪽 단위(만, 억)는 앞 숫자와 공유</strong> (4) 'M/D(요일)~M/D(요일)'는 날짜 범위로 읽기</span></li>
         <li><span class="sentence">사전 키를 <strong>입력과 같은 방식으로 정규화</strong>(NFC, 보이지 않는 문자 제거)한 뒤 대조하도록 수정. 눈에 같아 보이는 키가 매칭되지 않던 원인.</span><span class="sentence">BCP-47 지역, 문자 태그(ko-KR, zh-Hans, pt-BR)도 해당 언어로 해석</span></li>
         <li><span class="sentence">워커마다 사전을 다시 읽던 것을 <strong>직렬화, 합치기</strong>로 정리하고, 갱신 신호만 구독하도록 변경.</span><span class="sentence">한 회차가 실패해도 대기 신호를 잃지 않게 해 누락 방지</span></li>
         <li><span class="sentence">규칙 변경이 기존 발음을 깨뜨리지 않는지 <strong>불변식 기준선</strong>으로 회귀 확인. 사용자에게 보이는 규칙 설명에서 내부 메모, 코드 식별자는 제거</span></li>
@@ -338,17 +338,17 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <div class="diagram-grid single">
         <figure class="diagram-fig">
             <img class="diagram" src="/assets/images/tts/tts-text-pipeline.svg" alt="텍스트 처리 파이프라인: 입력 텍스트가 언어 결정, 줄바꿈, 탭 처리, 기호 정리, 사용자 치환, 발음 사전 앞 단계, 언어별 TN 분기(한국어 TN 또는 규칙형 TN), 종결 부호 보강, 발음 사전 마지막 단계, 문장 나누기, 엔진 문장 준비를 거쳐 GPU 엔진으로 가는 순서">
-            <figcaption class="caption"><span class="sentence">텍스트 처리 파이프라인: 입력부터 엔진에 넘길 문장까지의 순서.</span><span class="sentence">한국어는 전용 TN, 그 밖의 9개 언어는 켠 언어만 규칙형 TN을 거치고, 발음 사전은 기동, 편집 때 메모리에 올려 앞, 마지막 두 단계에서 조회</span> <a class="fig-open" href="/assets/images/tts/tts-text-pipeline.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
+            <figcaption class="caption"><span class="sentence">텍스트 처리 파이프라인: 입력부터 엔진에 넘길 문장까지의 순서.</span><span class="sentence">한국어는 전용 TN, 그 밖의 9개 언어는 설정에서 켠 경우만 규칙형 TN 적용.</span><span class="sentence">발음 사전은 기동할 때와 편집할 때 메모리에 올려 두고 첫 단계와 마지막 단계에서 조회</span> <a class="fig-open" href="/assets/images/tts/tts-text-pipeline.svg" target="_blank" rel="noopener">새 탭에서 크게 보기</a></figcaption>
         </figure>
     </div>
 </div>
 <div class="blk" id="voice-mgmt">
 <h4 class="detail-head">음성 품질 관리와 운영 중 품질 감시 <span class="when">2026.12, 로컬 측정</span></h4>
     <ul class="detail-list">
-        <li><span class="sentence">참조 음성을 등록, 교체할 때 대역폭, SNR, 클리핑, 무음, 쉼, 발화 속도를 바로 검사해 재녹음 권장 경고를 띄움(등록은 허용, 10초 음성당 약 19ms).</span><span class="sentence">이 검사를 만들며 SNR 계산 결함 2건을 찾아 수정: 전부 0인 디지털 무음 프레임 때문에 <strong>99.5dB로 부풀려지던 값(실제 14.8dB)</strong>, 쉼이 적은 녹음을 잡음으로 오판하던 문제. 잡음 판정 44 → 16</span></li>
+        <li><span class="sentence">참조 음성을 등록하거나 교체할 때 6개 항목(대역폭, SNR, 클리핑, 무음, 쉼, 발화 속도)을 바로 검사해 재녹음 권장 경고를 띄움(등록은 허용, 10초 음성당 약 19ms).</span><span class="sentence">이 검사를 만들며 SNR 계산 결함 2건을 찾아 수정: 전부 0인 디지털 무음 프레임 때문에 <strong>99.5dB로 부풀려지던 값(실제 14.8dB)</strong>, 쉼이 적은 녹음을 잡음으로 오판하던 문제. 잡음 판정 44 → 16</span></li>
         <li><span class="sentence">활성 62개 음성을 화자 임베딩(ECAPA)으로 비교해 유사도 0.70 이상 11쌍, 4그룹을 찾고, 그룹마다 하나만 남겨 <strong>7개 비활성</strong>(활성 55개)</span></li>
-        <li><span class="sentence">참조 음성 잡음, 잔향 제거 6가지를 55개 음성에 시험.</span><span class="sentence">음질 점수 유의 상승, 화자 유사도 유의 하락 없음, 회차 간 편차 확대 없음, 인식 오류 악화 없음의 4기준을 두 반쪽 표본에서 모두 통과한 변형이 없어 <strong>채택 0</strong>, 현행 유지.</span><span class="sentence">음질 점수는 오르지만 화자 유사도가 떨어지는 보강(Resemble Enhance)도 같은 기준으로 기각</span></li>
-        <li><span class="sentence">같은 화자 녹음을 이어 붙인 긴 참조 음성은 8개 중 4개가 4기준을 통과해 채택.</span><span class="sentence">언어별 기본 음성은 55개 음성을 같은 조건(10문장 × 2회, 1,100요청 전부 성공)으로 다시 재서 10개 언어 모두 고정.</span><span class="sentence">현행 음성과 같은 문장, 회차끼리 짝지은 bootstrap에서 음질 지표가 유의하게 나을 때만 교체해 7개 언어 교체, 3개 언어 유지</span></li>
+        <li><span class="sentence">참조 음성 잡음, 잔향 제거 6가지를 55개 음성에 시험.</span><span class="sentence">채택 조건은 4가지: 음질 점수 유의 상승, 그리고 화자 유사도, 회차 간 편차, 인식 오류가 나빠지지 않을 것.</span><span class="sentence">두 반쪽 표본에서 모두 통과한 변형이 없어 <strong>채택 0</strong>, 현행 유지.</span><span class="sentence">음질 점수는 오르지만 화자 유사도가 떨어지는 보강(Resemble Enhance)도 같은 기준으로 기각</span></li>
+        <li><span class="sentence">같은 화자 녹음을 이어 붙인 긴 참조 음성은 8개 중 4개가 4기준을 통과해 채택.</span><span class="sentence">언어별 기본 음성은 55개를 같은 조건(10문장 × 2회, 1,100요청 전부 성공)으로 다시 재서 10개 언어 모두 고정.</span><span class="sentence">현행 음성과 문장/회차를 짝지은 bootstrap에서 음질 지표가 유의하게 나을 때만 교체해 7개 언어 교체, 3개 언어 유지</span></li>
         <li><span class="sentence">참조 음성 대본 실험(한국어 10음성 × 9조건, 1,800요청): 품질을 깨뜨린 것은 대본과 녹음의 어긋남뿐.</span><span class="sentence">대본 끝 20% 단어가 빠지면 불량 <strong>+68%p</strong>, CER +0.81, 녹음에 없는 단어 20%를 더하면 불량 +53%p(더한 단어를 출력 앞머리에서 먼저 읽음).</span><span class="sentence">문장부호, 띄어쓰기, 끝 무음 150~800ms는 유의한 변화 없음.</span><span class="sentence">이 결과로 등록, 교체 때 녹음을 받아쓰기(ASR)해 대본과 대조하는 경고를 추가</span></li>
         <li><span class="sentence">긴 발화 실험(5음성 × 5길이 × 4조건, 1,500파일): "길수록 음색이 나빠진다"는 가설은 재현되지 않음</span></li>
         <li><span class="sentence">운영 중 품질 감시: 합성 문장 표본을 자동 채점해 시간별로 쌓고 기준보다 떨어지면 알림, 2단계로 화자 유사도가 2시간 연속 떨어질 때 알림.</span><span class="sentence">오탐 비용을 고려해 기본값은 꺼 두고 설정으로 켜는 방식</span></li>
@@ -365,7 +365,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <div class="blk" id="watermark">
 <h4 class="detail-head">합성 음성 워터마크 검토 <span class="when">2026.12</span></h4>
     <ul class="detail-list">
-        <li><span class="sentence">합성 음성 출처 표시용 워터마크(AudioSeal)를 적용 전에 검토.</span><span class="sentence">검출률은 원본, MP3 64k, 16kHz <strong>1.000</strong>, 3초 자르기 0.895, AAC 0.795, 잡음 SNR 20dB 0.435</span></li>
+        <li><span class="sentence">합성 음성 출처 표시용 워터마크(AudioSeal)를 적용 전에 검토.</span><span class="sentence">검출률은 원본과 MP3 64k, 16kHz에서 <strong>1.000</strong>.</span><span class="sentence">3초 자르기는 0.895, AAC는 0.795, 잡음(SNR 20dB)은 0.435</span></li>
         <li><span class="sentence">상담 전화 경로인 <strong>8kHz μ-law에서는 0.000</strong>. 전화로 나간 음성에서는 워터마크가 검출되지 않는다는 한계를 수치로 기록</span></li>
     </ul>
 </div>
@@ -385,8 +385,8 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <div class="blk" id="screening">
 <h4 class="detail-head">파라미터 전수 스크리닝과 측정 기준 고정 <span class="when">2026.09</span></h4>
     <ul class="detail-list">
-        <li><span class="sentence">지연, 음질, 동시성에 닿을 수 있는 설정을 전 층에서 전수 열거: <strong>요청 26, API 환경변수 32, DB 기본값 약 45, 엔진 yaml 29, 측정 하네스 28</strong></span></li>
-        <li><span class="sentence">스윕 전에 코드 근거로 1차 선별.</span><span class="sentence">읽는 코드가 0건인 설정 3종, 엔진 페이로드에 실리지 않는 환경변수, 버킷 교집합이 0이라 무효인 값, 포크가 조용히 드롭한 기능, 스트리밍 경로가 소비하지 않는 요청 필드 7종을 제외하고 남은 <strong>14종만</strong> 2수준 OFAT로 스크리닝</span></li>
+        <li><span class="sentence">지연/음질/동시성에 닿을 수 있는 설정을 전 층에서 전수 열거: <strong>요청 26, API 환경변수 32, DB 기본값 약 45, 엔진 yaml 29, 측정 하네스 28</strong></span></li>
+        <li><span class="sentence">스윕 전에 코드 근거로 1차 선별.</span><span class="sentence">제외 대상: 읽는 코드가 0건인 설정 3종 / 엔진 페이로드에 실리지 않는 환경변수 / 버킷 교집합이 0이라 무효인 값 / 포크가 조용히 드롭한 기능 / 스트리밍 경로가 소비하지 않는 요청 필드 7종.</span><span class="sentence">남은 <strong>14종만</strong> 2수준 OFAT로 스크리닝</span></li>
         <li><span class="sentence">기준선을 처음, 중간, 끝 <strong>3회</strong> 잡아 잡음 폭을 먼저 재고, 변화량이 그 폭을 넘는 것만 유의로 채택</span></li>
         <li><span class="sentence">비교가 성립하도록 측정 기준을 2종으로 고정.</span><span class="sentence"><strong>pessimistic</strong>(최악 음성, 39자 고정 문장, prefix 캐시 off, 응답 캐시 bypass)과 <strong>mixed</strong>(운영 대표)를 두고 리포트마다 어느 기준인지 명기</span></li>
         <li><span class="sentence">야간 종합 매트릭스로 음질, 동시성, 안정성을 일괄 측정.</span><span class="sentence">단계 시작 전 잔여 시간을 보고 못 끝낼 단계는 통째로 생략하고, 어떤 경로로 끝나도 설정과 컨테이너를 원복</span></li>
@@ -398,8 +398,8 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
 <div class="blk" id="audit">
 <h4 class="detail-head">매일 도는 코드베이스 심층 점검 <span class="when">2026.08~10</span></h4>
     <ul class="detail-list">
-        <li><span class="sentence">단독 개발 시스템이라 리뷰어 부재가 최대 위험.</span><span class="sentence">도메인 11개(엔진, 보안, 인프라, 네트워크, API 계약, 관측, 데이터 정합, 동시성, 합성 E2E, 백로그, 첫재생 지연)로 나눠 <strong>하루 3회 한 도메인씩</strong> 심층 점검하는 에이전트 러너를 스케줄러로 운영, 약 3.7일 주기</span></li>
-        <li><span class="sentence">2026.08.18 ~ 10.07 동안 <strong>리포트 89건</strong>(10.19 기준 111건으로 계속 운영).</span><span class="sentence">원장에 집계된 88회분 기준으로 <strong>HIGH 39, MED 214, LOW 196, TRIVIAL 63</strong>, 성격으로 구현 결함, 설계 지적, 개선, 신규 기능 네 층으로 분류</span></li>
+        <li><span class="sentence">단독 개발 시스템이라 리뷰어 부재가 최대 위험.</span><span class="sentence">도메인 11개(엔진, 보안, 인프라, 네트워크, API 계약, 관측, 데이터 정합, 동시성, 합성 E2E, 백로그, 첫재생 지연)로 나눠 <strong>하루 3회 한 도메인씩</strong> 심층 점검하는 에이전트 러너를 스케줄러로 운영(약 3.7일 주기)</span></li>
+        <li><span class="sentence">2026.08.18 ~ 10.07 동안 <strong>리포트 89건</strong>(10.19 기준 111건으로 계속 운영).</span><span class="sentence">원장에 집계된 88회분 기준으로 <strong>HIGH 39 / MED 214 / LOW 196 / TRIVIAL 63</strong>.</span><span class="sentence">성격별로는 네 층(구현 결함, 설계 지적, 개선, 신규 기능)으로 분류</span></li>
         <li><span class="sentence">규칙 2개 고정: <strong>결함 주장은 실행으로 확증</strong>(코드 읽기만으로 보고 금지), <strong>내가 세운 가설도 틀리면 그대로 기록</strong>.</span><span class="sentence">스스로 기각한 가설, 리드 <strong>75건</strong>까지 기록</span></li>
         <li><span class="sentence">미수정 항목은 다음 회차 리포트에 "이월 N건 전부 미수정 지속"으로 따라붙게 해, 조용히 사라지지 않도록 원장을 유지</span></li>
         <li><span class="sentence">실행으로 확증한 예: <strong>백업은 돌고 있는데 복구는 되지 않는 상태</strong>를 실제 컨테이너로 재현(복원 명령이 성공 코드를 반환하면서 운영 DB를 바꾸지 않음), 캐시가 잘못 변환된 오디오를 <strong>만료 없이 영구 적재</strong>하던 경로, 긴 입력의 말미 9%가 조용히 잘리던 길이 상한 충돌</span></li>
@@ -426,7 +426,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <div class="detail-body">
 <div class="blk" id="background">
     <h4 class="detail-head">과제 배경</h4>
-    <p><span class="sentence">상담센터를 타깃으로 제안할 자사 TTS 솔루션을 신규 구축하는 과제.</span><span class="sentence">기존 시스템 교체가 아니라, 실시간 상담에 쓸 수 있는 응답 속도와 음성 선택지를 갖춘 제품을 처음부터 만드는 것이 목표였음.</span><span class="sentence">모델 선정부터 서빙 아키텍처, 백엔드, 프론트엔드, 배포, 운영까지 전 구간을 단독으로 맡았고, 고객사 PoC, 시연까지 진행.</span><span class="sentence">현재 사내 솔루션에 적용돼 운영 중.</span></p>
+    <p><span class="sentence">상담센터를 타깃으로 제안할 자사 TTS 솔루션을 신규 구축하는 과제.</span><span class="sentence">기존 시스템 교체가 아니라, 실시간 상담에 쓸 수 있는 응답 속도와 음성 선택지를 갖춘 제품을 처음부터 만드는 것이 목표였음.</span><span class="sentence">모델 선정부터 운영까지 전 구간(서빙 아키텍처, 백엔드, 프론트엔드, 배포 포함)을 단독으로 담당.</span><span class="sentence">고객사 PoC와 시연까지 진행.</span><span class="sentence">현재 사내 솔루션에 적용돼 운영 중.</span></p>
 </div>
 <div class="blk" id="arch">
 <h4 class="detail-head">시스템 구조</h4>
@@ -472,7 +472,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li>무중단 롤링 재배포 체계 + 온보딩 가이드, 운영 런북, 장애복구 절차, 성능 명세 문서화로 다른 담당자가 이어받을 수 있도록 정리</li>
         <li>배포 직후 활성 음성별 prefill 워밍과 정형 인사말 프리캐시를 자동 실행, 첫 사용자가 콜드 경로를 밟지 않게</li>
         <li><span class="sentence">API 키를 관리자 계정 소유로 묶고(계정 정지, 삭제 시 그 계정의 키도 정지) 키별 허용 경로 그룹을 지정해 범위 밖 호출은 403.</span><span class="sentence">감사 로그에 호출한 키의 소유 계정을 함께 기록. 관리 화면 번들은 로케일, 관리 화면 지연 로드로 1,504 → 575kB (2026.11)</span></li>
-        <li><span class="sentence">합성 원문을 감사 로그, 저장 음성, 피드백, 추적 기록 어디에도 남기지 않는 설정을 기본으로 켬(길이와 HMAC 식별자만 기록), 기존 설치도 갱신 때 1회 적용.</span><span class="sentence">엔진은 디버그 로그에서도 원문을 기록하지 않음</span></li>
+        <li><span class="sentence">합성 원문을 어디에도(감사 로그, 저장 음성, 피드백, 추적 기록) 남기지 않는 설정을 기본으로 켬(길이와 HMAC 식별자만 기록).</span><span class="sentence">기존 설치도 갱신 때 1회 적용.</span><span class="sentence">엔진은 디버그 로그에서도 원문을 기록하지 않음</span></li>
         <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ④ 참조).</span><span class="sentence">품질이 깨진 음성이 캐시에 남는 것을 차단</span></li>
     </ul>
 </div>
