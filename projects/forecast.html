@@ -11,7 +11,7 @@ description: 'M5 수요 데이터에서 제로샷 시계열 파운데이션 모�
     <h2 class="pd-title">수요 예측 × 시계열 파운데이션 모델 검증 (demand-forecast) <span class="badge">개인 프로젝트</span></h2>
     <p class="project-meta">2026.08 · M5 수요 예측 백테스트·모델 비교 E2E 단독 구축</p>
     <dl class="ps">
-        <dt>문제</dt><dd>"제로샷 시계열 파운데이션 모델이 튜닝된 베이스라인을 이기는가"에 대한 실측 근거 부재. 간헐 수요에선 지표 함정까지 겹침</dd>
+        <dt>문제</dt><dd><span class="sentence">"제로샷 시계열 파운데이션 모델이 튜닝된 베이스라인을 이기는가"에 대한 실측 근거 부재.</span><span class="sentence">간헐 수요에선 지표 함정까지 겹침</span></dd>
         <dt>해결</dt><dd>M5 계통 샘플 500개와 전체 30,490 시리즈 합산 집계 레벨에서 베이스라인·LightGBM·Chronos를 롤링 백테스트로 비교(5라운드 + 감사·검증): 판정이 집계 레벨과 지표 선택에 따라 갈림을 실측</dd>
     </dl>
     <div class="metrics">

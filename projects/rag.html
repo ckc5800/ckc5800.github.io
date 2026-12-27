@@ -42,7 +42,7 @@ description: 'RAG 정답률이 낮을 때 검색·청킹·생성 중 어디가 �
     <h4 class="detail-head" id="rag-sec2">구현</h4>
     <ul class="detail-list">
         <li>LangGraph StateGraph 기반 Corrective-RAG. retrieve → grade(자가 평가) → 판정 부족 시 rewrite 재검색 → generate</li>
-        <li>FAISS(의미) + BM25(키워드) RRF 융합 직접 구현. 벡터 저장소는 환경변수로 Qdrant 교체 가능, 동일 평가로 비교해 선택 기준 실측</li>
+        <li><span class="sentence">FAISS(의미) + BM25(키워드) RRF 융합 직접 구현.</span><span class="sentence">벡터 저장소는 환경변수로 Qdrant 교체 가능, 동일 평가로 비교해 선택 기준 실측</span></li>
         <li>에이전트 레이어 3종: ReAct 도구 호출, Planner–Worker–Synthesizer 멀티홉 분해, MCP 클라이언트</li>
         <li>인덱싱 전 데이터 검수 CI 연결: 노션 내부 링크가 코퍼스의 9.4%를 차지하던 오염 발견·제거</li>
     </ul>
@@ -62,15 +62,15 @@ description: 'RAG 정답률이 낮을 때 검색·청킹·생성 중 어디가 �
         <li>gold 라벨을 청크 md5·앵커 문자열로 고정: 재청킹 시 자동 무효화, 전 지표에 무작위 기준선 병기</li>
         <li><span class="sentence">끊긴 평가 라벨 탐지: 코퍼스 개정으로 gold 청크 27개 중 16개가 사라져 검색 지표 recall@6이 <strong>92 → 50%</strong>로 떨어져 보이던 것을 검색이 아닌 라벨 문제로 규명, 재선정 후 92% 복구.</span><span class="sentence">끊긴 라벨이나 거부 문항이 검색 평가셋에 섞이면 실패하는 테스트 게이트 2개 추가</span></li>
         <li>3B 모델의 런 간 편차 ±6%p 실측: 모든 A/B는 반복 측정, 1~2문항 차이로 결론 내지 않는 원칙</li>
-        <li>RAGAS 도입 검토 후 보류: 로컬 3B 심판의 일치율 45~50%로 정보량이 없음을 실측. 도입 조건을 "7B 이상·일치율 90%"로 정했다가, 아무것도 판정하지 않는 상수 심판도 90%가 나오는 것을 확인하고 "상수 심판 대비 순증" 기준으로 재정의</li>
+        <li><span class="sentence">RAGAS 도입 검토 후 보류: 로컬 3B 심판의 일치율 45~50%로 정보량이 없음을 실측.</span><span class="sentence">도입 조건을 "7B 이상·일치율 90%"로 정했다가, 아무것도 판정하지 않는 상수 심판도 90%가 나오는 것을 확인하고 "상수 심판 대비 순증" 기준으로 재정의</span></li>
     </ul>
 
     <h4 class="detail-head" id="rag-sec5">실험 기록</h4>
     <ul class="detail-list">
         <li><span class="sentence">Parent-Child 청킹: 초기엔 유일하게 풀던 집계 질문을 base의 top-N 확장이 함께 해결했고 child recall@1도 열위(78% vs 89%)라 미채택.</span><span class="sentence">판단 근거를 코드 주석에 기록</span></li>
         <li>시맨틱 청킹(임베딩 유사도 breakpoint, 직접 구현): 동일 조건 비교에서 base가 전 지표 우위로 미채택</li>
-        <li>격리 단일 호출의 판단이 전체 파이프라인 반복 측정에서 뒤집힌 사례 확보. n=1 실험의 함정을 직접 측정해 문서화</li>
-        <li>이 사이트의 프로젝트 검색이 실제로 동작하는 데모: BM25 레이어를 순수 브라우저 JS로 이식 (다중 단어 AND, 한글 바이그램으로 조사·어미 대응, 관련도순 정렬). 목차의 검색창에서 바로 체험 가능</li>
+        <li><span class="sentence">격리 단일 호출의 판단이 전체 파이프라인 반복 측정에서 뒤집힌 사례 확보.</span><span class="sentence">n=1 실험의 함정을 직접 측정해 문서화</span></li>
+        <li><span class="sentence">이 사이트의 프로젝트 검색이 실제로 동작하는 데모: BM25 레이어를 순수 브라우저 JS로 이식 (다중 단어 AND, 한글 바이그램으로 조사·어미 대응, 관련도순 정렬).</span><span class="sentence">목차의 검색창에서 바로 체험 가능</span></li>
     </ul>
 
     <p class="repo-link"><a href="https://github.com/ckc5800/rag-agent" target="_blank">GitHub 저장소 (코드 및 개선 히스토리)</a></p>

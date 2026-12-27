@@ -140,7 +140,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제�
     <h3 id="tts" data-print="full">Qwen3-TTS 플랫폼 구축 <span class="badge">MiCo AI</span></h3>
     <p class="project-meta">2026.03 ~ 현재 · PM · 풀스택 단독 개발 (백엔드 · 프론트 · 인프라) · 사내 솔루션 운영 중</p>
     <dl class="ps">
-        <dt>문제</dt><dd>상담센터에 제안할 자사 TTS 솔루션이 없었음. 실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</dd>
+        <dt>문제</dt><dd><span class="sentence">상담센터에 제안할 자사 TTS 솔루션이 없었음.</span><span class="sentence">실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</span></dd>
         <dt>해결</dt><dd><span class="sentence">Qwen3-TTS 기반 신규 구축, vLLM(GPU) 추론 서빙을 단독 설계.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁혀 첫 응답을 줄이고, FP8 양자화·vLLM 0.24 마이그레이션으로 처리량 4.2배. 고객사 PoC·시연을 거쳐 현재 사내 솔루션에 적용돼 운영 중</span></dd>
     </dl>
     <div class="metrics">
@@ -579,7 +579,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제�
     <h3 id="forecast">수요 예측 × 시계열 파운데이션 모델 검증 (demand-forecast) <span class="badge">개인 프로젝트</span></h3>
     <p class="project-meta">2026.08 · M5 수요 예측 백테스트·모델 비교 E2E 단독 구축</p>
     <dl class="ps">
-        <dt>문제</dt><dd>"제로샷 시계열 파운데이션 모델이 튜닝된 베이스라인을 이기는가"에 대한 실측 근거 부재. 간헐 수요에선 지표 함정까지 겹침</dd>
+        <dt>문제</dt><dd><span class="sentence">"제로샷 시계열 파운데이션 모델이 튜닝된 베이스라인을 이기는가"에 대한 실측 근거 부재.</span><span class="sentence">간헐 수요에선 지표 함정까지 겹침</span></dd>
         <dt>해결</dt><dd>M5 계통 샘플 500개와 전체 30,490 시리즈 합산 집계 레벨에서 베이스라인·LightGBM·Chronos를 롤링 백테스트로 비교(5라운드 + 감사·검증): 판정이 집계 레벨과 지표 선택에 따라 갈림을 실측</dd>
     </dl>
     <div class="metrics">

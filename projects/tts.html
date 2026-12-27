@@ -60,7 +60,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <h2 class="pd-title">Qwen3-TTS 플랫폼 구축 <span class="badge">MiCo AI</span></h2>
     <p class="project-meta">2026.03 ~ 현재 · PM · 풀스택 단독 개발 (백엔드 · 프론트 · 인프라) · 사내 솔루션 운영 중</p>
     <dl class="ps">
-        <dt>문제</dt><dd>상담센터에 제안할 자사 TTS 솔루션이 없었음. 실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</dd>
+        <dt>문제</dt><dd><span class="sentence">상담센터에 제안할 자사 TTS 솔루션이 없었음.</span><span class="sentence">실시간 상담에 쓸 응답 속도와 음성 선택지를 갖춘 제품이 필요했음</span></dd>
         <dt>해결</dt><dd><span class="sentence">Qwen3-TTS 기반 신규 구축, vLLM(GPU) 추론 서빙을 단독 설계.</span><span class="sentence">구간 계측으로 병목을 엔진 디코드 루프로 좁혀 첫 응답을 줄이고, FP8 양자화·vLLM 0.24 마이그레이션으로 처리량 4.2배. 고객사 PoC·시연을 거쳐 현재 사내 솔루션에 적용돼 운영 중</span></dd>
     </dl>
     
@@ -151,7 +151,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <ul class="detail-list">
         <li>전처리 3~6ms·API 약 100ms는 고정이고, <strong>동시 요청 수에 선형 비례하는 구간은 엔진 디코드 루프</strong>(동시 +1당 약 +20ms)임을 확인</li>
         <li><span class="sentence">스트림 세마포어를 32→40으로 여는 통상적 처방은 대조 실험 결과 대기 위치만 엔진 안으로 옮길 뿐 SLA는 오히려 악화.</span><span class="sentence">세마포어의 역할을 병목 제거 장치에서 과부하 보호막으로 다시 규정</span></li>
-        <li>실제로 효과가 있는 설정을 코덱 좌측 컨텍스트(72→25, CUDA graph capture 목록 정합 수정 동반)와 첫 청크 프레임 수(4→2) 둘로 좁혀 확정. 첫 청크 프레임은 이후 첫 재생 시점 기준으로 다시 재서 5로 조정. 첫 방출이 재생 판정선을 바로 넘어 첫 재생 383→121ms</li>
+        <li><span class="sentence">실제로 효과가 있는 설정을 코덱 좌측 컨텍스트(72→25, CUDA graph capture 목록 정합 수정 동반)와 첫 청크 프레임 수(4→2) 둘로 좁혀 확정.</span><span class="sentence">첫 청크 프레임은 이후 첫 재생 시점 기준으로 다시 재서 5로 조정.</span><span class="sentence">첫 방출이 재생 판정선을 바로 넘어 첫 재생 383→121ms</span></li>
         <li>청크 경계 불연속을 z-검정으로 자동 판정하는 품질 게이트를 통과시킨 뒤 채택</li>
     </ul>
 </div>
