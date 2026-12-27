@@ -573,6 +573,7 @@ h2[id] {
     padding: 3px 11px;
     border-radius: 980px;
     vertical-align: 3px;
+    white-space: nowrap;
 }
 
 .project .tech-tags {
@@ -2419,6 +2420,8 @@ strong,
     background: var(--surface);
     transition: border-color .15s ease;
 }
+.detail-link { white-space: nowrap; }
+.detail-link .detail-link-note, .detail-link .detail-link-hit { white-space: normal; }
 .detail-link:hover { border-color: var(--accent); }
 .detail-link .detail-link-note { font-weight: 400; color: var(--text-secondary); }
 /* 검색어가 상세 페이지 본문에만 있을 때 */

@@ -125,7 +125,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     <summary><span class="sum-text">지연과 처리량</span><span class="sum-hint">첫 음성 응답 지연 · 처리량 한계 돌파 · 지연 구조 분해 · 그 밖의 최적화 · 엔진 내부 분석 · 네이티브 전환 검토</span><span class="sum-close">지연과 처리량 접기</span></summary>
     <div class="detail-body">
 <div class="blk" id="first-play">
-    <p class="point"><strong>④ 지표를 바꾸자 드러난 첫 음성 응답 지연</strong>: 측정 지표가 체감과 어긋나던 것부터 교정.</p>
+    <p class="point"><strong>① 지표를 바꾸자 드러난 첫 음성 응답 지연</strong>: 측정 지표가 체감과 어긋나던 것부터 교정.</p>
     <ul class="detail-list">
         <li><span class="sentence">TTFB는 44바이트 헤더 도착 시각이라 실제 소리 시작 시각과 다름.</span><span class="sentence">주지표를 <strong>first_play(실제 재생 시작)</strong>로 바꿔 재측정, 경합 없는 단건에서도 <strong>426ms</strong></span></li>
         <li><span class="sentence">원인은 모델이 아닌 직렬로 놓인 버퍼 2개.</span><span class="sentence">SDK 읽기 버퍼가 <strong>32,768바이트 = 오디오 683ms 분량</strong>이 찰 때까지 한 바이트도 내보내지 않는 구조. 4,096으로 낮춰 <strong>432 → 134ms</strong>(단건 6회 중위)</span></li>
@@ -320,7 +320,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
     </ul>
 </div>
 <div class="blk" id="self-heal">
-    <p class="point"><strong>① 스트리밍 품질 자동 감지 · 자가 치유</strong>: 잘리거나 반복된 음성을 서버가 스스로 걸러내는 구조.</p>
+    <p class="point"><strong>④ 스트리밍 품질 자동 감지 · 자가 치유</strong>: 잘리거나 반복된 음성을 서버가 스스로 걸러내는 구조.</p>
     <ul class="detail-list">
         <li><span class="sentence">합성 오디오의 <strong>예상 길이 대비 실제 길이 비율</strong>로 잘림·반복을 판정 (0.70배 미만 = 잘림 의심, 3배 초과 = 반복 의심. 잘림 임계는 한국어 6,355건 실측으로 0.35에서 상향).</span><span class="sentence">텍스트에서 음절 버킷으로 기대 길이를 추정</span></li>
         <li><span class="sentence">이상 클립은 캐시에 넣지 않고 배제.</span><span class="sentence">같은 문장의 다음 요청이 정상 합성을 받아 <strong>자가 치유</strong>.</span><span class="sentence">스트리밍은 이미 나간 청크를 되돌릴 수 없으므로 후속 요청부터 회복되는 구조</span></li>
@@ -473,7 +473,7 @@ description: "Qwen3-TTS 플랫폼 구축: 첫 음성 응답 426→114ms, 엔진 
         <li>배포 직후 활성 음성별 prefill 워밍과 정형 인사말 프리캐시를 자동 실행, 첫 사용자가 콜드 경로를 밟지 않게</li>
         <li><span class="sentence">API 키를 관리자 계정 소유로 묶고(계정 정지·삭제 시 그 계정의 키도 정지) 키별 허용 경로 그룹을 지정해 범위 밖 호출은 403.</span><span class="sentence">감사 로그에 호출한 키의 소유 계정을 함께 기록. 관리 화면 번들은 로케일·관리 화면 지연 로드로 1,504 → 575kB (2026.11)</span></li>
         <li><span class="sentence">합성 원문을 감사 로그·저장 음성·피드백·추적 기록 어디에도 남기지 않는 설정을 기본으로 켬(길이와 HMAC 식별자만 기록), 기존 설치도 갱신 때 1회 적용.</span><span class="sentence">엔진은 디버그 로그에서도 원문을 기록하지 않음</span></li>
-        <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ① 참조).</span><span class="sentence">품질이 깨진 음성이 캐시에 남는 것을 차단</span></li>
+        <li><span class="sentence">스트리밍 품질을 자동 감지해 자가 치유 (위 차별점 ④ 참조).</span><span class="sentence">품질이 깨진 음성이 캐시에 남는 것을 차단</span></li>
     </ul>
 </div>
 <div class="blk" id="engineering">
