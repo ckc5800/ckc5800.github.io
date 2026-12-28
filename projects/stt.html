@@ -31,7 +31,7 @@ description: '대량 상담 전화를 실시간 처리해야 하는데 기존 ST
         <div class="detail-body">
 <div class="detail-nav"><span class="detail-nav-label">절 이동</span><a href="#stt-sec1">배경</a><a href="#stt-sec2">구현</a><a href="#stt-sec3">성과</a></div>
 <h4 class="detail-head" id="stt-sec1">배경</h4>
-    <p><span class="sentence">대형 보험사 상담센터의 대량 상담 전화 실시간 처리 필요.</span><span class="sentence">기존 STT 시스템 병목으로 인한 채널 부족 및 추론 지연 불안정.</span></p>
+    <p><span class="sentence">대형 보험사 상담센터의 대량 상담 전화를 실시간으로 처리해야 했음.</span><span class="sentence">기존 STT 시스템의 병목 때문에 동시 채널이 부족하고 추론 지연이 들쭉날쭉했음.</span></p>
 
     <h4 class="detail-head" id="stt-sec2">구현</h4>
     <p><span class="sentence"><strong>STT 구조 개선:</strong> Triton Inference Server 기반 음성인식 파이프라인을 전처리, 후처리, 서비스 계층으로 모듈화해 파일/스트리밍 공통 로직을 통합.</span><span class="sentence">YAML 기반 로그 로테이션, 아카이빙 체계와 Docker 구성을 정비하고, 컨테이너 자동 재시작 정책으로 안정성을 보강.</span></p>
