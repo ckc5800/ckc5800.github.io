@@ -56,7 +56,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
     </div>
 </nav>
 
-<!-- 어디를 봐야 하는지 안내 — 홈의 핵심 성과 3장(TTS 서빙 · MLOps 인프라 · 연구 성과)과 같은 순서로 1:1 대응 -->
+<!-- 어디를 봐야 하는지 안내 — 홈의 핵심 성과 3장(TTS 서빙, MLOps 인프라, 연구 성과)과 같은 순서로 1:1 대응 -->
 <div class="pick">
     <div class="pick-label">대표 프로젝트</div>
     <div class="pick-grid">
@@ -811,7 +811,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
     function hide(el, on) { el.classList.toggle('is-filtered-out', on); }
 
     // ── BM25 랭킹 — rag-agent의 하이브리드 검색 중 BM25 레이어를 브라우저로 이식 ──
-    // 한국어는 조사·어미 때문에 공백 토큰만으로는 매칭이 어긋나서(예: "스트리밍을"),
+    // 한국어는 조사, 어미 때문에 공백 토큰만으로는 매칭이 어긋나서(예: "스트리밍을"),
     // 한글 구간은 문자 바이그램으로 쪼개고 영숫자는 단어 단위로 남긴다.
     function tokenize(text) {
         var tokens = [], re = /[a-z0-9]+|[가-힣]+/g, m;
@@ -957,13 +957,13 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
         var qTokens = tokenize(q);
         var shown = 0, hits = 0, scored = [];
 
-        // 이전 검색의 강조·펼침 상태를 먼저 되돌린다.
+        // 이전 검색의 강조, 펼침 상태를 먼저 되돌린다.
         // 여러 개가 한꺼번에 접히므로 '접으면 카드 머리로' 복귀는 건너뛴다
         if (openedByFilter.length) window.__bulkToggleAt = Date.now();
         openedByFilter.forEach(function (d) { d.open = false; });
         openedByFilter = [];
 
-        // 문자열 일치가 없어도 바이그램이 60% 이상 겹치면 매칭 — 조사·어미가 달라도 찾는다
+        // 문자열 일치가 없어도 바이그램이 60% 이상 겹치면 매칭 — 조사, 어미가 달라도 찾는다
         function fuzzyHit(idx, w) {
             var toks = tokenize(w);
             if (!toks.length) return false;
@@ -982,7 +982,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
             hide(e.link, !hit);
             var dl = e.card.querySelector('a.detail-link');
             if (dl) {
-                // 상세 본문 일치도 '…곳' 집계에 넣는다 — 안 넣으면 '1개 프로젝트 · 0곳'으로 보인다
+                // 상세 본문 일치도 '…곳' 집계에 넣는다 — 안 넣으면 '1개 프로젝트, 0곳'으로 보인다
                 var inDetail = (q && hit && e.extra) ? words.reduce(function (n, w) {
                     return n + e.extra.split(w).length - 1;
                 }, 0) : 0;
@@ -995,7 +995,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
 
             words.forEach(function (w) { hits += markMatches(e.card, w); });
             scored.push({ entry: e, score: bm25(idx, qTokens) });
-            // 접힌 상세 안에 일치가 있으면 펼쳐서 보이게 — 2단 접기(심화 기록·구현 세부)까지
+            // 접힌 상세 안에 일치가 있으면 펼쳐서 보이게 — 2단 접기(심화 기록, 구현 세부)까지
             [].forEach.call(e.card.querySelectorAll('details'), function (details) {
                 if (!details.open && details.querySelector('mark.search-hit')) {
                     details.open = true;
@@ -1196,7 +1196,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
         if (!el) return;
         reveal(el);
         // 브라우저가 스스로 해시로 다시 스크롤해 주지만(레이아웃이 바뀌면 다시 맞춘다),
-        // 뒤로가기·주소 직접 입력처럼 그 보정이 이미 끝난 경우를 위해 한 번 더 맞춘다
+        // 뒤로가기, 주소 직접 입력처럼 그 보정이 이미 끝난 경우를 위해 한 번 더 맞춘다
         requestAnimationFrame(function () {
             el.scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
         });
@@ -1213,7 +1213,7 @@ description: 실무 12건과 개인 연구 12건의 프로젝트 기록. 문제,
         if (el) reveal(el);
     }, true);
 
-    // 주소창 입력·뒤로가기·같은 해시 재클릭
+    // 주소창 입력, 뒤로가기, 같은 해시 재클릭
     // 본문은 상세 페이지로 옮겼다 — 예전 절 주소(#k8s-sec3)는 그 페이지의 같은 절로 보낸다.
     // TTS는 주제별로 재배치해 절 번호가 없으므로 페이지 맨 위로
     function moved() {
@@ -1289,7 +1289,7 @@ document.addEventListener('keydown', function (e) {
     sync();
 })();
 
-// 좁은 화면(<1500px): 플로팅 버튼으로 목차·검색 패널 열고 닫기
+// 좁은 화면(<1500px): 플로팅 버튼으로 목차, 검색 패널 열고 닫기
 (function () {
     var btn = document.querySelector('.side-nav-toggle');
     var nav = document.querySelector('.side-nav');
